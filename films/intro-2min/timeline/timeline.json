@@ -1021,11 +1021,11 @@
    "end": {
     "at_phrase": "Collectors offer readings"
    },
-   "purpose": "The living system (shibboleth 2026-12-01 asked for better imagery and options; this is the recommended one): all 10,000 Cents re-sorting, by year, by strongest patina, by wallet. The label follows the clip.",
+   "purpose": "The living system: a stream of Cents through a drawn prism, fanning out by strongest patina (Trait Council data). shibboleth chose the larger prism on 2026-12-01 from the options page (round 2).",
    "visual_kind": "code",
    "component": "IntroPhoto",
    "props": {
-    "src": "assets/intro/an_resort.mp4",
+    "src": "assets/intro/an_prism.mp4",
     "w": 1080,
     "h": 850,
     "video": true,
@@ -1036,32 +1036,10 @@
      "y": 0.5
     },
     "to": {
-     "k": 1.0,
+     "k": 1.06,
      "x": 0.5,
      "y": 0.5
-    },
-    "steps": [
-     {
-      "f": 0,
-      "kicker": "All 10,000 Cents",
-      "text": "In number order"
-     },
-     {
-      "f": 22,
-      "kicker": "By year",
-      "text": "A column for each year, 1910 to 1982"
-     },
-     {
-      "f": 90,
-      "kicker": "By patina",
-      "text": "Each Cent by its strongest patina (Trait Council data)"
-     },
-     {
-      "f": 160,
-      "kicker": "By wallet",
-      "text": "2,089 wallets · cents.vision, 15 Nov 2026"
-     }
-    ]
+    }
    }
   },
   {
@@ -1305,12 +1283,13 @@
    "component": "Credits",
    "props": {
     "lines": [
-     "Words: Rutherford Chang, The Creative Independent, 2017, and his statement for CENTS",
-     "Works by Rutherford Chang: We Buy White Albums · Class of 2008 · Boom Propaganda · White Albums composite",
-     "Images: Rutherford Chang; cents.gallery media library; cents.vision; UCCA Beijing installation views",
-     "Animations from CENTS images and cents.vision data · mempool.space · Princeton University Art Museum · U.S. Mint (public domain)"
-    ],
-    "url": "cents.gallery"
+     "Words: Rutherford Chang, The Creative Independent, 2017, and his CENTS statement",
+     "Works: Rutherford Chang, We Buy White Albums; Class of 2008",
+     "Sound: Rutherford Chang, Boom Propaganda; White Albums composite",
+     "Images: Rutherford Chang, cents.gallery, cents.vision, UCCA Beijing",
+     "Animations from CENTS images and cents.vision data",
+     "mempool.space · Princeton University Art Museum · U.S. Mint (public domain)"
+    ]
    }
   }
  ]

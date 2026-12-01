@@ -157,13 +157,9 @@ shot("s25_839969", P("in CENTS Block eight three"), P("and a living system"),
      "IntroPhoto", {**img("model"), "video": True, "startFrom": 150, "fit": "contain", "kicker": "CENTS Block 839969", "label": "The model, inscribed on Bitcoin",
                     "from": {"k": 1.0, "x": 0.5, "y": 0.5}, "to": {"k": 1.12, "x": 0.5, "y": 0.5}})
 shot("s26_system", P("and a living system"), P("Collectors offer readings"),
-     "The living system (shibboleth 2026-12-01 asked for better imagery and options; this is the recommended one): all 10,000 Cents "
-     "re-sorting, by year, by strongest patina, by wallet. The label follows the clip.",
-     "IntroPhoto", {**clip("an_resort"), "fit": "contain", "from": {"k": 1.0, "x": 0.5, "y": 0.5}, "to": {"k": 1.0, "x": 0.5, "y": 0.5},
-                    "steps": [{"f": 0, "kicker": "All 10,000 Cents", "text": "In number order"},
-                              {"f": 22, "kicker": "By year", "text": "A column for each year, 1910 to 1982"},
-                              {"f": 90, "kicker": "By patina", "text": "Each Cent by its strongest patina (Trait Council data)"},
-                              {"f": 160, "kicker": "By wallet", "text": "2,089 wallets · cents.vision, 15 Nov 2026"}]})
+     "The living system: a stream of Cents through a drawn prism, fanning out by strongest patina (Trait Council data). "
+     "shibboleth chose the larger prism on 2026-12-01 from the options page (round 2).",
+     "IntroPhoto", {**clip("an_prism"), "fit": "contain", "from": {"k": 1.0, "x": 0.5, "y": 0.5}, "to": {"k": 1.06, "x": 0.5, "y": 0.5}})
 
 # ---- 6. The collectors, carrying on
 shot("s27_readings", P("Collectors offer readings"), P("the collection's details"),
@@ -194,11 +190,14 @@ END = "set in motion."
 shot("s32_end", {"after_phrase": END, "plus": 1.0}, {"after_phrase": END, "plus": 4.0}, "End card.",
      "IntroEnd", {"sites": ["cents.gallery", "cents.vision"]})
 shot("s33_credits", {"after_phrase": END, "plus": 4.0}, {"at_end": True}, "Credits.",
-     "Credits", {"lines": ["Words: Rutherford Chang, The Creative Independent, 2017, and his statement for CENTS",
-                           "Works by Rutherford Chang: We Buy White Albums · Class of 2008 · Boom Propaganda · White Albums composite",
-                           "Images: Rutherford Chang; cents.gallery media library; cents.vision; UCCA Beijing installation views",
-                           "Animations from CENTS images and cents.vision data · mempool.space · Princeton University Art Museum · U.S. Mint (public domain)"],
-                 "url": "cents.gallery"})
+     "Credits", {"lines": ["Words: Rutherford Chang, The Creative Independent, 2017, and his CENTS statement",
+                           "Works: Rutherford Chang, We Buy White Albums; Class of 2008",
+                           "Sound: Rutherford Chang, Boom Propaganda; White Albums composite",
+                           "Images: Rutherford Chang, cents.gallery, cents.vision, UCCA Beijing",
+                           "Animations from CENTS images and cents.vision data",
+                           "mempool.space · Princeton University Art Museum · U.S. Mint (public domain)"]})
+# No url line on the credits in v2: the end card just before shows cents.gallery and cents.vision,
+# and with six credit lines the link's rise-in crossed the safe area (SafeText, 2026-12-01).
 
 tl = {"essay": {"title": "CENTS", "subtitle": "An introduction", "author": "shibboleth",
                 "source": "/mnt/project-files/intro-videos/intro-2min/intro_proposal_v0.5.md",
