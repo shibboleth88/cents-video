@@ -55,141 +55,145 @@ the inscriptions moved each
 cent's value from a figure
 
 15
-00:00:32,820 --> 00:00:35,759
-set by the US Treasury into an ongoing process,
+00:00:32,820 --> 00:00:34,100
+set by the US Treasury
 
 16
+00:00:34,259 --> 00:00:35,759
+into an ongoing process,
+
+17
 00:00:36,200 --> 00:00:37,820
 set and set again by the people
 
-17
+18
 00:00:37,880 --> 00:00:40,500
 who keep, read and exchange each Cent.
 
-18
+19
 00:00:41,659 --> 00:00:43,719
 It was born out of a fascination with copper
 
-19
+20
 00:00:43,799 --> 00:00:45,740
 hoarders, a strange kind of colleague
 
-20
+21
 00:00:45,780 --> 00:00:47,420
 for Rutherford Chang, who had built
 
-21
+22
 00:00:47,460 --> 00:00:49,539
 a body of artistic work around collecting
 
-22
+23
 00:00:49,600 --> 00:00:51,880
 as a practice and the systems that grow from it.
 
-23
-00:00:52,700 --> 00:00:55,200
+24
+00:00:54,200 --> 00:00:56,700
 A copper cent struck before 1983
 
-24
-00:00:55,259 --> 00:00:57,140
+25
+00:00:56,759 --> 00:00:58,640
 holds more than a cent's worth of copper.
 
-25
-00:00:57,700 --> 00:00:58,859
+26
+00:00:59,200 --> 00:01:00,359
 Chang's statement for the work
 
-26
-00:00:58,920 --> 00:01:00,920
+27
+00:01:00,420 --> 00:01:02,420
 begins from this discrepancy in value.
 
-27
-00:01:01,780 --> 00:01:03,219
+28
+00:01:03,280 --> 00:01:04,719
 He took ten thousand copper
 
-28
-00:01:03,320 --> 00:01:04,739
+29
+00:01:04,819 --> 00:01:06,239
 cents out of circulation.
 
-29
-00:01:05,260 --> 00:01:06,599
+30
+00:01:06,760 --> 00:01:08,099
 Coins made to be identical
 
-30
-00:01:06,719 --> 00:01:07,599
+31
+00:01:08,219 --> 00:01:09,099
 turned out to differ,
 
-31
-00:01:07,980 --> 00:01:10,659
+32
+00:01:09,480 --> 00:01:12,159
 each marked by its own wear, toning and color.
 
-32
-00:01:11,640 --> 00:01:13,640
+33
+00:01:13,140 --> 00:01:15,140
 These became 10,000 inscriptions
 
-33
-00:01:13,680 --> 00:01:15,700
+34
+00:01:15,180 --> 00:01:17,200
 on the decentralized network of Bitcoin,
 
-34
-00:01:16,120 --> 00:01:17,959
+35
+00:01:17,620 --> 00:01:19,459
 a melted mass of physical copper
 
-35
-00:01:18,099 --> 00:01:19,359
+36
+00:01:19,599 --> 00:01:20,859
 in CENTS Block Copper,
 
-36
-00:01:19,780 --> 00:01:20,760
+37
+00:01:21,280 --> 00:01:22,260
 a digital sculpture
 
-37
-00:01:20,819 --> 00:01:22,200
+38
+00:01:22,319 --> 00:01:23,700
 as a full-block inscription
 
-38
-00:01:22,280 --> 00:01:24,920
+39
+00:01:23,780 --> 00:01:26,420
 in CENTS Block 839969,
 
-39
-00:01:25,340 --> 00:01:27,120
+40
+00:01:26,840 --> 00:01:28,620
 and a living system whose elegant,
 
-40
-00:01:27,219 --> 00:01:29,359
+41
+00:01:28,719 --> 00:01:30,859
 prismatic form continually moves
 
-41
-00:01:29,400 --> 00:01:31,700
+42
+00:01:30,900 --> 00:01:33,200
 through value, perception and time.
 
-42
-00:01:32,840 --> 00:01:34,760
+43
+00:01:34,340 --> 00:01:36,260
 Collectors offer readings of the collection's
 
-43
-00:01:34,840 --> 00:01:36,459
+44
+00:01:36,340 --> 00:01:37,959
 details and their significances,
 
-44
-00:01:36,780 --> 00:01:39,340
+45
+00:01:38,280 --> 00:01:40,840
 cataloging every minute mark on every Cent,
 
-45
-00:01:39,760 --> 00:01:41,439
+46
+00:01:41,260 --> 00:01:42,939
 trading and exchanging the pieces
 
-46
-00:01:41,480 --> 00:01:43,579
+47
+00:01:42,980 --> 00:01:45,079
 in a continual transformation of value,
 
-47
-00:01:43,980 --> 00:01:46,480
+48
+00:01:45,480 --> 00:01:47,980
 forming a vibrant online community around the work,
 
-48
-00:01:46,780 --> 00:01:48,040
+49
+00:01:48,280 --> 00:01:49,540
 and carrying on the gesture
 
-49
-00:01:48,099 --> 00:01:49,379
+50
+00:01:49,599 --> 00:01:50,879
 that Chang set in motion.

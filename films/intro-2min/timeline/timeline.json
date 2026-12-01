@@ -4,7 +4,7 @@
   "subtitle": "An introduction",
   "author": "shibboleth",
   "source": "/mnt/project-files/intro-videos/intro-2min/intro_proposal_v0.5.md",
-  "version": "v1 (2026-11-30): script v0.6 approved by shibboleth, eee take 1"
+  "version": "v2 (2026-12-01): shibboleth's picture and sound notes of 2026-12-01 on v1; script v0.6, eee take 1"
  },
  "_what": "The CENTS introduction (about 1:58): Chang's penny lines, the medium and network, the copper hoarders and the UCCA survey, the discrepancy, ten thousand coins that differ, what they became, the collectors carrying on the gesture. Quotes from Chang only. A new picture about every 2-3 s.",
  "shots": [
@@ -21,7 +21,8 @@
    "component": "IntroTitle",
    "props": {
     "melt": "assets/intro/melt.mp4",
-    "titleAt": 66
+    "titleAt": 66,
+    "pre": "a brief introduction to"
    }
   },
   {
@@ -434,30 +435,67 @@
    }
   },
   {
-   "shot_id": "s11_ongoing",
+   "shot_id": "s11_figure",
    "start": {
     "at_phrase": "the inscriptions moved"
    },
    "end": {
-    "at_phrase": "set and set again"
+    "at_phrase": "set by the U.S. Treasury"
    },
-   "purpose": "From a figure the Treasury sets to a process.",
+   "purpose": "A cent's value as a figure.",
    "visual_kind": "code",
    "component": "IntroFigure",
    "props": {
     "items": [
      {
-      "at_phrase": "a figure set by",
+      "at_phrase": "the inscriptions moved",
       "big": "1¢",
-      "small": "set by the U.S. Treasury"
-     },
-     {
-      "at_phrase": "into an ongoing",
-      "big": "ongoing",
-      "small": "a process"
+      "small": "a figure"
      }
     ]
    }
+  },
+  {
+   "shot_id": "s11_treasury",
+   "start": {
+    "at_phrase": "set by the U.S. Treasury"
+   },
+   "end": {
+    "at_phrase": "into an ongoing"
+   },
+   "purpose": "The U.S. Treasury building while 'U.S. Treasury' is spoken (shibboleth 2026-12-01, the uploaded photograph).",
+   "visual_kind": "code",
+   "component": "IntroPhoto",
+   "props": {
+    "src": "assets/intro/treasury.jpg",
+    "w": 1500,
+    "h": 1079,
+    "kicker": "The U.S. Treasury",
+    "label": "Washington, D.C.",
+    "from": {
+     "k": 1.0,
+     "x": 0.5,
+     "y": 0.45
+    },
+    "to": {
+     "k": 1.12,
+     "x": 0.5,
+     "y": 0.4
+    }
+   }
+  },
+  {
+   "shot_id": "s11_cycle",
+   "start": {
+    "at_phrase": "into an ongoing"
+   },
+   "end": {
+    "at_phrase": "set and set again"
+   },
+   "purpose": "Arrows going round a circle in place of the words 'ongoing process' (shibboleth 2026-12-01). No text.",
+   "visual_kind": "code",
+   "component": "IntroCycle",
+   "props": {}
   },
   {
    "shot_id": "s12_people",
@@ -467,37 +505,54 @@
    "end": {
     "at_phrase": "It was born out"
    },
-   "purpose": "The people who keep, read and exchange: visitors at UCCA, a reader of the CENTS book, a collector.",
+   "purpose": "Keep, read, exchange (shibboleth 2026-12-01: the cents.vision screenshot, the traits image, the Bitcoin transactions diagram, and other possibilities; not ol1y). Keep: the 10,000 regrouping by wallet (data); read: cents.vision and the nineteen traits; exchange: Nakamoto's chain of transactions; each Cent: the nineteen traits.",
    "visual_kind": "code",
    "component": "IntroSeq",
    "props": {
     "items": [
      {
-      "src": "assets/intro/ucca_talk.jpg",
-      "w": 1200,
-      "h": 1600,
-      "label": "Visitors at UCCA Beijing, 2026"
+      "src": "assets/intro/an_keep.mp4",
+      "w": 1080,
+      "h": 850,
+      "video": true,
+      "fit": "contain",
+      "kicker": "Keep · 15 Nov 2026",
+      "label": "10,000 Cents, grouped by their 2,089 wallets (cents.vision)"
      },
      {
-      "src": "assets/intro/ucca_visitors.jpg",
-      "w": 1200,
-      "h": 1600,
-      "at_phrase": "the people who keep",
-      "label": "CENTS Block Copper at UCCA Beijing"
-     },
-     {
-      "src": "assets/intro/ucca_book.jpg",
-      "w": 1200,
+      "src": "assets/intro/vision_lab.jpg",
+      "w": 900,
       "h": 1600,
       "at_phrase": "read and exchange",
-      "label": "Reading the CENTS book, UCCA Beijing"
+      "kicker": "Read",
+      "label": "cents.vision, the Traits Lab",
+      "from": {
+       "k": 1.0,
+       "x": 0.5,
+       "y": 0.2
+      },
+      "to": {
+       "k": 1.1,
+       "x": 0.5,
+       "y": 0.25
+      }
      },
      {
-      "src": "assets/intro/mc_olly.jpg",
-      "w": 1400,
-      "h": 1400,
+      "src": "assets/intro/whitepaper.jpg",
+      "w": 1600,
+      "h": 952,
+      "fit": "contain",
       "at_phrase": "and exchange each",
-      "label": "MAKES CENTS: ol1y"
+      "kicker": "Exchange",
+      "label": "Bitcoin's transactions: Nakamoto's paper of 2008, section 2"
+     },
+     {
+      "src": "assets/intro/traits19.jpg",
+      "w": 1600,
+      "h": 900,
+      "fit": "contain",
+      "at_phrase": "each Cent",
+      "label": "The nineteen traits"
      }
     ]
    }
@@ -510,7 +565,7 @@
    "end": {
     "at_phrase": "A copper cent struck"
    },
-   "purpose": "Hoarding (penny rolls), the studio, then his body of work: the UCCA survey's title wall, the photography setup (collecting as a practice) and Art in America's review of it.",
+   "purpose": "Hoarding (penny rolls), the studio, then his body of work (shibboleth 2026-12-01): We Buy White Albums at UCCA and in the hand, with the White Albums composite under them; Class of 2008 for the systems, with Boom Propaganda heard in the pause after 'it.'.",
    "visual_kind": "code",
    "component": "IntroSeq",
    "props": {
@@ -529,35 +584,40 @@
       "label": "Chang's studio"
      },
      {
-      "src": "assets/intro/ucca_title.jpg",
-      "w": 1200,
-      "h": 1600,
+      "src": "assets/intro/wa_zoom.mp4",
+      "w": 1276,
+      "h": 720,
+      "video": true,
       "at_phrase": "who had built a body",
-      "label": "Rutherford Chang: Hundreds and Thousands, UCCA Beijing, 2026",
+      "kicker": "We Buy White Albums",
+      "label": "UCCA Beijing, 2026. Sound: White Albums composite"
+     },
+     {
+      "src": "assets/intro/wa_hands.mp4",
+      "w": 1276,
+      "h": 720,
+      "video": true,
+      "at_phrase": "collecting as a practice",
+      "kicker": "We Buy White Albums",
+      "label": "Sound: White Albums composite, Side 1 x 100"
+     },
+     {
+      "src": "assets/intro/class2008.jpg",
+      "w": 1600,
+      "h": 1128,
+      "at_phrase": "and the systems that",
+      "kicker": "Class of 2008",
+      "label": "2008 to 2012, detail. Sound: Boom Propaganda",
       "from": {
        "k": 1.0,
-       "x": 0.5,
-       "y": 0.3
+       "x": 0.3,
+       "y": 0.5
       },
       "to": {
-       "k": 1.15,
-       "x": 0.5,
-       "y": 0.28
+       "k": 1.25,
+       "x": 0.62,
+       "y": 0.4
       }
-     },
-     {
-      "src": "assets/intro/setup.jpg",
-      "w": 1600,
-      "h": 1200,
-      "at_phrase": "collecting as a practice",
-      "label": "The penny photography setup at Chang's studio"
-     },
-     {
-      "src": "assets/intro/press_aia.jpg",
-      "w": 1600,
-      "h": 1410,
-      "at_phrase": "and the systems that",
-      "label": "Art in America on the UCCA survey"
      }
     ]
    }
@@ -961,66 +1021,45 @@
    "end": {
     "at_phrase": "Collectors offer readings"
    },
-   "purpose": "The system: the work installed at UCCA, its forms together in one room, the nineteen traits, BANKABLE in Basel, one design across decades.",
+   "purpose": "The living system (shibboleth 2026-12-01 asked for better imagery and options; this is the recommended one): all 10,000 Cents re-sorting, by year, by strongest patina, by wallet. The label follows the clip.",
    "visual_kind": "code",
-   "component": "IntroSeq",
+   "component": "IntroPhoto",
    "props": {
-    "items": [
+    "src": "assets/intro/an_resort.mp4",
+    "w": 1080,
+    "h": 850,
+    "video": true,
+    "fit": "contain",
+    "from": {
+     "k": 1.0,
+     "x": 0.5,
+     "y": 0.5
+    },
+    "to": {
+     "k": 1.0,
+     "x": 0.5,
+     "y": 0.5
+    },
+    "steps": [
      {
-      "src": "assets/intro/ucca_vitrine.jpg",
-      "w": 1600,
-      "h": 1030,
-      "label": "CENTS at UCCA Beijing, 2026",
-      "from": {
-       "k": 1.0,
-       "x": 0.5,
-       "y": 0.5
-      },
-      "to": {
-       "k": 1.12,
-       "x": 0.5,
-       "y": 0.5
-      }
+      "f": 0,
+      "kicker": "All 10,000 Cents",
+      "text": "In number order"
      },
      {
-      "src": "assets/intro/ucca_case.jpg",
-      "w": 1200,
-      "h": 1600,
-      "at_phrase": "whose elegant",
-      "label": "CENTS Block Copper, the book and the model, UCCA Beijing",
-      "from": {
-       "k": 1.15,
-       "x": 0.4,
-       "y": 0.55
-      },
-      "to": {
-       "k": 1.0,
-       "x": 0.5,
-       "y": 0.5
-      }
+      "f": 22,
+      "kicker": "By year",
+      "text": "A column for each year, 1910 to 1982"
      },
      {
-      "src": "assets/intro/traits19.jpg",
-      "w": 1600,
-      "h": 900,
-      "fit": "contain",
-      "at_phrase": "prismatic form",
-      "label": "The nineteen traits"
+      "f": 90,
+      "kicker": "By patina",
+      "text": "Each Cent by its strongest patina (Trait Council data)"
      },
      {
-      "src": "assets/intro/bankable.jpg",
-      "w": 761,
-      "h": 761,
-      "fit": "contain",
-      "at_phrase": "through value",
-      "label": "BANKABLE, Basel Social Club, 2025"
-     },
-     {
-      "src": "assets/intro/ucca_group.jpg",
-      "w": 1600,
-      "h": 1200,
-      "at_phrase": "perception and time",
-      "label": "Visitors in the CENTS room, UCCA Beijing"
+      "f": 160,
+      "kicker": "By wallet",
+      "text": "2,089 wallets · cents.vision, 15 Nov 2026"
      }
     ]
    }
@@ -1033,23 +1072,43 @@
    "end": {
     "at_phrase": "cataloging every minute"
    },
-   "purpose": "Collectors and their readings: MAKES CENTS, then the Trait Council's process.",
+   "purpose": "Readings (no MAKES CENTS stills, shibboleth 2026-12-01): the Traits Atlas on cents.vision, its Verdigris page, the Trait Council's process.",
    "visual_kind": "code",
    "component": "IntroSeq",
    "props": {
     "items": [
      {
-      "src": "assets/intro/mc_rees.jpg",
-      "w": 1400,
-      "h": 1400,
-      "label": "MAKES CENTS: David Rees"
+      "src": "assets/intro/vision_atlas.jpg",
+      "w": 900,
+      "h": 1600,
+      "label": "cents.vision, the Traits Atlas",
+      "from": {
+       "k": 1.0,
+       "x": 0.5,
+       "y": 0.2
+      },
+      "to": {
+       "k": 1.1,
+       "x": 0.5,
+       "y": 0.22
+      }
      },
      {
-      "src": "assets/intro/mc_archivist.jpg",
-      "w": 1600,
+      "src": "assets/intro/vision_verdigris.jpg",
+      "w": 900,
       "h": 1600,
       "at_phrase": "the collection's details",
-      "label": "MAKES CENTS: Archivist"
+      "label": "The Traits Atlas: Verdigris",
+      "from": {
+       "k": 1.0,
+       "x": 0.5,
+       "y": 0.35
+      },
+      "to": {
+       "k": 1.15,
+       "x": 0.5,
+       "y": 0.45
+      }
      },
      {
       "src": "assets/189/trait_council_s1075.jpg",
@@ -1070,25 +1129,24 @@
    "end": {
     "at_phrase": "trading and exchanging"
    },
-   "purpose": "Every minute mark: a slow push onto one Cent's surface.",
+   "purpose": "Every minute mark: one Cent's catalog entry, its nine traits set one after another (Trait Council data, Sep 2026).",
    "visual_kind": "code",
-   "component": "IntroPhoto",
+   "component": "IntroCatalog",
    "props": {
-    "src": "hires/1328.webp",
-    "w": 1050,
-    "h": 1050,
-    "fit": "contain",
-    "label": "Cent #1328 · Fingerprints, White Drips and Streaks",
-    "from": {
-     "k": 1.0,
-     "x": 0.5,
-     "y": 0.5
-    },
-    "to": {
-     "k": 2.2,
-     "x": 0.45,
-     "y": 0.42
-    }
+    "front": "hires/9344.webp",
+    "n": 9344,
+    "head": "1974",
+    "tags": [
+     "Faceless",
+     "Notable Gold",
+     "Notable Abraded",
+     "Corroded",
+     "Orange",
+     "Significant Obsidian",
+     "Significant Red",
+     "Significant Verdigris",
+     "Contaminated: Blood"
+    ]
    }
   },
   {
@@ -1099,26 +1157,38 @@
    "end": {
     "at_phrase": "forming a vibrant"
    },
-   "purpose": "Exchange: the image used at Christie's for CENTS Block 839969 (auction, June 2024, per Chang's statement page).",
+   "purpose": "Exchange, from the data: the Cents whose wallet changed in three weeks of cents.vision snapshots; then the Market.",
    "visual_kind": "code",
-   "component": "IntroPhoto",
+   "component": "IntroSeq",
    "props": {
-    "src": "assets/intro/block_christies.jpg",
-    "w": 1500,
-    "h": 1500,
-    "fit": "contain",
-    "kicker": "Christie's, June 2024",
-    "label": "The image of CENTS Block 839969 used at the auction",
-    "from": {
-     "k": 1.0,
-     "x": 0.5,
-     "y": 0.5
-    },
-    "to": {
-     "k": 1.1,
-     "x": 0.5,
-     "y": 0.5
-    }
+    "items": [
+     {
+      "src": "assets/intro/an_moved.mp4",
+      "w": 1080,
+      "h": 850,
+      "video": true,
+      "fit": "contain",
+      "kicker": "Changed wallets",
+      "label": "58 Cents, 25 Oct to 15 Nov 2026 · cents.vision"
+     },
+     {
+      "src": "assets/intro/vision_market.jpg",
+      "w": 900,
+      "h": 1600,
+      "at_phrase": "continual transformation",
+      "label": "cents.vision, the Lab Market",
+      "from": {
+       "k": 1.2,
+       "x": 0.5,
+       "y": 0.45
+      },
+      "to": {
+       "k": 1.0,
+       "x": 0.5,
+       "y": 0.4
+      }
+     }
+    ]
    }
   },
   {
@@ -1129,38 +1199,43 @@
    "end": {
     "at_phrase": "and carrying on"
    },
-   "purpose": "The community: MAKES CENTS conversations, in quick cuts.",
+   "purpose": "The community: collectors' Walls and the Sets on cents.vision (wallet addresses hidden in the capture).",
    "visual_kind": "code",
    "component": "IntroSeq",
    "props": {
     "items": [
      {
-      "src": "assets/intro/mc_dazza.jpg",
-      "w": 1400,
-      "h": 1400,
-      "label": "MAKES CENTS: dazza9"
+      "src": "assets/intro/vision_collectors.jpg",
+      "w": 900,
+      "h": 1600,
+      "label": "cents.vision, Collectors: claimed Walls",
+      "from": {
+       "k": 1.0,
+       "x": 0.5,
+       "y": 0.2
+      },
+      "to": {
+       "k": 1.0,
+       "x": 0.5,
+       "y": 0.45
+      }
      },
      {
-      "src": "assets/intro/mc_lehnen.jpg",
-      "w": 1400,
-      "h": 1400,
-      "at_phrase": "online community",
-      "label": "MAKES CENTS: Dr. Martin Lehnen"
-     },
-     {
-      "src": "assets/intro/mc_proper.jpg",
-      "w": 1400,
-      "h": 1400,
+      "src": "assets/intro/vision_sets.jpg",
+      "w": 900,
+      "h": 1600,
       "at_phrase": "around the work",
-      "label": "MAKES CENTS: proper"
-     },
-     {
-      "src": "assets/intro/mc_sk.jpg",
-      "w": 1400,
-      "h": 1400,
-      "at_phrase": "the work and",
-      "plus": 0.15,
-      "label": "MAKES CENTS: SK"
+      "label": "cents.vision, the Sets",
+      "from": {
+       "k": 1.0,
+       "x": 0.5,
+       "y": 0.2
+      },
+      "to": {
+       "k": 1.1,
+       "x": 0.5,
+       "y": 0.25
+      }
      }
     ]
    }
@@ -1229,9 +1304,9 @@
    "props": {
     "lines": [
      "Words: Rutherford Chang, The Creative Independent, 2017, and his statement for CENTS",
-     "Images: Rutherford Chang; cents.gallery media library; cents.vision",
-     "UCCA Beijing installation views; MAKES CENTS",
-     "mempool.space · Princeton University Art Museum · U.S. Mint (public domain)"
+     "Works by Rutherford Chang: We Buy White Albums · Class of 2008 · Boom Propaganda · White Albums composite",
+     "Images: Rutherford Chang; cents.gallery media library; cents.vision; UCCA Beijing installation views",
+     "Animations from CENTS images and cents.vision data · mempool.space · Princeton University Art Museum · U.S. Mint (public domain)"
     ],
     "url": "cents.gallery"
    }

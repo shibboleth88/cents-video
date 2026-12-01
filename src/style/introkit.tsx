@@ -1,5 +1,5 @@
 import React from "react";
-import { Img, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { EASE, useShotFade } from "./motion";
 import { Imagery, SafeText } from "./Safe";
 import { findPhrase, type Alignment } from "../lib/timeline";
@@ -77,8 +77,8 @@ const Framed: React.FC<{ src: string; w: number; h: number; box: typeof PIC; fit
 
 /* ------------------------------------------------------------------------------------------------ */
 /** The opening: the web introduction's cent sign melts into nothing, and the title rises where it was. */
-export const IntroTitle: React.FC<Anchored & { melt: string; titleAt: number }> = (props) => {
-  const { melt, titleAt } = props;
+export const IntroTitle: React.FC<Anchored & { melt: string; titleAt: number; pre?: string }> = (props) => {
+  const { melt, titleAt, pre } = props;
   const frame = useCurrentFrame();
   const t = ramp(frame, titleAt, 18);
   const by = ramp(frame, titleAt + 10, 16);
@@ -88,6 +88,11 @@ export const IntroTitle: React.FC<Anchored & { melt: string; titleAt: number }> 
         {/* the melt's last drips sat behind the byline (v1 check still at 3.4 s): it fades as the title comes up */}
         <OffthreadVideo src={staticFile(melt)} muted style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, opacity: 1 - 0.85 * t }} />
       </Imagery>
+      {/* shibboleth 2026-12-01: the card reads "a brief introduction to CENTS by Rutherford Chang" */}
+      {pre ? <div style={{ position: "absolute", left: 104, width: 732, top: 600, textAlign: "center", opacity: by }}>
+        <SafeText role="body" fontSize={56} maxLines={1} color={L.dim}
+                  style={{ ...fraunces(50, 72), fontStyle: "italic", fontWeight: 300 }}>{pre}</SafeText>
+      </div> : null}
       <div style={{ position: "absolute", left: 104, width: 732, top: 700, textAlign: "center", opacity: t, transform: `translateY(${(1 - t) * 24}px)` }}>
         <SafeText role="display" fontSize={190} maxLines={1} color={L.ink}
                   style={{ ...fraunces(0, 144), fontWeight: 200, letterSpacing: "0.06em", lineHeight: 1 }}>CENTS</SafeText>
@@ -104,13 +109,16 @@ export const IntroTitle: React.FC<Anchored & { melt: string; titleAt: number }> 
 /** One picture, large, with a slow camera move and a label that names it. */
 export const IntroPhoto: React.FC<Anchored & {
   src: string; w: number; h: number; label?: string; kicker?: string; fit?: "cover" | "contain";
-  from?: Cam; to?: Cam; video?: boolean; startFrom?: number;
+  from?: Cam; to?: Cam; video?: boolean; startFrom?: number; steps?: { f: number; kicker?: string; text?: string }[];
 }> = (props) => {
-  const { src, w, h, label, kicker, fit = "cover", from = { k: 1.0, x: 0.5, y: 0.5 }, to = { k: 1.08, x: 0.5, y: 0.5 }, video, startFrom } = props;
+  const { src, w, h, fit = "cover", from = { k: 1.0, x: 0.5, y: 0.5 }, to = { k: 1.08, x: 0.5, y: 0.5 }, video, startFrom, steps } = props;
   const frame = useCurrentFrame();
   const fade = useShotFade();
   const cam = useCam(from, to);
-  const lab = ramp(frame, 4, 10);
+  // steps: the label follows what the clip is doing (frames counted from the shot's start); the last step reached shows
+  const st = steps ? steps.filter((x) => frame >= x.f).pop() : undefined;
+  const label = st ? st.text : props.label, kicker = st ? st.kicker : props.kicker;
+  const lab = st ? ramp(frame, st.f, 6) : ramp(frame, 4, 10);
   return (
     <div style={{ position: "absolute", inset: 0, background: L.bg, opacity: fade }}>
       <Imagery><Framed src={src} w={w} h={h} box={PIC} fit={fit} cam={cam} video={video} startFrom={startFrom} /></Imagery>
@@ -122,7 +130,7 @@ export const IntroPhoto: React.FC<Anchored & {
 /* ------------------------------------------------------------------------------------------------ */
 /** Several pictures in quick succession, each on its own phrase, under one label line that follows them. */
 export const IntroSeq: React.FC<Anchored & {
-  items: { at_phrase?: string; plus?: number; src: string; w: number; h: number; label?: string; fit?: "cover" | "contain"; from?: Cam; to?: Cam }[];
+  items: { at_phrase?: string; plus?: number; src: string; w: number; h: number; label?: string; kicker?: string; fit?: "cover" | "contain"; from?: Cam; to?: Cam; video?: boolean; startFrom?: number }[];
   kicker?: string;
 }> = (props) => {
   const { items, kicker } = props;
@@ -141,8 +149,12 @@ export const IntroSeq: React.FC<Anchored & {
   const pop = ramp(frame, fs[cur]!, 4);
   return (
     <div style={{ position: "absolute", inset: 0, background: L.bg, opacity: fade }}>
-      <Imagery><div style={{ opacity: 0.35 + 0.65 * pop }}><Framed src={it.src} w={it.w} h={it.h} box={PIC} fit={it.fit ?? "cover"} cam={cam} /></div></Imagery>
-      <Label text={it.label} kicker={kicker} />
+      <Imagery><div style={{ opacity: 0.35 + 0.65 * pop }}>
+        {/* a clip item starts from its own first frame (or startFrom) when it comes up, not from the shot's start */}
+        {it.video ? <Sequence from={fs[cur]!} layout="none"><Framed src={it.src} w={it.w} h={it.h} box={PIC} fit={it.fit ?? "cover"} cam={cam} video startFrom={it.startFrom} /></Sequence>
+          : <Framed src={it.src} w={it.w} h={it.h} box={PIC} fit={it.fit ?? "cover"} cam={cam} />}
+      </div></Imagery>
+      <Label text={it.label} kicker={it.kicker ?? kicker} />
     </div>
   );
 };
@@ -484,7 +496,118 @@ export const IntroEnd: React.FC<Anchored & { sites: string[] }> = (props) => {
 };
 
 /** These read the recording (phrases), so the shot runner hands them the alignment. */
-for (const C of [IntroTitle, IntroPhoto, IntroSeq, IntroQuote, IntroFigure, IntroFlash, IntroBurst, IntroTriple, IntroForms, IntroPost, IntroNetwork, IntroEnd])
+
+/* ------------------------------------------------------------------------------------------------ */
+/**
+ * Arrows going round a circle (shibboleth 2026-12-01: "instead of the text 'ongoing process' put an animation there
+ * of arrows going in a circle"). Three arcs chase each other; no words. A drawing of a cycle, nothing more.
+ */
+export const IntroCycle: React.FC<Anchored & { arrows?: number; r?: number }> = (props) => {
+  const { arrows = 3, r = 250 } = props;
+  const frame = useCurrentFrame();
+  const fade = useShotFade();
+  const grow = ramp(frame, 0, 16);
+  const cx = 540, cy = 760, rot = frame * 2.2;               // degrees per frame: one turn in about 5.5 s
+  const span = (360 / arrows) * 0.72 * grow;
+  const arc = (a0: number, a1: number) => {
+    const p = (a: number) => [cx + r * Math.cos((a * Math.PI) / 180), cy + r * Math.sin((a * Math.PI) / 180)];
+    const [x0, y0] = p(a0), [x1, y1] = p(a1);
+    return `M ${x0} ${y0} A ${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1} ${y1}`;
+  };
+  return (
+    <div style={{ position: "absolute", inset: 0, opacity: fade, background: L.bg }}>
+      <Imagery>
+        <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+          <circle cx={cx} cy={cy} r={r} stroke="#2a1d18" strokeWidth={4} fill="none" />
+          {Array.from({ length: arrows }, (_, i) => {
+            const a0 = rot + (i * 360) / arrows, a1 = a0 + span, t = ((a1 * Math.PI) / 180);
+            const hx = cx + r * Math.cos(t), hy = cy + r * Math.sin(t);
+            const dir = t + Math.PI / 2, hs = 46;              // arrowhead along the tangent
+            const pts = [[hx + Math.cos(dir) * hs, hy + Math.sin(dir) * hs],
+                         [hx + Math.cos(dir + 2.5) * hs * 0.75, hy + Math.sin(dir + 2.5) * hs * 0.75],
+                         [hx + Math.cos(dir - 2.5) * hs * 0.75, hy + Math.sin(dir - 2.5) * hs * 0.75]];
+            return (
+              <g key={i} opacity={grow}>
+                <path d={arc(a0, a1)} stroke={i === 0 ? BRIGHT : L.hi} strokeWidth={22} fill="none" strokeLinecap="round" />
+                <polygon points={pts.map((q) => q.join(",")).join(" ")} fill={i === 0 ? BRIGHT : L.hi} />
+              </g>
+            );
+          })}
+        </svg>
+      </Imagery>
+    </div>
+  );
+};
+
+/* ------------------------------------------------------------------------------------------------ */
+/**
+ * One Cent and its catalog entry: the obverse large, its traits (Trait Council data, Sep 2026) set one after another
+ * beside it as the line goes on, spread evenly across the shot. Every tag is a value in the data, never a reading of ours.
+ */
+export const IntroCatalog: React.FC<Anchored & { front: string; n: number; head: string; tags: string[]; from?: Cam; to?: Cam }> = (props) => {
+  const { front, n, head, tags } = props;
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const fade = useShotFade();
+  const cam = useCam(props.from ?? { k: 1.0, x: 0.5, y: 0.5 }, props.to ?? { k: 1.25, x: 0.5, y: 0.45 });
+  const D = 560, S = (D / 0.815) * cam.k;
+  const every = Math.max(3, Math.floor((durationInFrames - 14) / Math.max(1, tags.length)));
+  return (
+    <div style={{ position: "absolute", inset: 0, opacity: fade, background: L.bg }}>
+      <Imagery>
+        <div style={{ position: "absolute", left: 540 - D / 2, top: 320, width: D, height: D, borderRadius: "50%", overflow: "hidden" }}>
+          <Img src={staticFile(front)} style={{ position: "absolute", left: D / 2 - cam.x * S, top: D / 2 - cam.y * S, width: S, height: S }} />
+        </div>
+      </Imagery>
+      <div style={{ position: "absolute", left: 104, width: 756, top: 920 }}>
+        <SafeText role="label" fontSize={42} maxLines={1} style={caps(42, BRIGHT)}>{`Cent #${n} · ${head}`}</SafeText>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 14, marginTop: 22 }}>
+          {tags.map((t, i) => { const o = ramp(frame, 6 + i * every, 4); return (
+            <div key={i} style={{ opacity: o, transform: `translateY(${(1 - o) * 10}px)`, border: `3px solid ${L.hi}`, borderRadius: 10, padding: "6px 16px" }}>
+              <SafeText role="label" fontSize={42} maxLines={1} color={L.ink} style={{ fontFamily: L.sans, fontWeight: 500 }}>{t}</SafeText>
+            </div>); })}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/* ------------------------------------------------------------------------------------------------ */
+/**
+ * The forms of the work on the faces of one turning block: the label names the face that is turned to the viewer.
+ * A drawing that holds real pictures; it claims only that these are forms of one work.
+ */
+export const IntroPrism: React.FC<Anchored & { faces: { src: string; label: string; kicker?: string; fit?: "cover" | "contain" }[]; turns?: number }> = (props) => {
+  const { faces, turns = 1 } = props;
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const fade = useShotFade();
+  const n = faces.length, side = 620;
+  const apothem = side / (2 * Math.tan(Math.PI / n));
+  // ease between faces: hold on each, then turn, so every face is readable
+  const per = durationInFrames / (n * turns), k = frame / per, base = Math.floor(k), into = k - base;
+  const step = base + interpolate(into, [0.55, 1], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE.inOut });
+  const angle = -step * (360 / n);
+  const front = ((Math.round(step) % n) + n) % n;
+  return (
+    <div style={{ position: "absolute", inset: 0, opacity: fade, background: L.bg }}>
+      <Imagery>
+        <div style={{ position: "absolute", left: 540 - side / 2, top: 400, width: side, height: side, perspective: 2200 }}>
+          <div style={{ position: "absolute", inset: 0, transformStyle: "preserve-3d", transform: `translateZ(${-apothem}px) rotateY(${angle}deg)` }}>
+            {faces.map((f, i) => (
+              <div key={i} style={{ position: "absolute", inset: 0, backfaceVisibility: "hidden", background: "#16110f", overflow: "hidden",
+                                    transform: `rotateY(${(i * 360) / n}deg) translateZ(${apothem}px)`, outline: `2px solid ${L.hi}` }}>
+                <Img src={staticFile(f.src)} style={{ width: "100%", height: "100%", objectFit: f.fit ?? "cover" }} />
+              </div>))}
+          </div>
+        </div>
+      </Imagery>
+      <Label text={faces[front]!.label} kicker={faces[front]!.kicker} />
+    </div>
+  );
+};
+
+for (const C of [IntroTitle, IntroPhoto, IntroSeq, IntroQuote, IntroFigure, IntroFlash, IntroBurst, IntroTriple, IntroForms, IntroPost, IntroNetwork, IntroEnd, IntroCycle, IntroCatalog, IntroPrism])
   (C as any).wantsAlignment = true;
 
-export const INTROKIT = { IntroTitle, IntroPhoto, IntroSeq, IntroQuote, IntroFigure, IntroFlash, IntroBurst, IntroTriple, IntroForms, IntroPost, IntroNetwork, IntroEnd } as const;
+export const INTROKIT = { IntroTitle, IntroPhoto, IntroSeq, IntroQuote, IntroFigure, IntroFlash, IntroBurst, IntroTriple, IntroForms, IntroPost, IntroNetwork, IntroEnd, IntroCycle, IntroCatalog, IntroPrism } as const;

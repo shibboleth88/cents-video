@@ -15,6 +15,8 @@ def img(k):
     if k not in A: sys.exit(f"asset {k!r} is not in assets.json")
     a = A[k]
     return {"src": "assets/" + a["staged_as"], "w": a["width"], "h": a["height"]}
+def clip(k):
+    a = img(k); return {**a, "video": True}
 def front(n):
     p = ROOT / f"public/hires/{n}.webp"
     if not p.exists(): sys.exit(f"front {n} is not in public/hires (stage_assets.py)")
@@ -34,7 +36,7 @@ STATEMENT = "Statement for CENTS"
 # ---- 1. Chang's words about the penny
 shot("s01_title", {"at_start": True}, P("I'm going to start"),
      "The web introduction's cent sign melts away and the title rises where it was. Not black at frame 0: the sign is there.",
-     "IntroTitle", {"melt": "assets/" + A["melt"]["staged_as"], "titleAt": 66})
+     "IntroTitle", {"melt": "assets/" + A["melt"]["staged_as"], "titleAt": 66, "pre": "a brief introduction to"})
 shot("s02_hoard", P("I'm going to start"), P("The penny, he said"),
      "Chang's line lit as he is quoted, over his studio desk of pennies (dimmed).",
      "IntroQuote", {"quote": {"at_phrase": "I'm going to start", "text": "I'm going to start hoarding pennies."}, "who": CHANG, "where": TCI,
@@ -72,28 +74,37 @@ shot("s09_mosaic", P("Ten thousand copper cents inscribed on Bitcoin"), P("Relea
 shot("s10_one_sat", P("Released for next"), P("the inscriptions moved"),
      "Released at one satoshi each. No dollar price.",
      "IntroFigure", {"items": [{"at_phrase": "Released for next", "big": "1 satoshi", "small": "each, at release"}]})
-shot("s11_ongoing", P("the inscriptions moved"), P("set and set again"),
-     "From a figure the Treasury sets to a process.",
-     "IntroFigure", {"items": [{"at_phrase": "a figure set by", "big": "1¢", "small": "set by the U.S. Treasury"},
-                               {"at_phrase": "into an ongoing", "big": "ongoing", "small": "a process"}]})
+shot("s11_figure", P("the inscriptions moved"), P("set by the U.S. Treasury"),
+     "A cent's value as a figure.",
+     "IntroFigure", {"items": [{"at_phrase": "the inscriptions moved", "big": "1¢", "small": "a figure"}]})
+shot("s11_treasury", P("set by the U.S. Treasury"), P("into an ongoing"),
+     "The U.S. Treasury building while 'U.S. Treasury' is spoken (shibboleth 2026-12-01, the uploaded photograph).",
+     "IntroPhoto", {**img("treasury"), "kicker": "The U.S. Treasury", "label": "Washington, D.C.", "from": {"k": 1.0, "x": 0.5, "y": 0.45}, "to": {"k": 1.12, "x": 0.5, "y": 0.4}})
+shot("s11_cycle", P("into an ongoing"), P("set and set again"),
+     "Arrows going round a circle in place of the words 'ongoing process' (shibboleth 2026-12-01). No text.",
+     "IntroCycle", {})
 shot("s12_people", P("set and set again"), P("It was born out"),
-     "The people who keep, read and exchange: visitors at UCCA, a reader of the CENTS book, a collector.",
+     "Keep, read, exchange (shibboleth 2026-12-01: the cents.vision screenshot, the traits image, the Bitcoin transactions diagram, "
+     "and other possibilities; not ol1y). Keep: the 10,000 regrouping by wallet (data); read: cents.vision and the nineteen traits; "
+     "exchange: Nakamoto's chain of transactions; each Cent: the nineteen traits.",
      "IntroSeq", {"items": [
-         {**img("ucca_talk"), "label": "Visitors at UCCA Beijing, 2026"},
-         {**img("ucca_visitors"), "at_phrase": "the people who keep", "label": "CENTS Block Copper at UCCA Beijing"},
-         {**img("ucca_book"), "at_phrase": "read and exchange", "label": "Reading the CENTS book, UCCA Beijing"},
-         {**img("mc_olly"), "at_phrase": "and exchange each", "label": "MAKES CENTS: ol1y"}]})
+         {**clip("an_keep"), "fit": "contain", "kicker": "Keep · 15 Nov 2026", "label": "10,000 Cents, grouped by their 2,089 wallets (cents.vision)"},
+         {**img("vision_lab"), "at_phrase": "read and exchange", "kicker": "Read", "label": "cents.vision, the Traits Lab",
+          "from": {"k": 1.0, "x": 0.5, "y": 0.2}, "to": {"k": 1.1, "x": 0.5, "y": 0.25}},
+         {**img("whitepaper"), "fit": "contain", "at_phrase": "and exchange each", "kicker": "Exchange", "label": "Bitcoin's transactions: Nakamoto's paper of 2008, section 2"},
+         {**img("traits19"), "fit": "contain", "at_phrase": "each Cent", "label": "The nineteen traits"}]})
 
 # ---- 3. The hoarders, Chang's practice, the discrepancy
 shot("s13_practice", P("It was born out"), P("A copper cent struck"),
-     "Hoarding (penny rolls), the studio, then his body of work: the UCCA survey's title wall, the photography setup (collecting as a practice) and Art in America's review of it.",
+     "Hoarding (penny rolls), the studio, then his body of work (shibboleth 2026-12-01): We Buy White Albums at UCCA and in the hand, "
+     "with the White Albums composite under them; Class of 2008 for the systems, with Boom Propaganda heard in the pause after 'it.'.",
      "IntroSeq", {"items": [
          {**img("rolls"), "label": "Penny rolls at Chang's studio"},
          {**img("studio"), "at_phrase": "a strange kind of", "label": "Chang's studio"},
-         {**img("ucca_title"), "at_phrase": "who had built a body", "label": "Rutherford Chang: Hundreds and Thousands, UCCA Beijing, 2026",
-          "from": {"k": 1.0, "x": 0.5, "y": 0.3}, "to": {"k": 1.15, "x": 0.5, "y": 0.28}},
-         {**img("setup"), "at_phrase": "collecting as a practice", "label": "The penny photography setup at Chang's studio"},
-         {**img("press_aia"), "at_phrase": "and the systems that", "label": "Art in America on the UCCA survey"}]})
+         {**clip("wa_zoom"), "at_phrase": "who had built a body", "kicker": "We Buy White Albums", "label": "UCCA Beijing, 2026. Sound: White Albums composite"},
+         {**clip("wa_hands"), "at_phrase": "collecting as a practice", "kicker": "We Buy White Albums", "label": "Sound: White Albums composite, Side 1 x 100"},
+         {**img("class2008"), "at_phrase": "and the systems that", "kicker": "Class of 2008", "label": "2008 to 2012, detail. Sound: Boom Propaganda",
+          "from": {"k": 1.0, "x": 0.3, "y": 0.5}, "to": {"k": 1.25, "x": 0.62, "y": 0.4}}]})
 shot("s14_1974", P("A copper cent struck"), P("holds more than"),
      "Copper cents, each from before 1983: four Cents dated 1974.",
      "IntroPhoto", {**img("one_year_1974"), "fit": "contain", "label": "Four Cents dated 1974", "from": {"k": 1.0, "x": 0.5, "y": 0.5}, "to": {"k": 1.5, "x": 0.38, "y": 0.5}})
@@ -146,36 +157,37 @@ shot("s25_839969", P("in CENTS Block eight three"), P("and a living system"),
      "IntroPhoto", {**img("model"), "video": True, "startFrom": 150, "fit": "contain", "kicker": "CENTS Block 839969", "label": "The model, inscribed on Bitcoin",
                     "from": {"k": 1.0, "x": 0.5, "y": 0.5}, "to": {"k": 1.12, "x": 0.5, "y": 0.5}})
 shot("s26_system", P("and a living system"), P("Collectors offer readings"),
-     "The system: the work installed at UCCA, its forms together in one room, the nineteen traits, BANKABLE in Basel, one design across decades.",
-     "IntroSeq", {"items": [
-         {**img("ucca_vitrine"), "label": "CENTS at UCCA Beijing, 2026", "from": {"k": 1.0, "x": 0.5, "y": 0.5}, "to": {"k": 1.12, "x": 0.5, "y": 0.5}},
-         {**img("ucca_case"), "at_phrase": "whose elegant", "label": "CENTS Block Copper, the book and the model, UCCA Beijing",
-          "from": {"k": 1.15, "x": 0.4, "y": 0.55}, "to": {"k": 1.0, "x": 0.5, "y": 0.5}},
-         {**img("traits19"), "fit": "contain", "at_phrase": "prismatic form", "label": "The nineteen traits"},
-         {**img("bankable"), "fit": "contain", "at_phrase": "through value", "label": "BANKABLE, Basel Social Club, 2025"},
-         {**img("ucca_group"), "at_phrase": "perception and time", "label": "Visitors in the CENTS room, UCCA Beijing"}]})
+     "The living system (shibboleth 2026-12-01 asked for better imagery and options; this is the recommended one): all 10,000 Cents "
+     "re-sorting, by year, by strongest patina, by wallet. The label follows the clip.",
+     "IntroPhoto", {**clip("an_resort"), "fit": "contain", "from": {"k": 1.0, "x": 0.5, "y": 0.5}, "to": {"k": 1.0, "x": 0.5, "y": 0.5},
+                    "steps": [{"f": 0, "kicker": "All 10,000 Cents", "text": "In number order"},
+                              {"f": 22, "kicker": "By year", "text": "A column for each year, 1910 to 1982"},
+                              {"f": 90, "kicker": "By patina", "text": "Each Cent by its strongest patina (Trait Council data)"},
+                              {"f": 160, "kicker": "By wallet", "text": "2,089 wallets · cents.vision, 15 Nov 2026"}]})
 
 # ---- 6. The collectors, carrying on
 shot("s27_readings", P("Collectors offer readings"), P("cataloging every minute"),
-     "Collectors and their readings: MAKES CENTS, then the Trait Council's process.",
+     "Readings (no MAKES CENTS stills, shibboleth 2026-12-01): the Traits Atlas on cents.vision, its Verdigris page, the Trait Council's process.",
      "IntroSeq", {"items": [
-         {**img("mc_rees"), "label": "MAKES CENTS: David Rees"},
-         {**img("mc_archivist"), "at_phrase": "the collection's details", "label": "MAKES CENTS: Archivist"},
+         {**img("vision_atlas"), "label": "cents.vision, the Traits Atlas", "from": {"k": 1.0, "x": 0.5, "y": 0.2}, "to": {"k": 1.1, "x": 0.5, "y": 0.22}},
+         {**img("vision_verdigris"), "at_phrase": "the collection's details", "label": "The Traits Atlas: Verdigris", "from": {"k": 1.0, "x": 0.5, "y": 0.35}, "to": {"k": 1.15, "x": 0.5, "y": 0.45}},
          {**img("trait_council"), "fit": "contain", "at_phrase": "and their significances", "label": "The Trait Council's process"}]})
 shot("s28_mark", P("cataloging every minute"), P("trading and exchanging"),
-     "Every minute mark: a slow push onto one Cent's surface.",
-     "IntroPhoto", {"src": front(1328), "w": 1050, "h": 1050, "fit": "contain", "label": "Cent #1328 · Fingerprints, White Drips and Streaks",
-                    "from": {"k": 1.0, "x": 0.5, "y": 0.5}, "to": {"k": 2.2, "x": 0.45, "y": 0.42}})
+     "Every minute mark: one Cent's catalog entry, its nine traits set one after another (Trait Council data, Sep 2026).",
+     "IntroCatalog", {"front": front(9344), "n": 9344, "head": "1974",
+                      "tags": ["Faceless", "Notable Gold", "Notable Abraded", "Corroded", "Orange", "Significant Obsidian",
+                               "Significant Red", "Significant Verdigris", "Contaminated: Blood"]})
 shot("s29_exchange", P("trading and exchanging"), P("forming a vibrant"),
-     "Exchange: the image used at Christie's for CENTS Block 839969 (auction, June 2024, per Chang's statement page).",
-     "IntroPhoto", {**img("block_christies"), "fit": "contain", "kicker": "Christie's, June 2024", "label": "The image of CENTS Block 839969 used at the auction", **CAM_IN})
-shot("s30_community", P("forming a vibrant"), P("and carrying on"),
-     "The community: MAKES CENTS conversations, in quick cuts.",
+     "Exchange, from the data: the Cents whose wallet changed in three weeks of cents.vision snapshots; then the Market.",
      "IntroSeq", {"items": [
-         {**img("mc_dazza"), "label": "MAKES CENTS: dazza9"},
-         {**img("mc_lehnen"), "at_phrase": "online community", "label": "MAKES CENTS: Dr. Martin Lehnen"},
-         {**img("mc_proper"), "at_phrase": "around the work", "label": "MAKES CENTS: proper"},
-         {**img("mc_sk"), "at_phrase": "the work and", "plus": 0.15, "label": "MAKES CENTS: SK"}]})
+         {**clip("an_moved"), "fit": "contain", "kicker": "Changed wallets", "label": "58 Cents, 25 Oct to 15 Nov 2026 · cents.vision"},
+         {**img("vision_market"), "at_phrase": "continual transformation", "label": "cents.vision, the Lab Market",
+          "from": {"k": 1.2, "x": 0.5, "y": 0.45}, "to": {"k": 1.0, "x": 0.5, "y": 0.4}}]})
+shot("s30_community", P("forming a vibrant"), P("and carrying on"),
+     "The community: collectors' Walls and the Sets on cents.vision (wallet addresses hidden in the capture).",
+     "IntroSeq", {"items": [
+         {**img("vision_collectors"), "label": "cents.vision, Collectors: claimed Walls", "from": {"k": 1.0, "x": 0.5, "y": 0.2}, "to": {"k": 1.0, "x": 0.5, "y": 0.45}},
+         {**img("vision_sets"), "at_phrase": "around the work", "label": "cents.vision, the Sets", "from": {"k": 1.0, "x": 0.5, "y": 0.2}, "to": {"k": 1.1, "x": 0.5, "y": 0.25}}]})
 shot("s31_carry", P("and carrying on"), {"after_phrase": "set in motion.", "plus": 1.0},
      "Carrying on: people around the work at UCCA. No closing on an ending.",
      "IntroPhoto", {**img("ucca_wide"), "label": "UCCA Beijing, 2026", "from": {"k": 1.0, "x": 0.5, "y": 0.5}, "to": {"k": 1.15, "x": 0.55, "y": 0.5}})
@@ -184,14 +196,14 @@ shot("s32_end", {"after_phrase": END, "plus": 1.0}, {"after_phrase": END, "plus"
      "IntroEnd", {"sites": ["cents.gallery", "cents.vision"]})
 shot("s33_credits", {"after_phrase": END, "plus": 4.0}, {"at_end": True}, "Credits.",
      "Credits", {"lines": ["Words: Rutherford Chang, The Creative Independent, 2017, and his statement for CENTS",
-                           "Images: Rutherford Chang; cents.gallery media library; cents.vision",
-                           "UCCA Beijing installation views; MAKES CENTS",
-                           "mempool.space · Princeton University Art Museum · U.S. Mint (public domain)"],
+                           "Works by Rutherford Chang: We Buy White Albums · Class of 2008 · Boom Propaganda · White Albums composite",
+                           "Images: Rutherford Chang; cents.gallery media library; cents.vision; UCCA Beijing installation views",
+                           "Animations from CENTS images and cents.vision data · mempool.space · Princeton University Art Museum · U.S. Mint (public domain)"],
                  "url": "cents.gallery"})
 
 tl = {"essay": {"title": "CENTS", "subtitle": "An introduction", "author": "shibboleth",
                 "source": "/mnt/project-files/intro-videos/intro-2min/intro_proposal_v0.5.md",
-                "version": "v1 (2026-11-30): script v0.6 approved by shibboleth, eee take 1"},
+                "version": "v2 (2026-12-01): shibboleth's picture and sound notes of 2026-12-01 on v1; script v0.6, eee take 1"},
       "_what": "The CENTS introduction (about 1:58): Chang's penny lines, the medium and network, the copper hoarders and the UCCA survey, the discrepancy, ten thousand coins that differ, what they became, the collectors carrying on the gesture. Quotes from Chang only. A new picture about every 2-3 s.",
       "shots": S}
 json.dump(tl, open(F / "timeline/timeline.json", "w"), indent=1, ensure_ascii=False)

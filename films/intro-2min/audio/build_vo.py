@@ -19,7 +19,8 @@ CUTS = []
 # up before "was like buying"; 'cent."' the lit card; "apart." (2) the coin; "Copper." the block; 'object."' and
 # "both." the Groys two-up; "state." (1) the push-in; "head." and "collar." the trait zooms; 'films".' the Atlas;
 # "state." (2) the dissolve with #4421; "it." the collector cards; "Cent." the closing turn (150 frames).
-HOLDS = [('nothing."', 1.0), ("runs.", 0.3), ("Cent.", 0.6), ("it.", 0.3), ('value.', 0.4), ("color.", 0.4), ("time.", 0.6)]
+# v2 (shibboleth 2026-12-01): "it." holds 1.8 s, so Boom Propaganda is heard in the clear over Class of 2008 (mix_beds.py).
+HOLDS = [('nothing."', 1.0), ("runs.", 0.3), ("Cent.", 0.6), ("it.", 1.8), ('value.', 0.4), ("color.", 0.4), ("time.", 0.6)]
 CLIPS = []
 COMMA_HOLDS = set()
 END_PAD = 8.0     # the end card and the credits
@@ -116,9 +117,9 @@ filt.append(f"[0:a]atrim={last},asetpts=PTS-STARTPTS[pe]"); parts.append("[pe]")
 filt.append(f"{''.join(parts)}concat=n={len(parts)}:v=0:a=1,aresample=48000,"
             f"loudnorm=I=-16:TP=-1.5:LRA=11,apad=pad_dur={END_PAD}[out]")
 subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(filt),
-                "-map", "[out]", "-ar", "48000", "-ac", "1", str(F / "audio/vo.wav")], check=True)
+                "-map", "[out]", "-ar", "48000", "-ac", "1", str(F / "audio/vo_voice.wav")], check=True)
 dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
-                            str(F / "audio/vo.wav")], capture_output=True, text=True, check=True).stdout)
+                            str(F / "audio/vo_voice.wav")], capture_output=True, text=True, check=True).stdout)
 
 LEN = lambda kind, v: v if kind == "hold" else (v[0] + v[2] + v[3])
 def shift(t):
@@ -152,4 +153,4 @@ for idx, (c, kind, v) in enumerate(edits):
 al["words"].sort(key=lambda w: w["start"])
 json.dump(al, open(F / "script/alignment.json", "w"), indent=1)
 print("holds in quiet runs (no 0.2 s pause):", QUIET_USED)
-print(f"vo.wav {dur:.2f} s; {len(al['words'])} words; edits {[(round(c, 2), k) for c, k, _ in edits]}")
+print(f"vo_voice.wav {dur:.2f} s; {len(al['words'])} words; edits {[(round(c, 2), k) for c, k, _ in edits]}")
