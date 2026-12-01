@@ -35,8 +35,8 @@ STATEMENT = "Statement for CENTS"
 
 # ---- 1. Chang's words about the penny
 shot("s01_title", {"at_start": True}, P("I'm going to start"),
-     "The web introduction's cent sign melts away and the title rises where it was. Not black at frame 0: the sign is there.",
-     "IntroTitle", {"melt": "assets/" + A["melt"]["staged_as"], "titleAt": 66, "pre": "a brief introduction to"})
+     "Title card from the first frame (v3, shibboleth 2026-12-01): the cent sign melts under \"a brief introduction to CENTS by Rutherford Chang\" over the coins sound; the voice starts after it. Not black at frame 0.",
+     "IntroTitle", {"melt": "assets/" + A["melt_slow"]["staged_as"], "titleAt": 0, "hold": True, "pre": "a brief introduction to"})
 shot("s02_hoard", P("I'm going to start"), P("The penny, he said"),
      "Chang's line lit as he is quoted, over his studio desk of pennies (dimmed).",
      "IntroQuote", {"quote": {"at_phrase": "I'm going to start", "text": "I'm going to start hoarding pennies."}, "who": CHANG, "where": TCI,
@@ -57,10 +57,10 @@ shot("s06_burst", {"after_phrase": "it's like nothing.", "plus": 0.7}, P("is a w
                     "title": {"at_phrase": "What he made, CENTS", "text": "CENTS"}})
 
 # ---- 2. What he made: medium and network
-shot("s07_plaque", P("is a work that"), P("to a public network"),
-     "Money as the state's record: Brenner's Lincoln, the face the cent carries.",
-     "IntroPhoto", {**img("plaque"), "kicker": "Victor David Brenner", "label": "Lincoln plaque. Brenner designed the Lincoln cent of 1909",
-                    "from": {"k": 1.0, "x": 0.5, "y": 0.42}, "to": {"k": 1.3, "x": 0.55, "y": 0.35}})
+shot("s07_mint", P("is a work that"), P("to a public network"),
+     "Money as the state's record: U.S. Mint penny production, a hopper then a conveyor belt (shibboleth 2026-12-01 21:13Z, "
+     "replacing Brenner's Lincoln plaque; the clip's burned-in source credit is cropped away, the Mint is in the credits).",
+     "IntroPhoto", {**clip("mint_belt"), "fit": "cover", "from": {"k": 1.0, "x": 0.5, "y": 0.5}, "to": {"k": 1.08, "x": 0.5, "y": 0.5}})
 shot("s08_network", P("to a public network"), P("Ten thousand copper cents inscribed on Bitcoin"),
      "A drawing of the idea, not a map of real nodes: one holder of the record, then many.",
      "IntroNetwork", {"net_at": "a public network", "one": "A state authority",
@@ -84,15 +84,13 @@ shot("s11_cycle", P("into an ongoing"), P("set and set again"),
      "Arrows going round a circle in place of the words 'ongoing process' (shibboleth 2026-12-01). No text.",
      "IntroCycle", {})
 shot("s12_people", P("set and set again"), P("It was born out"),
-     "Keep, read, exchange (shibboleth 2026-12-01: the cents.vision screenshot, the traits image, the Bitcoin transactions diagram, "
-     "and other possibilities; not ol1y). Keep: the 10,000 regrouping by wallet (data); read: cents.vision and the nineteen traits; "
-     "exchange: Nakamoto's chain of transactions; each Cent: the nineteen traits.",
+     "Keep, read, exchange. Keep: the 10,000 regrouping by wallet (data). Then the nineteen traits from \"keep\", and Nakamoto's chain of "
+     "transactions from \"exchange\" to the end of the line. v2 also flashed the cents.vision Traits Lab for 0.38 s and the diagram for "
+     "0.8 s; shibboleth (2026-12-01 21:15Z) found it jumpy and asked for the traits image and the transfer diagram only.",
      "IntroSeq", {"items": [
-         {**clip("an_keep"), "fit": "contain", "kicker": "Keep · 15 Nov 2026", "label": "10,000 Cents, grouped by their 2,089 wallets (cents.vision)"},
-         {**img("vision_lab"), "at_phrase": "read and exchange", "kicker": "Read", "label": "cents.vision, the Traits Lab",
-          "from": {"k": 1.0, "x": 0.5, "y": 0.2}, "to": {"k": 1.1, "x": 0.5, "y": 0.25}},
-         {**img("whitepaper"), "fit": "contain", "at_phrase": "and exchange each", "kicker": "Exchange", "label": "Bitcoin's transactions: Nakamoto's paper of 2008, section 2"},
-         {**img("traits19"), "fit": "contain", "at_phrase": "each Cent", "label": "The nineteen traits"}]})
+         {**clip("an_keep"), "fit": "contain"},
+         {**img("traits19"), "fit": "contain", "at_phrase": "who keep", "plus": 0.22},
+         {**img("whitepaper"), "fit": "contain", "at_phrase": "exchange each"}]})
 
 # ---- 3. The hoarders, Chang's practice, the discrepancy
 shot("s13_practice", P("It was born out"), P("A copper cent struck"),
@@ -141,9 +139,9 @@ shot("s21_pour", P("a melted mass"), P("in CENTS Block Copper"),
      "IntroPhoto", {**img("pour"), "video": True, "fit": "contain", "kicker": "Casting CENTS Block Copper", "label": "The pour",
                     "from": {"k": 1.0, "x": 0.5, "y": 0.5}, "to": {"k": 1.0, "x": 0.5, "y": 0.5}})
 shot("s22_block", P("in CENTS Block Copper"), P("a digital sculpture"),
-     "CENTS Block Copper at UCCA, two visitors photographing it (shibboleth: no floor photo; the UCCA one with the two young women).",
-     "IntroPhoto", {**img("ucca_photo"), "kicker": "CENTS Block Copper", "label": "UCCA Beijing, 2026",
-                    "from": {"k": 1.15, "x": 0.5, "y": 0.55}, "to": {"k": 1.0, "x": 0.5, "y": 0.5}})
+     "CENTS Block Copper at UCCA on its podium, the screens behind, the book on its stand: shibboleth's own photograph, picked 2026-12-01 "
+     "(option A). The earlier shot (C040, visitors photographing the block) is retired from all videos.",
+     "IntroPhoto", {**img("ucca_vitrine"), "from": {"k": 1.0, "x": 0.5, "y": 0.5}, "to": {"k": 1.1, "x": 0.47, "y": 0.5}})
 shot("s23_model", P("a digital sculpture"), P("as a full-block inscription"),
      "The block's digital model, turning.",
      "IntroPhoto", {**img("model"), "video": True, "fit": "contain", "kicker": "The block's digital model", "label": "A model of CENTS Block Copper",
@@ -157,9 +155,9 @@ shot("s25_839969", P("in CENTS Block eight three"), P("and a living system"),
      "IntroPhoto", {**img("model"), "video": True, "startFrom": 150, "fit": "contain", "kicker": "CENTS Block 839969", "label": "The model, inscribed on Bitcoin",
                     "from": {"k": 1.0, "x": 0.5, "y": 0.5}, "to": {"k": 1.12, "x": 0.5, "y": 0.5}})
 shot("s26_system", P("and a living system"), P("Collectors offer readings"),
-     "The living system: a stream of Cents through a drawn prism, fanning out by strongest patina (Trait Council data). "
-     "shibboleth chose the larger prism on 2026-12-01 from the options page (round 2).",
-     "IntroPhoto", {**clip("an_prism"), "fit": "contain", "from": {"k": 1.0, "x": 0.5, "y": 0.5}, "to": {"k": 1.06, "x": 0.5, "y": 0.5}})
+     "The living system: Cents run into the eye at the centre of a triangle and leave as seven bands of light, one word in each "
+     "(shibboleth 2026-12-01, previews v1 to v3; words and order are shibboleth's).",
+     "IntroPhoto", {**clip("an_prism_eye"), "fit": "contain", "from": {"k": 1.0, "x": 0.5, "y": 0.5}, "to": {"k": 1.0, "x": 0.5, "y": 0.5}})
 
 # ---- 6. The collectors, carrying on
 shot("s27_readings", P("Collectors offer readings"), P("the collection's details"),
@@ -184,8 +182,8 @@ shot("s30_community", P("forming a vibrant"), P("and carrying on"),
          {**img("vision_collectors"), "label": "cents.vision, Collectors: claimed Walls", "from": {"k": 1.0, "x": 0.5, "y": 0.2}, "to": {"k": 1.0, "x": 0.5, "y": 0.45}},
          {**img("vision_sets"), "at_phrase": "around the work", "label": "cents.vision, the Sets", "from": {"k": 1.0, "x": 0.5, "y": 0.2}, "to": {"k": 1.1, "x": 0.5, "y": 0.25}}]})
 shot("s31_carry", P("and carrying on"), {"after_phrase": "set in motion.", "plus": 1.0},
-     "Carrying on: people around the work at UCCA. No closing on an ending.",
-     "IntroPhoto", {**img("ucca_wide"), "label": "UCCA Beijing, 2026", "from": {"k": 1.0, "x": 0.5, "y": 0.5}, "to": {"k": 1.15, "x": 0.55, "y": 0.5}})
+     "The cent sign as a cycle: arrowheads on the c, turning (shibboleth 2026-12-01 20:31Z; preview approved 20:57Z). Replaces the UCCA audience view.",
+     "IntroPhoto", {**clip("an_cent_cycle"), "fit": "contain", "from": {"k": 1.0, "x": 0.5, "y": 0.5}, "to": {"k": 1.0, "x": 0.5, "y": 0.5}})
 END = "set in motion."
 shot("s32_end", {"after_phrase": END, "plus": 1.0}, {"after_phrase": END, "plus": 4.0}, "End card.",
      "IntroEnd", {"sites": ["cents.gallery", "cents.vision"]})

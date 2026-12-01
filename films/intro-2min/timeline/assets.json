@@ -1005,6 +1005,76 @@
    "sha1": "37bf68cb7b2b79f07775f7f581604e25485fb793",
    "rights": "Rutherford Chang; uploaded by shibboleth 2026-12-01 for this film",
    "verified_at": "2026-12-01"
+  },
+  "mint_belt": {
+   "path": "public/assets/intro/mint_belt.mp4",
+   "staged_as": "intro/mint_belt.mp4",
+   "sha1": "48a6f49f593d30db8bf2c6468c153c790912297e",
+   "bytes": 3184312,
+   "width": 1320,
+   "height": 1000,
+   "motion": true,
+   "duration": 5.467,
+   "kind": "real",
+   "subject": "U.S. Mint penny production: cents pouring through a hopper, then along a conveyor belt",
+   "source": "penny production conveyor belt and funnel.mov",
+   "rights": "U.S. Mint footage (public domain); from shibboleth's cents shortlist",
+   "verified_at": "2026-12-01"
+  },
+  "an_prism_eye": {
+   "path": "public/assets/intro/an_prism_eye.mp4",
+   "staged_as": "intro/an_prism_eye.mp4",
+   "sha1": "2b92ba8f1946539a7177fe91e463c565766cf98c",
+   "bytes": 1297933,
+   "width": 1080,
+   "height": 850,
+   "motion": true,
+   "duration": 7.667,
+   "kind": "made",
+   "subject": "Cents in a horizontal line run into the eye at the centre of a triangle; seven separate bands of light leave it, one word in each, red to violet: value, network, transformation, history, currency, systems, beauty (shibboleth's words)",
+   "source": "pe5.mp4",
+   "rights": "Made for this film from the CENTS images (Rutherford Chang): films/intro-2min/anim/prism_eye3.py",
+   "verified_at": "2026-12-01"
+  },
+  "an_cent_cycle": {
+   "path": "public/assets/intro/an_cent_cycle.mp4",
+   "staged_as": "intro/an_cent_cycle.mp4",
+   "sha1": "a4b1dd193de892f8dfb1d9d01b13a9d4e5a3de0c",
+   "bytes": 149973,
+   "width": 1080,
+   "height": 850,
+   "motion": true,
+   "duration": 3.6,
+   "kind": "made",
+   "subject": "The cent sign as a cycle: the c, with an arrowhead at each end, turns once around the fixed stroke",
+   "source": "cent_cycle_v1.mp4",
+   "rights": "Made for this film from the CENTS images (Rutherford Chang): films/intro-2min/anim/cent_cycle.py",
+   "verified_at": "2026-12-01"
+  },
+  "snd_coins_falling": {
+   "path": "films/intro-2min/audio/beds/coins_falling.wav",
+   "motion": false,
+   "kind": "sound",
+   "subject": "Coins falling (opening sound)",
+   "source": "coins falling hard start.m4a",
+   "sha1": "f820a1ffa22550c7b6c6ab174b346e1301d6c30d",
+   "rights": "uploaded by shibboleth 2026-12-01 for this film; source to confirm",
+   "verified_at": "2026-12-01"
+  },
+  "melt_slow": {
+   "path": "public/assets/intro/melt_slow.mp4",
+   "staged_as": "intro/melt_slow.mp4",
+   "sha1": "3e5559ba063225de6f8d5e2418e1b88540c5ae6c",
+   "bytes": 61792,
+   "width": 1080,
+   "height": 1920,
+   "motion": true,
+   "duration": 8.0,
+   "kind": "real",
+   "subject": "The cent sign melting, slowed to run under the title card (from melt.mp4)",
+   "source": "melt.mp4",
+   "rights": "made for this film",
+   "verified_at": "2026-12-01"
   }
  }
 }

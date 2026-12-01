@@ -20,3 +20,17 @@ Picture notes from shibboleth, 2026-12-01 00:51 to 01:50 UTC. Same script and vo
 - Credits: six shorter lines (Words, Works, Sound, Images, Animations, sources); the link line dropped, since the end card shows both sites.
 
 Open for the credits: the Treasury photographer; Boom Propaganda's title and year.
+
+## v3, in preparation (not rendered; shibboleth: "don't make a new version of the intro video yet, there's still more notes")
+Notes from shibboleth, 2026-12-01 19:00 to 21:15 UTC, set in the timeline so far:
+
+- Opening: title card from the first frame, the cent sign melting under "a brief introduction to CENTS by Rutherford Chang"
+  over shibboleth's coins sound (4 s); the voice starts after it (build_vo.py LEAD 0.8 -> 4.3 s). The sign is lifted so the
+  first caption clears the text. melt.mp4's last two frames flashed part of the sign back; melt_slow.mp4 cuts them.
+- "is a work that shows what happens to money": U.S. Mint conveyor belt and funnel clip, its burned-in source credit cropped.
+- "keep, read and exchange": wallet animation, then the nineteen traits from "keep", then the transfer diagram from "exchange";
+  the Traits Lab flash is out (it read as jumpy).
+- CENTS Block Copper: ucca_vitrine (shibboleth's photograph, option A). C040 (visitors photographing the block) is retired.
+- "living system": the prism with the eye (preview v3): Cents into the eye at the triangle's centre, seven bands of light
+  with shibboleth's words, red to violet: value, network, transformation, history, currency, systems, beauty.
+- "carrying on the gesture": the cent sign as a cycle (approved preview), replacing the UCCA audience view.

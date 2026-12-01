@@ -82,27 +82,33 @@ const Framed: React.FC<{ src: string; w: number; h: number; box: typeof PIC; fit
 
 /* ------------------------------------------------------------------------------------------------ */
 /** The opening: the web introduction's cent sign melts into nothing, and the title rises where it was. */
-export const IntroTitle: React.FC<Anchored & { melt: string; titleAt: number; pre?: string }> = (props) => {
-  const { melt, titleAt, pre } = props;
+export const IntroTitle: React.FC<Anchored & { melt: string; titleAt: number; pre?: string; hold?: boolean }> = (props) => {
+  const { melt, titleAt, pre, hold } = props;
   const frame = useCurrentFrame();
-  const t = ramp(frame, titleAt, 18);
-  const by = ramp(frame, titleAt + 10, 16);
+  const fade = useShotFade();
+  // hold (v3, shibboleth 2026-12-01): the title is up from the first frame beside the cent sign, which melts under it over the
+  // coins sound; the whole card fades with the shot. Otherwise (v1, v2) the title rises at titleAt as the melt fades.
+  const t = hold ? fade : ramp(frame, titleAt, 18);
+  const by = hold ? fade : ramp(frame, titleAt + 10, 16);
+  // in hold the cent sign is lifted 250 px (it spans y 574-1045 in the clip) and the text sits under it, clear of the first
+  // narration caption ("In 2017 Rutherford Chang said:", y about 1390-1480), which plays over this card
+  const lift = hold ? 250 : 0, dy = hold ? 280 : 0;
   return (
     <div style={{ position: "absolute", inset: 0, background: L.bg }}>
       <Imagery>
         {/* the melt's last drips sat behind the byline (v1 check still at 3.4 s): it fades as the title comes up */}
-        <OffthreadVideo src={staticFile(melt)} muted style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, opacity: 1 - 0.85 * t }} />
+        <OffthreadVideo src={staticFile(melt)} muted style={{ position: "absolute", left: 0, top: -lift, width: 1080, height: 1920, opacity: hold ? fade : 1 - 0.85 * t }} />
       </Imagery>
       {/* shibboleth 2026-12-01: the card reads "a brief introduction to CENTS by Rutherford Chang" */}
-      {pre ? <div style={{ position: "absolute", left: 104, width: 732, top: 600, textAlign: "center", opacity: by }}>
+      {pre ? <div style={{ position: "absolute", left: 104, width: 732, top: 600 + dy, textAlign: "center", opacity: by }}>
         <SafeText role="body" fontSize={56} maxLines={1} color={L.dim}
                   style={{ ...fraunces(50, 72), fontStyle: "italic", fontWeight: 300 }}>{pre}</SafeText>
       </div> : null}
-      <div style={{ position: "absolute", left: 104, width: 732, top: 700, textAlign: "center", opacity: t, transform: `translateY(${(1 - t) * 24}px)` }}>
+      <div style={{ position: "absolute", left: 104, width: 732, top: 700 + dy, textAlign: "center", opacity: t, transform: `translateY(${hold ? 0 : (1 - t) * 24}px)` }}>
         <SafeText role="display" fontSize={190} maxLines={1} color={L.ink}
                   style={{ ...fraunces(0, 144), fontWeight: 200, letterSpacing: "0.06em", lineHeight: 1 }}>CENTS</SafeText>
       </div>
-      <div style={{ position: "absolute", left: 104, width: 732, top: 920, textAlign: "center", opacity: by }}>
+      <div style={{ position: "absolute", left: 104, width: 732, top: 920 + dy, textAlign: "center", opacity: by }}>
         <SafeText role="body" fontSize={64} maxLines={1} color={L.dim}
                   style={{ ...fraunces(50, 72), fontStyle: "italic", fontWeight: 300 }}>by Rutherford Chang</SafeText>
       </div>

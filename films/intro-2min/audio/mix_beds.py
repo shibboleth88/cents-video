@@ -3,6 +3,7 @@
 
 - White Albums composite (from 9:50) under the We Buy White Albums clips, "who had built a body ... as a practice",
   low under the voice.
+- The coins sound (shibboleth's upload, 2026-12-01) alone over the title card, before the first word.
 - Boom Propaganda under Class of 2008, "and the systems that grow from it.", rising in the clear in the 1.8 s hold after
   "it." and gone before "A copper cent struck".
 Each bed is first brought to about -23 dBFS RMS, then set UNDER dB (under speech) or CLEAR dB (in the hold) with short fades.
@@ -23,7 +24,13 @@ def at(ph, end=False):
 # (bed, start, end, [(t0, t1, dB) ...] gain plateaus; between plateaus the gain ramps)
 wa0, wa1 = at("who had built a body") - 0.25, at("collecting as a practice", True) + 0.15
 bp0, it_end, nxt = at("and the systems that") - 0.2, at("grow from it.", True), at("A copper cent struck")
-BEDS = [("wa_composite", wa0, wa1 + FADE, [(wa0 + FADE, wa1, UNDER)]),
+# The opening's coins sound (shibboleth 2026-12-01), from 0 s with a hard start, alone before the voice (build_vo.py LEAD 4.3 s).
+coins_len = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                  str(F / "audio/beds/coins_falling.wav")], capture_output=True, text=True).stdout)
+if coins_len > W[0]["start"] - 0.1: sys.exit(f"coins sound ({coins_len:.2f} s) would run into the first word")
+OPEN = 0.0
+BEDS = [("coins_falling", 0.0, coins_len, [(0.0, coins_len - 0.05, OPEN)]),
+        ("wa_composite", wa0, wa1 + FADE, [(wa0 + FADE, wa1, UNDER)]),
         ("boom_propaganda", bp0, nxt + 0.2, [(bp0 + FADE, it_end, UNDER), (it_end + 0.15, nxt - 0.35, CLEAR)])]
 # Mixed in numpy, not with an ffmpeg volume expression: v1 of this script used one and the beds came out about 12 dB
 # below their plateaus (measured: -38.9 dB in the clear hold where -27 was meant). The gain here is computed per sample.

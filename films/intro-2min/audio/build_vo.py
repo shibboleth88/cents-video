@@ -24,7 +24,9 @@ HOLDS = [('nothing."', 1.0), ("runs.", 0.3), ("Cent.", 0.6), ("it.", 1.8), ('val
 CLIPS = []
 COMMA_HOLDS = set()
 END_PAD = 8.0     # the end card and the credits
-LEAD = 0.8        # silence before the first word, over the melting cent sign
+LEAD = 4.3        # silence before the first word: the title card with the melting cent sign and the coins sound (4.05 s)
+                  # (shibboleth 2026-12-01 20:31Z: "put the uploaded audio with that, and start the voiceover after that").
+                  # v1 and v2 led 0.8 s.
 
 # scribe word ENDS run ~0.4 s into the following pause on v4 takes (seen by the #2616 thread, confirmed here:
 # 9 of 15 gap midpoints fell on the next word's attack). So each edit point is the middle of a pause that
