@@ -85,7 +85,8 @@ export const IntroTitle: React.FC<Anchored & { melt: string; titleAt: number }> 
   return (
     <div style={{ position: "absolute", inset: 0, background: L.bg }}>
       <Imagery>
-        <OffthreadVideo src={staticFile(melt)} muted style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920 }} />
+        {/* the melt's last drips sat behind the byline (v1 check still at 3.4 s): it fades as the title comes up */}
+        <OffthreadVideo src={staticFile(melt)} muted style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, opacity: 1 - 0.85 * t }} />
       </Imagery>
       <div style={{ position: "absolute", left: 104, width: 732, top: 700, textAlign: "center", opacity: t, transform: `translateY(${(1 - t) * 24}px)` }}>
         <SafeText role="display" fontSize={190} maxLines={1} color={L.ink}
@@ -149,7 +150,7 @@ export const IntroSeq: React.FC<Anchored & {
 /* ------------------------------------------------------------------------------------------------ */
 /** A quote lit word by word as it is spoken, over black or over a dimmed picture that moves slowly. */
 export const IntroQuote: React.FC<Anchored & {
-  quote: { at_phrase: string; text: string; spoken?: Record<string, string> }; who: string; where?: string; size?: number;
+  quote: { at_phrase: string; text: string; spoken?: Record<string, string> }; who?: string; where?: string; size?: number;
   figure?: { text: string; at_phrase: string; size?: number }; maxLines?: number; bg?: { src: string; w: number; h: number; from?: Cam; to?: Cam; dim?: number }; top?: number;
 }> = (props) => {
   const { quote, who, where, size = 80, figure, bg, top = 560, maxLines = 7 } = props;
@@ -178,11 +179,11 @@ export const IntroQuote: React.FC<Anchored & {
         <SafeText role="display" fontSize={size} maxLines={maxLines} color={L.ink}
                   style={{ ...fraunces(50, 72), fontStyle: "italic", fontWeight: 400, lineHeight: 1.16, textWrap: "pretty" }}
                   wordOpacity={spoken.map((f) => (frame >= f ? 1 : 0.32))}>{`“${quote.text}”`}</SafeText>
-        <div style={{ marginTop: 44 }}>
+        {who ? <div style={{ marginTop: 44 }}>
           <SafeText role="label" fontSize={42} maxLines={1} style={caps(42, L.ink)}>{who}</SafeText>
           {where ? <SafeText role="body" fontSize={46} maxLines={2} color={L.dim}
                     style={{ ...fraunces(0, 36), fontStyle: "italic", fontWeight: 400, marginTop: 8, lineHeight: 1.2 }}>{where}</SafeText> : null}
-        </div>
+        </div> : null}
       </div>
     </div>
   );
@@ -250,6 +251,40 @@ export const IntroFlash: React.FC<Anchored & {
         </div>
       ) : null}
       {!quote ? <Label text={label} /> : null}
+    </div>
+  );
+};
+
+/* ------------------------------------------------------------------------------------------------ */
+/**
+ * Many Cents in quick succession (shibboleth, 2026-11-27): one disc that changes every `every` frames, each Cent
+ * landing with a small settle, and the work's name rising under it on its phrase. No Cent is named: the point is
+ * how many, and how unlike.
+ */
+export const IntroBurst: React.FC<Anchored & { fronts: string[]; every?: number; title?: { at_phrase: string; text: string; sub?: string } }> = (props) => {
+  const { fronts, every = 2, title } = props;
+  const frame = useCurrentFrame();
+  const fade = useShotFade();
+  const at = useAt(props, "IntroBurst");
+  if (fronts.length < 40) throw new Error(`IntroBurst: only ${fronts.length} Cents; a run of many needs at least 40`);
+  const k = Math.floor(frame / every), i = k % fronts.length;
+  const into = (frame % every) / every;
+  const D = 700, S = D / 0.815, sc = 1.03 - 0.03 * into;
+  const tf = title ? at(title.at_phrase) : Infinity;
+  const t = title ? ramp(frame, tf, 10) : 0;
+  return (
+    <div style={{ position: "absolute", inset: 0, opacity: fade, background: L.bg }}>
+      <Imagery>
+        <div style={{ position: "absolute", left: 540 - D / 2, top: 360, width: D, height: D, borderRadius: "50%", overflow: "hidden", transform: `scale(${sc})` }}>
+          <Img src={staticFile(fronts[i]!)} style={{ position: "absolute", left: D / 2 - S / 2, top: D / 2 - S / 2, width: S, height: S, clipPath: "circle(40.5% at 50% 50%)" }} />
+        </div>
+      </Imagery>
+      {title ? (
+        <div style={{ position: "absolute", left: 104, width: 732, top: 1110, textAlign: "center", opacity: t, transform: `translateY(${(1 - t) * 18}px)` }}>
+          <SafeText role="display" fontSize={120} maxLines={1} color={L.ink} style={{ ...fraunces(0, 144), fontWeight: 200, letterSpacing: "0.06em", lineHeight: 1 }}>{title.text}</SafeText>
+          {title.sub ? <SafeText role="label" fontSize={42} maxLines={1} style={{ ...caps(42, L.dim), marginTop: 14 }}>{title.sub}</SafeText> : null}
+        </div>
+      ) : null}
     </div>
   );
 };
@@ -449,7 +484,7 @@ export const IntroEnd: React.FC<Anchored & { sites: string[] }> = (props) => {
 };
 
 /** These read the recording (phrases), so the shot runner hands them the alignment. */
-for (const C of [IntroTitle, IntroPhoto, IntroSeq, IntroQuote, IntroFigure, IntroFlash, IntroTriple, IntroForms, IntroPost, IntroNetwork, IntroEnd])
+for (const C of [IntroTitle, IntroPhoto, IntroSeq, IntroQuote, IntroFigure, IntroFlash, IntroBurst, IntroTriple, IntroForms, IntroPost, IntroNetwork, IntroEnd])
   (C as any).wantsAlignment = true;
 
-export const INTROKIT = { IntroTitle, IntroPhoto, IntroSeq, IntroQuote, IntroFigure, IntroFlash, IntroTriple, IntroForms, IntroPost, IntroNetwork, IntroEnd } as const;
+export const INTROKIT = { IntroTitle, IntroPhoto, IntroSeq, IntroQuote, IntroFigure, IntroFlash, IntroBurst, IntroTriple, IntroForms, IntroPost, IntroNetwork, IntroEnd } as const;

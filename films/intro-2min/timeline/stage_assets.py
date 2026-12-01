@@ -35,6 +35,9 @@ STILLS = {
     "ucca_book": (MEDIA / "C038_c038-visitor-looking-closely-at-cents-book-at-ucca-beijing.jpg", "UCCA Beijing: a visitor reading the CENTS book (C038)", LIB),
     "ucca_title": (MEDIA / "C042_c042-hundreds-and-thousands-title-wall-at-ucca-beijing.jpg", "UCCA Beijing: the title wall of Hundreds and Thousands (C042)", LIB),
     "ucca_wide": (MEDIA / "C043_c043-wide-audience-view-with-book-and-block.jpg", "UCCA Beijing: audience with the book and the block (C043)", LIB),
+    "ucca_vitrine": (WEB / "ucca-vitrine.webp", "UCCA Beijing: CENTS Block Copper in its vitrine on a podium, the model and Cents on screens (shibboleth's photograph; the replacement for the retired vitrine shot)", "shibboleth's own photograph (web introduction)"),
+    "ucca_visitors": (MEDIA / "C039_c039-cents-block-copper-with-visitors-and-gallery-beyond-at-ucca.jpg", "UCCA Beijing: CENTS Block Copper on its podium, visitors around it (C039)", LIB),
+    "ucca_group": (MEDIA / "C046_c046-landscape-group-view-in-cents-room.jpg", "UCCA Beijing: visitors in the CENTS room, the block and screens (C046)", LIB),
     "bankable": (MEDIA / "S0667_s0667-cents-on-the-wall-strait.jpg", "BANKABLE, Basel Social Club, 2025: Cents of 1971 on the wall (S0667)", LIB),
     "taschen": (MEDIA / "C066_c066-taschen-on-nfts-open-cents-spread.jpg", "Taschen, On NFTs: the CENTS spread (C066)", LIB),
     "press_aia": (MEDIA / "C016_c016-art-in-america-retrospective-review.jpg", "Art in America review of the UCCA survey (C016)", LIB),
@@ -107,6 +110,23 @@ for n in CENTS:
         req = urllib.request.Request(f"https://cents.vision/pics/frontswebp/{n}.webp", headers={"User-Agent": "cents-video"})
         dst.write_bytes(urllib.request.urlopen(req, timeout=30).read())
     if Image.open(dst).size != (1050, 1050): sys.exit(f"front {n} is not 1050 px")
+# The run of many Cents (shibboleth 2026-11-27: "an animation of many Cents in quick succession"): 160 Cents drawn at
+# random (seed 2026), their cents.vision fronts scaled to 360 px into public/assets/intro/burst/.
+import random
+BURST = sorted(random.Random(2026).sample(range(1, 10001), 160))
+BD = OUT / "burst"; BD.mkdir(exist_ok=True)
+for n in BURST:
+    dst = BD / f"{n}.webp"
+    if dst.exists(): continue
+    req = urllib.request.Request(f"https://cents.vision/pics/frontswebp/{n}.webp", headers={"User-Agent": "cents-video"})
+    im = Image.open(__import__("io").BytesIO(urllib.request.urlopen(req, timeout=30).read()))
+    if im.size != (1050, 1050): sys.exit(f"front {n} is not 1050 px")
+    im.convert("RGB").resize((360, 360), Image.LANCZOS).save(dst, quality=85)
+if len(list(BD.glob("*.webp"))) < len(BURST): sys.exit("FLOOR: burst fronts missing")
+assets["burst"] = {"path": "public/assets/intro/burst/", "staged_as": "intro/burst/", "count": len(BURST), "cents": BURST, "motion": False,
+                   "kind": "real", "subject": "160 Cents drawn at random (seed 2026), obverse images scaled to 360 px",
+                   "source": "https://cents.vision/pics/frontswebp/<n>.webp", "rights": "cents.vision (Dr. Martin Lehnen; cleared); images by Rutherford Chang",
+                   "verified_at": "2026-11-30"}
 json.dump({"_what": "Pictures for the introduction film (stage_assets.py). Rights per item.", "assets": assets},
           open(F / "timeline/assets.json", "w"), indent=1)
 print(len(assets), "assets;", len(CENTS), "fronts in public/hires")

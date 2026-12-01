@@ -1,21 +1,9 @@
-"""Build audio/vo.wav and script/alignment.json for Cent #189 v1 (copied from films/onecent-1867/audio/build_vo.py; changes:
-the holds, the record text, END_PAD 9.5 s for three credit cards, take 1 by default). That copy: for Cent #1867 v1 from an eee v1 take
-(eleven_v4, "[thoughtfully] [calm]" at the start of the prompt; the tags are dropped from the words).
-Copied from films/onecent-10000/audio/build_vo.py (which keeps the #9344 clip-timing fix). Changes for #1867:
-the holds, the text of the record, take 2 as the default, and LEAD, a silence before the first word so the
-"Cent number eighteen sixty-seven" is heard after the play button is pressed (it was 0.2 s in on the take).
-CLIPS and CUTS stay, unused. `--dry` only finds the edit points.
+"""Build audio/vo.wav and script/alignment.json for the CENTS introduction film (copied from films/onecent-189/audio/build_vo.py,
+which documents the method: holds go in pauses that ffmpeg finds, loudness to -16 LUFS, end pad for the end card and credits).
+Holds here: 'nothing."' for the run of many Cents, "runs." the network, "Cent." the people, "it." the UCCA title wall,
+'value."' the statement, "color." the three Cents, "time." the living system, before the collectors.
 
-The word timings come from scribe_v1 run on the take fetched by URL (check_heard.py --write-alignment),
-not from a transcript of the TTS node, which echoes the prompt. check_heard.py found both takes equal to
-audio/tts_text.txt (script v0.8, approved by shibboleth 2026-11-26 00:45Z), 244 of 244 words.
-
-Silent HOLDS are inserted in sentence gaps so the picture has time for the opening turn, the concept card,
-the quote cards, the block, the trait zooms, the Atlas, the dissolve with #4421 and the closing turn. Every
-edit point is the middle of a pause that ffmpeg finds; where there is none, the longest quiet run (150 ms or
-more), recorded. Word timings are remapped through the edits. The end is padded for the end card and credits.
-
-    python3 -I films/onecent-189/audio/build_vo.py [--take N] [--dry]   (from the repo root)
+    python3 -I films/intro-2min/audio/build_vo.py [--take N] [--dry]   (from the repo root)
 """
 import json, pathlib, re, subprocess, sys
 F = pathlib.Path(__file__).resolve().parents[1]
@@ -31,12 +19,11 @@ CUTS = []
 # up before "was like buying"; 'cent."' the lit card; "apart." (2) the coin; "Copper." the block; 'object."' and
 # "both." the Groys two-up; "state." (1) the push-in; "head." and "collar." the trait zooms; 'films".' the Atlas;
 # "state." (2) the dissolve with #4421; "it." the collector cards; "Cent." the closing turn (150 frames).
-HOLDS = [("eighty-nine.", 3.2), ('medium."', 0.8), ("been.", 0.3), ("Red.", 0.3, 1), ("coin.", 0.3, 2), ("sixty.", 0.5),
-         ("surface.", 0.4), ("state.", 0.8), ("is.", 0.3), ("time.", 0.6), ("Cent.", 1.2)]
+HOLDS = [('nothing."', 1.0), ("runs.", 0.3), ("Cent.", 0.6), ("it.", 0.3), ('value.', 0.4), ("color.", 0.4), ("time.", 0.6)]
 CLIPS = []
 COMMA_HOLDS = set()
-END_PAD = 9.5     # the end cards and three credit cards
-LEAD = 1.0        # silence before the first word (the play button is pressed at about 0.5 s)
+END_PAD = 8.0     # the end card and the credits
+LEAD = 0.8        # silence before the first word, over the melting cent sign
 
 # scribe word ENDS run ~0.4 s into the following pause on v4 takes (seen by the #2616 thread, confirmed here:
 # 9 of 15 gap midpoints fell on the next word's attack). So each edit point is the middle of a pause that
@@ -144,7 +131,7 @@ def shift(t):
 def end_at(w):
     inside = [c for c, kind, _ in edits if w["start"] < c < w["end"]]
     return min(inside) - 1e-6 if inside else w["end"]
-al = {"_source": f"eee v1 take {TAKE} (eleven_v4, [thoughtfully] [calm], script v0.2 approved by shibboleth 2026-11-26 02:43Z), heard by scribe_v1 from the take "
+al = {"_source": f"eee v1 take {TAKE} (eleven_v4, [thoughtfully] [calm], script v0.6 approved by shibboleth 2026-11-30 23:55Z), heard by scribe_v1 from the take "
                  f"fetched by URL; equal to audio/tts_text.txt (check_heard.py); build_vo.py led {LEAD} s and held {HOLDS}",
       "duration": round(dur, 2),
       "words": [{"word": w["text"], "start": shift(w["start"]), "end": shift(end_at(w))} for i, w in enumerate(WORDS) if i not in removed]}

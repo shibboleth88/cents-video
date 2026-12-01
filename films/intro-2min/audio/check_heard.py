@@ -39,6 +39,10 @@ Copied for Cent #189 v1 from films/onecent-1867/audio/check_heard.py. Changes: "
 "70 percent", as the text says it ("generally over about seventy percent"); British "catalogue" is folded to the
 American "catalog" the script uses.
 
+Copied for the introduction film from films/onecent-189/audio/check_heard.py. Change: "U.S." (written so the voice
+says the letters) is folded to "us", which is how a recogniser writes it; a number read digit by digit ("eight three nine nine six nine")
+becomes its digits (839969).
+
 `--control` drops one word from the expected text and must fail.
 """
 import json, re, sys
@@ -75,6 +79,8 @@ def groups_to_digits(ws):
             v = TENS.get(w, UNITS.get(w)); i += 1
         out.append(v)
     if len(out) == 1: return str(out[0])
+    # Digit by digit ("eight three nine nine six nine" = 839969, the intro film): every group a single digit.
+    if len(out) > 2 and all(v < 10 for v in out): return "".join(str(v) for v in out)
     return "".join(f"{v:02d}" if k else str(v) for k, v in enumerate(out))
 
 
@@ -84,6 +90,7 @@ def norm(text):
     t = re.sub(r"(\d),(\d{3})", r"\1\2", t)               # 10,000 -> 10000
     t = re.sub(r"(\d)\s*%", r"\1 percent", t)                # 70% -> 70 percent (#189)
     t = t.replace("cents.vision", "cents dot vision").replace("cents.gallery", "cents dot gallery").replace("dope_mind", "dope mind").replace("dope mind", "dopemind")
+    t = re.sub(r"\bu\.s\.", "us", t)                       # "U.S." as written for the voice, "US" as heard (intro film)
     t = re.sub(r"\b(\d+)(st|nd|rd|th)\b", r"\1", t)                  # 9th -> 9
     for w, d in ORDINALS.items(): t = re.sub(rf"\b{w}\b", d, t)        # ninth -> 9
     # Punctuation ends a number run ("nineteen seventy-nine, one of the three" is 1979 then 1),
@@ -152,6 +159,7 @@ if __name__ == "__main__" and "--write-alignment" not in sys.argv:
 def _subtokens(word):
     t = word.lower()
     t = re.sub(r"\[[a-z ]+\]", " ", t)
+    t = re.sub(r"\bu\.s\.", "us", t)
     t = re.sub(r"(\d),(\d{3})", r"\1\2", t).replace("cents.vision", "cents dot vision").replace("cents.gallery", "cents dot gallery").replace("dope_mind", "dope mind")
     t = re.sub(r"\b(\d+)(st|nd|rd|th)\b", r"\1", t)
     for w, d in ORDINALS.items(): t = re.sub(rf"\b{w}\b", d, t)

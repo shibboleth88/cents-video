@@ -3,10 +3,10 @@
   "title": "CENTS",
   "subtitle": "An introduction",
   "author": "shibboleth",
-  "source": "/mnt/project-files/intro-videos/intro-2min/intro_proposal_v0.3.md",
-  "version": "v0.3 rehearsal (2026-11-27): script v0.3, awaiting shibboleth's review"
+  "source": "/mnt/project-files/intro-videos/intro-2min/intro_proposal_v0.5.md",
+  "version": "v1 (2026-11-30): script v0.6 approved by shibboleth, eee take 1"
  },
- "_what": "The CENTS introduction (about 2:12): Chang's hoarding, then medium and network (shibboleth: lead with it), copper and value, ten thousand photographed, the melt and the inscriptions, every form a cent, the collectors, the statement's 'continue to be redefined'. A new picture about every 2-3 s.",
+ "_what": "The CENTS introduction (about 1:58): Chang's penny lines, the medium and network, the copper hoarders and the UCCA survey, the discrepancy, ten thousand coins that differ, what they became, the collectors carrying on the gesture. Quotes from Chang only. A new picture about every 2-3 s.",
  "shots": [
   {
    "shot_id": "s01_title",
@@ -21,7 +21,7 @@
    "component": "IntroTitle",
    "props": {
     "melt": "assets/intro/melt.mp4",
-    "titleAt": 40
+    "titleAt": 66
    }
   },
   {
@@ -94,9 +94,9 @@
     "at_phrase": "the lowest common"
    },
    "end": {
-    "at_phrase": "He had, he said"
+    "at_phrase": "it's like nothing"
    },
-   "purpose": "'Junk, nothing': many different Cents in fast succession behind the quote. The pictures differ, the words say they are worth nothing.",
+   "purpose": "'Junk': different Cents in succession behind his words.",
    "visual_kind": "code",
    "component": "IntroFlash",
    "props": {
@@ -115,79 +115,283 @@
     "who": "Rutherford Chang",
     "quote": {
      "at_phrase": "the lowest common",
-     "text": "the lowest common denominator, it's like junk, it's like nothing."
+     "text": "the lowest common denominator, it's like junk,"
     }
    },
    "join_prev": true
   },
   {
-   "shot_id": "s05_noidea",
+   "shot_id": "s05_nothing",
    "start": {
-    "at_phrase": "He had, he said"
+    "at_phrase": "it's like nothing"
    },
    "end": {
-    "at_phrase": "What he made, CENTS"
+    "after_phrase": "it's like nothing.",
+    "plus": 0.7
    },
-   "purpose": "His own words against an invented intention: he did not know what he would make. Over the studio (dimmed).",
+   "purpose": "A card with only his words 'it's like nothing' (shibboleth, 2026-11-27).",
    "visual_kind": "code",
    "component": "IntroQuote",
    "props": {
     "quote": {
-     "at_phrase": "no idea what",
-     "text": "no idea"
+     "at_phrase": "it's like nothing",
+     "text": "it's like nothing."
     },
-    "who": "Rutherford Chang",
-    "where": "The Creative Independent, 2017",
-    "size": 130,
-    "top": 700,
-    "bg": {
-     "src": "assets/intro/studio.jpg",
-     "w": 1400,
-     "h": 1050,
-     "dim": 0.76,
-     "from": {
-      "k": 1.0,
-      "x": 0.5,
-      "y": 0.5
-     },
-     "to": {
-      "k": 1.12,
-      "x": 0.55,
-      "y": 0.5
-     }
+    "size": 150,
+    "maxLines": 2,
+    "top": 720
+   }
+  },
+  {
+   "shot_id": "s06_burst",
+   "start": {
+    "after_phrase": "it's like nothing.",
+    "plus": 0.7
+   },
+   "end": {
+    "at_phrase": "is a work that"
+   },
+   "purpose": "Many Cents in quick succession (shibboleth), the work's name rising on 'CENTS'. 160 Cents drawn at random.",
+   "visual_kind": "code",
+   "component": "IntroBurst",
+   "props": {
+    "fronts": [
+     "assets/intro/burst/4.webp",
+     "assets/intro/burst/42.webp",
+     "assets/intro/burst/85.webp",
+     "assets/intro/burst/152.webp",
+     "assets/intro/burst/189.webp",
+     "assets/intro/burst/230.webp",
+     "assets/intro/burst/406.webp",
+     "assets/intro/burst/416.webp",
+     "assets/intro/burst/543.webp",
+     "assets/intro/burst/551.webp",
+     "assets/intro/burst/732.webp",
+     "assets/intro/burst/801.webp",
+     "assets/intro/burst/1054.webp",
+     "assets/intro/burst/1251.webp",
+     "assets/intro/burst/1323.webp",
+     "assets/intro/burst/1361.webp",
+     "assets/intro/burst/1384.webp",
+     "assets/intro/burst/1470.webp",
+     "assets/intro/burst/1486.webp",
+     "assets/intro/burst/1511.webp",
+     "assets/intro/burst/1584.webp",
+     "assets/intro/burst/1607.webp",
+     "assets/intro/burst/1612.webp",
+     "assets/intro/burst/1681.webp",
+     "assets/intro/burst/1682.webp",
+     "assets/intro/burst/1815.webp",
+     "assets/intro/burst/1908.webp",
+     "assets/intro/burst/1952.webp",
+     "assets/intro/burst/1980.webp",
+     "assets/intro/burst/2000.webp",
+     "assets/intro/burst/2114.webp",
+     "assets/intro/burst/2150.webp",
+     "assets/intro/burst/2210.webp",
+     "assets/intro/burst/2309.webp",
+     "assets/intro/burst/2334.webp",
+     "assets/intro/burst/2398.webp",
+     "assets/intro/burst/2456.webp",
+     "assets/intro/burst/2536.webp",
+     "assets/intro/burst/3000.webp",
+     "assets/intro/burst/3189.webp",
+     "assets/intro/burst/3258.webp",
+     "assets/intro/burst/3275.webp",
+     "assets/intro/burst/3319.webp",
+     "assets/intro/burst/3445.webp",
+     "assets/intro/burst/3653.webp",
+     "assets/intro/burst/3659.webp",
+     "assets/intro/burst/3679.webp",
+     "assets/intro/burst/3751.webp",
+     "assets/intro/burst/3932.webp",
+     "assets/intro/burst/4061.webp",
+     "assets/intro/burst/4113.webp",
+     "assets/intro/burst/4121.webp",
+     "assets/intro/burst/4238.webp",
+     "assets/intro/burst/4241.webp",
+     "assets/intro/burst/4262.webp",
+     "assets/intro/burst/4366.webp",
+     "assets/intro/burst/4400.webp",
+     "assets/intro/burst/4408.webp",
+     "assets/intro/burst/4707.webp",
+     "assets/intro/burst/4713.webp",
+     "assets/intro/burst/4753.webp",
+     "assets/intro/burst/4763.webp",
+     "assets/intro/burst/4787.webp",
+     "assets/intro/burst/4824.webp",
+     "assets/intro/burst/5041.webp",
+     "assets/intro/burst/5063.webp",
+     "assets/intro/burst/5136.webp",
+     "assets/intro/burst/5149.webp",
+     "assets/intro/burst/5189.webp",
+     "assets/intro/burst/5235.webp",
+     "assets/intro/burst/5578.webp",
+     "assets/intro/burst/5697.webp",
+     "assets/intro/burst/5844.webp",
+     "assets/intro/burst/5854.webp",
+     "assets/intro/burst/5898.webp",
+     "assets/intro/burst/5957.webp",
+     "assets/intro/burst/6044.webp",
+     "assets/intro/burst/6065.webp",
+     "assets/intro/burst/6167.webp",
+     "assets/intro/burst/6509.webp",
+     "assets/intro/burst/6524.webp",
+     "assets/intro/burst/6534.webp",
+     "assets/intro/burst/6586.webp",
+     "assets/intro/burst/6588.webp",
+     "assets/intro/burst/6739.webp",
+     "assets/intro/burst/6881.webp",
+     "assets/intro/burst/6892.webp",
+     "assets/intro/burst/6918.webp",
+     "assets/intro/burst/6971.webp",
+     "assets/intro/burst/6976.webp",
+     "assets/intro/burst/7036.webp",
+     "assets/intro/burst/7096.webp",
+     "assets/intro/burst/7115.webp",
+     "assets/intro/burst/7184.webp",
+     "assets/intro/burst/7227.webp",
+     "assets/intro/burst/7363.webp",
+     "assets/intro/burst/7368.webp",
+     "assets/intro/burst/7393.webp",
+     "assets/intro/burst/7421.webp",
+     "assets/intro/burst/7485.webp",
+     "assets/intro/burst/7495.webp",
+     "assets/intro/burst/7499.webp",
+     "assets/intro/burst/7508.webp",
+     "assets/intro/burst/7555.webp",
+     "assets/intro/burst/7646.webp",
+     "assets/intro/burst/7691.webp",
+     "assets/intro/burst/7702.webp",
+     "assets/intro/burst/7750.webp",
+     "assets/intro/burst/7847.webp",
+     "assets/intro/burst/7851.webp",
+     "assets/intro/burst/7852.webp",
+     "assets/intro/burst/7899.webp",
+     "assets/intro/burst/7956.webp",
+     "assets/intro/burst/8021.webp",
+     "assets/intro/burst/8033.webp",
+     "assets/intro/burst/8043.webp",
+     "assets/intro/burst/8046.webp",
+     "assets/intro/burst/8061.webp",
+     "assets/intro/burst/8146.webp",
+     "assets/intro/burst/8167.webp",
+     "assets/intro/burst/8224.webp",
+     "assets/intro/burst/8234.webp",
+     "assets/intro/burst/8270.webp",
+     "assets/intro/burst/8297.webp",
+     "assets/intro/burst/8377.webp",
+     "assets/intro/burst/8386.webp",
+     "assets/intro/burst/8405.webp",
+     "assets/intro/burst/8415.webp",
+     "assets/intro/burst/8441.webp",
+     "assets/intro/burst/8487.webp",
+     "assets/intro/burst/8568.webp",
+     "assets/intro/burst/8573.webp",
+     "assets/intro/burst/8596.webp",
+     "assets/intro/burst/8816.webp",
+     "assets/intro/burst/8940.webp",
+     "assets/intro/burst/8943.webp",
+     "assets/intro/burst/8954.webp",
+     "assets/intro/burst/8956.webp",
+     "assets/intro/burst/8976.webp",
+     "assets/intro/burst/8981.webp",
+     "assets/intro/burst/9085.webp",
+     "assets/intro/burst/9119.webp",
+     "assets/intro/burst/9134.webp",
+     "assets/intro/burst/9140.webp",
+     "assets/intro/burst/9172.webp",
+     "assets/intro/burst/9241.webp",
+     "assets/intro/burst/9381.webp",
+     "assets/intro/burst/9410.webp",
+     "assets/intro/burst/9430.webp",
+     "assets/intro/burst/9461.webp",
+     "assets/intro/burst/9514.webp",
+     "assets/intro/burst/9553.webp",
+     "assets/intro/burst/9597.webp",
+     "assets/intro/burst/9610.webp",
+     "assets/intro/burst/9633.webp",
+     "assets/intro/burst/9786.webp",
+     "assets/intro/burst/9800.webp",
+     "assets/intro/burst/9834.webp",
+     "assets/intro/burst/9848.webp",
+     "assets/intro/burst/9997.webp"
+    ],
+    "every": 2,
+    "title": {
+     "at_phrase": "What he made, CENTS",
+     "text": "CENTS"
     }
    }
   },
   {
-   "shot_id": "s06_title",
+   "shot_id": "s07_plaque",
    "start": {
-    "at_phrase": "What he made, CENTS"
+    "at_phrase": "is a work that"
    },
    "end": {
-    "at_phrase": "Chang inscribed images"
+    "at_phrase": "to a public network"
    },
-   "purpose": "The work named: CENTS, a work of its medium.",
+   "purpose": "Money as the state's record: Brenner's Lincoln, the face the cent carries.",
    "visual_kind": "code",
-   "component": "IntroFigure",
+   "component": "IntroPhoto",
    "props": {
-    "items": [
+    "src": "assets/intro/plaque.jpg",
+    "w": 810,
+    "h": 1080,
+    "kicker": "Victor David Brenner",
+    "label": "Lincoln plaque. Brenner designed the Lincoln cent of 1909",
+    "from": {
+     "k": 1.0,
+     "x": 0.5,
+     "y": 0.42
+    },
+    "to": {
+     "k": 1.3,
+     "x": 0.55,
+     "y": 0.35
+    }
+   }
+  },
+  {
+   "shot_id": "s08_network",
+   "start": {
+    "at_phrase": "to a public network"
+   },
+   "end": {
+    "at_phrase": "Ten thousand copper cents inscribed on Bitcoin"
+   },
+   "purpose": "A drawing of the idea, not a map of real nodes: one holder of the record, then many.",
+   "visual_kind": "code",
+   "component": "IntroNetwork",
+   "props": {
+    "net_at": "a public network",
+    "one": "A state authority",
+    "lines": [
      {
-      "at_phrase": "What he made, CENTS",
-      "big": "CENTS",
-      "small": "a work of its medium"
+      "at_phrase": "a public network",
+      "text": "A public network"
+     },
+     {
+      "at_phrase": "anyone can read",
+      "text": "Anyone can read"
+     },
+     {
+      "at_phrase": "no one runs",
+      "text": "No one runs"
      }
     ]
    }
   },
   {
-   "shot_id": "s07_mosaic",
+   "shot_id": "s09_mosaic",
    "start": {
-    "at_phrase": "Chang inscribed images"
+    "at_phrase": "Ten thousand copper cents inscribed on Bitcoin"
    },
    "end": {
-    "at_phrase": "and the work shows"
+    "at_phrase": "Released for next"
    },
-   "purpose": "Images of ten thousand copper cents: all 10,000 Cents in number order, the camera pulling back from a few to all.",
+   "purpose": "All 10,000 Cents in number order, the camera pulling back from a few to all. The label says images, as the inscriptions are.",
    "visual_kind": "code",
    "component": "IntroPhoto",
    "props": {
@@ -209,68 +413,9 @@
    }
   },
   {
-   "shot_id": "s08_plaque",
-   "start": {
-    "at_phrase": "and the work shows"
-   },
-   "end": {
-    "at_phrase": "from a state to a public"
-   },
-   "purpose": "Money as the state's record: Brenner's Lincoln, the face the cent carries.",
-   "visual_kind": "code",
-   "component": "IntroPhoto",
-   "props": {
-    "src": "assets/intro/plaque.jpg",
-    "w": 810,
-    "h": 1080,
-    "kicker": "Victor David Brenner",
-    "label": "Lincoln plaque. Brenner designed the Lincoln cent of 1909",
-    "from": {
-     "k": 1.0,
-     "x": 0.5,
-     "y": 0.42
-    },
-    "to": {
-     "k": 1.25,
-     "x": 0.55,
-     "y": 0.35
-    }
-   }
-  },
-  {
-   "shot_id": "s09_network",
-   "start": {
-    "at_phrase": "from a state to a public"
-   },
-   "end": {
-    "at_phrase": "Released at one satoshi"
-   },
-   "purpose": "A drawing of the idea, not a map of real nodes: one holder of the record, then many.",
-   "visual_kind": "code",
-   "component": "IntroNetwork",
-   "props": {
-    "net_at": "a public network",
-    "one": "One state",
-    "lines": [
-     {
-      "at_phrase": "a public network",
-      "text": "A public network"
-     },
-     {
-      "at_phrase": "anyone can read",
-      "text": "Anyone can read"
-     },
-     {
-      "at_phrase": "no one runs",
-      "text": "No one runs"
-     }
-    ]
-   }
-  },
-  {
    "shot_id": "s10_one_sat",
    "start": {
-    "at_phrase": "Released at one satoshi"
+    "at_phrase": "Released for next"
    },
    "end": {
     "at_phrase": "the inscriptions moved"
@@ -281,7 +426,7 @@
    "props": {
     "items": [
      {
-      "at_phrase": "Released at one satoshi",
+      "at_phrase": "Released for next",
       "big": "1 satoshi",
       "small": "each, at release"
      }
@@ -296,15 +441,15 @@
    "end": {
     "at_phrase": "set and set again"
    },
-   "purpose": "From a figure the state sets to a process.",
+   "purpose": "From a figure the Treasury sets to a process.",
    "visual_kind": "code",
    "component": "IntroFigure",
    "props": {
     "items": [
      {
-      "at_phrase": "from a figure set",
+      "at_phrase": "a figure set by",
       "big": "1¢",
-      "small": "a figure set by the state"
+      "small": "set by the U.S. Treasury"
      },
      {
       "at_phrase": "into an ongoing",
@@ -320,39 +465,25 @@
     "at_phrase": "set and set again"
    },
    "end": {
-    "at_phrase": "It began with copper"
+    "at_phrase": "It was born out"
    },
-   "purpose": "The people: collectors (MAKES CENTS), a reader at UCCA, the block's image at Christie's on 'exchange'.",
+   "purpose": "The people who keep, read and exchange: visitors at UCCA, a reader of the CENTS book, a collector.",
    "visual_kind": "code",
    "component": "IntroSeq",
    "props": {
     "items": [
      {
-      "src": "assets/intro/mc_rees.jpg",
-      "w": 1400,
-      "h": 1400,
-      "label": "MAKES CENTS: David Rees"
-     },
-     {
-      "src": "assets/intro/mc_archivist.jpg",
-      "w": 1600,
+      "src": "assets/intro/ucca_talk.jpg",
+      "w": 1200,
       "h": 1600,
-      "at_phrase": "set again by",
-      "label": "MAKES CENTS: Archivist"
+      "label": "Visitors at UCCA Beijing, 2026"
      },
      {
-      "src": "assets/intro/mc_olly.jpg",
-      "w": 1400,
-      "h": 1400,
-      "at_phrase": "the people who",
-      "label": "MAKES CENTS: ol1y"
-     },
-     {
-      "src": "assets/intro/mc_sk.jpg",
-      "w": 1400,
-      "h": 1400,
-      "at_phrase": "who keep",
-      "label": "MAKES CENTS: SK"
+      "src": "assets/intro/ucca_visitors.jpg",
+      "w": 1200,
+      "h": 1600,
+      "at_phrase": "the people who keep",
+      "label": "CENTS Block Copper at UCCA Beijing"
      },
      {
       "src": "assets/intro/ucca_book.jpg",
@@ -362,19 +493,79 @@
       "label": "Reading the CENTS book, UCCA Beijing"
      },
      {
-      "src": "assets/intro/block_christies.jpg",
-      "w": 1500,
-      "h": 1500,
+      "src": "assets/intro/mc_olly.jpg",
+      "w": 1400,
+      "h": 1400,
       "at_phrase": "and exchange each",
-      "label": "The image of CENTS Block 839969 used at Christie's"
+      "label": "MAKES CENTS: ol1y"
      }
     ]
    }
   },
   {
-   "shot_id": "s13_1974",
+   "shot_id": "s13_practice",
    "start": {
-    "at_phrase": "It began with copper"
+    "at_phrase": "It was born out"
+   },
+   "end": {
+    "at_phrase": "A copper cent struck"
+   },
+   "purpose": "Hoarding (penny rolls), the studio, then his body of work: the UCCA survey's title wall, the photography setup (collecting as a practice) and Art in America's review of it.",
+   "visual_kind": "code",
+   "component": "IntroSeq",
+   "props": {
+    "items": [
+     {
+      "src": "assets/intro/rolls.jpg",
+      "w": 1600,
+      "h": 1200,
+      "label": "Penny rolls at Chang's studio"
+     },
+     {
+      "src": "assets/intro/studio.jpg",
+      "w": 1400,
+      "h": 1050,
+      "at_phrase": "a strange kind of",
+      "label": "Chang's studio"
+     },
+     {
+      "src": "assets/intro/ucca_title.jpg",
+      "w": 1200,
+      "h": 1600,
+      "at_phrase": "who had built a body",
+      "label": "Rutherford Chang: Hundreds and Thousands, UCCA Beijing, 2026",
+      "from": {
+       "k": 1.0,
+       "x": 0.5,
+       "y": 0.3
+      },
+      "to": {
+       "k": 1.15,
+       "x": 0.5,
+       "y": 0.28
+      }
+     },
+     {
+      "src": "assets/intro/setup.jpg",
+      "w": 1600,
+      "h": 1200,
+      "at_phrase": "collecting as a practice",
+      "label": "The penny photography setup at Chang's studio"
+     },
+     {
+      "src": "assets/intro/press_aia.jpg",
+      "w": 1600,
+      "h": 1410,
+      "at_phrase": "and the systems that",
+      "label": "Art in America on the UCCA survey"
+     }
+    ]
+   }
+  },
+  {
+   "shot_id": "s14_1974",
+   "start": {
+    "at_phrase": "A copper cent struck"
    },
    "end": {
     "at_phrase": "holds more than"
@@ -401,12 +592,12 @@
    }
   },
   {
-   "shot_id": "s14_stamp",
+   "shot_id": "s15_stamp",
    "start": {
     "at_phrase": "holds more than"
    },
    "end": {
-    "at_phrase": "Hoarding them, he said"
+    "at_phrase": "Chang's statement for the work"
    },
    "purpose": "More copper than a cent's worth: one design, many decades of Cents.",
    "visual_kind": "code",
@@ -431,132 +622,65 @@
    "join_prev": true
   },
   {
-   "shot_id": "s15_copper",
-   "start": {
-    "at_phrase": "Hoarding them, he said"
-   },
-   "end": {
-    "at_phrase": "Chang's statement for the work"
-   },
-   "purpose": "The arithmetic set large as it is said, then Chang's words lit.",
-   "visual_kind": "code",
-   "component": "IntroQuote",
-   "props": {
-    "quote": {
-     "at_phrase": "buying one point seven",
-     "text": "buying 1.7 cents of copper for one cent and it's still worth one cent.",
-     "spoken": {
-      "1.7": "one point seven"
-     }
-    },
-    "who": "Rutherford Chang",
-    "where": "The Creative Independent, 2017",
-    "top": 700,
-    "size": 74,
-    "figure": {
-     "text": "1.7¢ for 1¢",
-     "at_phrase": "one point seven cents",
-     "size": 130
-    }
-   }
-  },
-  {
-   "shot_id": "s16_discrepancy",
+   "shot_id": "s16_statement",
    "start": {
     "at_phrase": "Chang's statement for the work"
    },
    "end": {
     "at_phrase": "He took ten thousand"
    },
-   "purpose": "The statement's own words (Chang's), over every Cent dated 1971 (dimmed).",
-   "visual_kind": "code",
-   "component": "IntroQuote",
-   "props": {
-    "quote": {
-     "at_phrase": "discrepancies in value",
-     "text": "discrepancies in value"
-    },
-    "who": "Rutherford Chang",
-    "where": "Statement for CENTS",
-    "size": 110,
-    "top": 640,
-    "bg": {
-     "src": "assets/intro/struck_1971.jpg",
-     "w": 1600,
-     "h": 860,
-     "dim": 0.8,
-     "from": {
-      "k": 1.0,
-      "x": 0.5,
-      "y": 0.5
-     },
-     "to": {
-      "k": 1.15,
-      "x": 0.5,
-      "y": 0.5
-     }
-    }
-   }
-  },
-  {
-   "shot_id": "s17_rolls",
-   "start": {
-    "at_phrase": "He took ten thousand"
-   },
-   "end": {
-    "at_phrase": "and photographed every"
-   },
-   "purpose": "Out of circulation: penny rolls at the studio.",
+   "purpose": "The statement's own words on screen (Chang's), over every Cent dated 1971. The narration paraphrases them.",
    "visual_kind": "code",
    "component": "IntroPhoto",
    "props": {
-    "src": "assets/intro/rolls.jpg",
+    "src": "assets/intro/struck_1971.jpg",
     "w": 1600,
-    "h": 1200,
-    "label": "Penny rolls at Chang's studio",
+    "h": 860,
+    "fit": "contain",
+    "kicker": "Chang's statement",
+    "label": "“Recognizing these discrepancies in value…”",
     "from": {
      "k": 1.0,
      "x": 0.5,
      "y": 0.5
     },
     "to": {
-     "k": 1.1,
-     "x": 0.5,
+     "k": 1.4,
+     "x": 0.6,
      "y": 0.5
     }
    }
   },
   {
-   "shot_id": "s18_setup",
+   "shot_id": "s17_desk",
    "start": {
-    "at_phrase": "and photographed every"
+    "at_phrase": "He took ten thousand"
    },
    "end": {
     "at_phrase": "Coins made to be identical"
    },
-   "purpose": "The setup in which every coin was photographed.",
+   "purpose": "Out of circulation: pennies at the studio.",
    "visual_kind": "code",
    "component": "IntroPhoto",
    "props": {
-    "src": "assets/intro/setup.jpg",
+    "src": "assets/intro/desk.jpg",
     "w": 1600,
     "h": 1200,
-    "label": "Chang's penny photography setup",
+    "label": "Pennies at Chang's studio",
     "from": {
-     "k": 1.2,
+     "k": 1.25,
      "x": 0.5,
-     "y": 0.45
+     "y": 0.6
     },
     "to": {
      "k": 1.0,
      "x": 0.5,
      "y": 0.5
     }
-   },
-   "join_prev": true
+   }
   },
   {
-   "shot_id": "s19_die",
+   "shot_id": "s18_die",
    "start": {
     "at_phrase": "Coins made to be identical"
    },
@@ -585,42 +709,12 @@
    }
   },
   {
-   "shot_id": "s20_1971",
+   "shot_id": "s19_three",
    "start": {
     "at_phrase": "turned out to differ"
    },
    "end": {
-    "at_phrase": "each marked by its"
-   },
-   "purpose": "Turned out to differ: every Cent dated 1971, side by side.",
-   "visual_kind": "code",
-   "component": "IntroPhoto",
-   "props": {
-    "src": "assets/intro/struck_1971.jpg",
-    "w": 1600,
-    "h": 860,
-    "fit": "contain",
-    "label": "Every Cent dated 1971 in CENTS",
-    "from": {
-     "k": 1.0,
-     "x": 0.5,
-     "y": 0.5
-    },
-    "to": {
-     "k": 1.8,
-     "x": 0.3,
-     "y": 0.4
-    }
-   },
-   "join_prev": true
-  },
-  {
-   "shot_id": "s21_three",
-   "start": {
-    "at_phrase": "each marked by its"
-   },
-   "end": {
-    "at_phrase": "He had the coins melted"
+    "at_phrase": "These became ten thousand"
    },
    "purpose": "Wear, toning, color, one Cent each as the word is said. Traits from the Trait Council's data (Sep 2026).",
    "visual_kind": "code",
@@ -628,7 +722,7 @@
    "props": {
     "cents": [
      {
-      "at_phrase": "each marked by its",
+      "at_phrase": "turned out to differ",
       "front": "hires/4336.webp",
       "n": 4336,
       "chip": "Wear",
@@ -670,14 +764,51 @@
    }
   },
   {
-   "shot_id": "s22_pour",
+   "shot_id": "s20_inscriptions",
    "start": {
-    "at_phrase": "He had the coins melted"
+    "at_phrase": "These became ten thousand"
    },
    "end": {
-    "at_phrase": "cast into one block"
+    "at_phrase": "a melted mass"
    },
-   "purpose": "Casting CENTS Block Copper: the outdoor pour, at its own resolution (contained, not blown up).",
+   "purpose": "Ten thousand inscriptions: Cents in succession, others than the opening runs.",
+   "visual_kind": "code",
+   "component": "IntroFlash",
+   "props": {
+    "fronts": [
+     "hires/1.webp",
+     "hires/2.webp",
+     "hires/3.webp",
+     "hires/4.webp",
+     "hires/5.webp",
+     "hires/6.webp",
+     "hires/7.webp",
+     "hires/8820.webp",
+     "hires/5553.webp",
+     "hires/219.webp",
+     "hires/1264.webp",
+     "hires/9002.webp",
+     "hires/6749.webp",
+     "hires/8462.webp",
+     "hires/1867.webp",
+     "hires/10000.webp",
+     "hires/1605.webp",
+     "hires/3525.webp",
+     "hires/9794.webp"
+    ],
+    "every": 3,
+    "label": "10,000 inscriptions on Bitcoin"
+   }
+  },
+  {
+   "shot_id": "s21_pour",
+   "start": {
+    "at_phrase": "a melted mass"
+   },
+   "end": {
+    "at_phrase": "in CENTS Block Copper"
+   },
+   "purpose": "The melted copper: the outdoor pour, at its own resolution.",
    "visual_kind": "code",
    "component": "IntroPhoto",
    "props": {
@@ -701,109 +832,43 @@
    }
   },
   {
-   "shot_id": "s23_block",
+   "shot_id": "s22_block",
    "start": {
-    "at_phrase": "cast into one block"
+    "at_phrase": "in CENTS Block Copper"
    },
    "end": {
-    "at_phrase": "In March twenty twenty-four"
+    "at_phrase": "a digital sculpture"
    },
-   "purpose": "The block itself, a photograph on a floor.",
+   "purpose": "CENTS Block Copper at UCCA, two visitors photographing it (shibboleth: no floor photo; the UCCA one with the two young women).",
    "visual_kind": "code",
    "component": "IntroPhoto",
    "props": {
-    "src": "assets/intro/block_floor.jpg",
-    "w": 1600,
+    "src": "assets/intro/ucca_photo.jpg",
+    "w": 1200,
     "h": 1600,
     "kicker": "CENTS Block Copper",
-    "label": "About 31 kg, cast from the coins",
+    "label": "UCCA Beijing, 2026",
     "from": {
-     "k": 1.0,
+     "k": 1.15,
      "x": 0.5,
      "y": 0.55
     },
     "to": {
-     "k": 1.2,
+     "k": 1.0,
      "x": 0.5,
-     "y": 0.6
+     "y": 0.5
     }
-   },
-   "join_prev": true
-  },
-  {
-   "shot_id": "s24_obverses",
-   "start": {
-    "at_phrase": "In March twenty twenty-four"
-   },
-   "end": {
-    "at_phrase": "one image to one satoshi"
-   },
-   "purpose": "The image of each obverse: Cents in fast succession (not the ones in the opening flash).",
-   "visual_kind": "code",
-   "component": "IntroFlash",
-   "props": {
-    "fronts": [
-     "hires/1.webp",
-     "hires/2.webp",
-     "hires/3.webp",
-     "hires/4.webp",
-     "hires/5.webp",
-     "hires/6.webp",
-     "hires/7.webp",
-     "hires/8820.webp",
-     "hires/5553.webp",
-     "hires/219.webp",
-     "hires/4336.webp",
-     "hires/1264.webp",
-     "hires/9002.webp",
-     "hires/6749.webp",
-     "hires/8462.webp",
-     "hires/1867.webp",
-     "hires/10000.webp",
-     "hires/1605.webp",
-     "hires/3525.webp",
-     "hires/9794.webp"
-    ],
-    "every": 3,
-    "label": "The image of each obverse"
    }
   },
   {
-   "shot_id": "s25_sats",
+   "shot_id": "s23_model",
    "start": {
-    "at_phrase": "one image to one satoshi"
+    "at_phrase": "a digital sculpture"
    },
    "end": {
-    "at_phrase": "and in April the block's"
+    "at_phrase": "as a full-block inscription"
    },
-   "purpose": "One image to one satoshi; the satoshi as the smallest unit of bitcoin.",
-   "visual_kind": "code",
-   "component": "IntroFigure",
-   "props": {
-    "items": [
-     {
-      "at_phrase": "one image to one",
-      "big": "1 image",
-      "small": "on 1 satoshi"
-     },
-     {
-      "at_phrase": "the smallest unit",
-      "big": "100,000,000",
-      "small": "satoshis make 1 bitcoin",
-      "size": 120
-     }
-    ]
-   }
-  },
-  {
-   "shot_id": "s26_model",
-   "start": {
-    "at_phrase": "and in April the block's"
-   },
-   "end": {
-    "at_phrase": "which fills a whole"
-   },
-   "purpose": "The block's model, turning.",
+   "purpose": "The block's digital model, turning.",
    "visual_kind": "code",
    "component": "IntroPhoto",
    "props": {
@@ -812,8 +877,8 @@
     "h": 720,
     "video": true,
     "fit": "contain",
-    "kicker": "The block's model",
-    "label": "The 3D model of CENTS Block Copper",
+    "kicker": "The block's digital model",
+    "label": "A model of CENTS Block Copper",
     "from": {
      "k": 1.0,
      "x": 0.5,
@@ -827,14 +892,14 @@
    }
   },
   {
-   "shot_id": "s27_mempool",
+   "shot_id": "s24_mempool",
    "start": {
-    "at_phrase": "which fills a whole"
+    "at_phrase": "as a full-block inscription"
    },
    "end": {
-    "at_phrase": "CENTS Block eight three"
+    "at_phrase": "in CENTS Block eight three"
    },
-   "purpose": "The whole block of the chain that the model fills.",
+   "purpose": "The whole block of the chain that the inscription fills.",
    "visual_kind": "code",
    "component": "IntroPhoto",
    "props": {
@@ -857,14 +922,14 @@
    }
   },
   {
-   "shot_id": "s28_839969",
+   "shot_id": "s25_839969",
    "start": {
-    "at_phrase": "CENTS Block eight three"
+    "at_phrase": "in CENTS Block eight three"
    },
    "end": {
-    "at_phrase": "His statement calls it"
+    "at_phrase": "and a living system"
    },
-   "purpose": "The name said over the model again (later in the clip), so CENTS Block 839969 is shown as the model, never the copper.",
+   "purpose": "The name said over the model again (later in the clip): CENTS Block 839969 is the model, never the copper.",
    "visual_kind": "code",
    "component": "IntroPhoto",
    "props": {
@@ -875,7 +940,7 @@
     "startFrom": 150,
     "fit": "contain",
     "kicker": "CENTS Block 839969",
-    "label": "The block's model, inscribed on Bitcoin",
+    "label": "The model, inscribed on Bitcoin",
     "from": {
      "k": 1.0,
      "x": 0.5,
@@ -889,136 +954,161 @@
    }
   },
   {
-   "shot_id": "s29_monument",
+   "shot_id": "s26_system",
    "start": {
-    "at_phrase": "His statement calls it"
+    "at_phrase": "and a living system"
    },
    "end": {
-    "at_phrase": "The coin, its image"
+    "at_phrase": "Collectors offer readings"
    },
-   "purpose": "Chang's words for the inscription, over block 839,969 as mempool.space shows it (dimmed).",
+   "purpose": "The system: the work installed at UCCA, its forms together in one room, the nineteen traits, BANKABLE in Basel, one design across decades.",
    "visual_kind": "code",
-   "component": "IntroQuote",
+   "component": "IntroSeq",
    "props": {
-    "quote": {
-     "at_phrase": "an immutable digital",
-     "text": "an immutable digital monument."
-    },
-    "who": "Rutherford Chang",
-    "where": "Statement for CENTS, on CENTS Block 839969",
-    "size": 96,
-    "top": 640,
-    "bg": {
-     "src": "assets/intro/mempool.jpg",
-     "w": 1122,
-     "h": 677,
-     "dim": 0.88,
-     "from": {
-      "k": 1.0,
-      "x": 0.5,
-      "y": 0.5
+    "items": [
+     {
+      "src": "assets/intro/ucca_vitrine.jpg",
+      "w": 1600,
+      "h": 1030,
+      "label": "CENTS at UCCA Beijing, 2026",
+      "from": {
+       "k": 1.0,
+       "x": 0.5,
+       "y": 0.5
+      },
+      "to": {
+       "k": 1.12,
+       "x": 0.5,
+       "y": 0.5
+      }
      },
-     "to": {
-      "k": 1.15,
-      "x": 0.5,
-      "y": 0.5
+     {
+      "src": "assets/intro/ucca_case.jpg",
+      "w": 1200,
+      "h": 1600,
+      "at_phrase": "whose elegant",
+      "label": "CENTS Block Copper, the book and the model, UCCA Beijing",
+      "from": {
+       "k": 1.15,
+       "x": 0.4,
+       "y": 0.55
+      },
+      "to": {
+       "k": 1.0,
+       "x": 0.5,
+       "y": 0.5
+      }
+     },
+     {
+      "src": "assets/intro/traits19.jpg",
+      "w": 1600,
+      "h": 900,
+      "fit": "contain",
+      "at_phrase": "prismatic form",
+      "label": "The nineteen traits"
+     },
+     {
+      "src": "assets/intro/bankable.jpg",
+      "w": 761,
+      "h": 761,
+      "fit": "contain",
+      "at_phrase": "through value",
+      "label": "BANKABLE, Basel Social Club, 2025"
+     },
+     {
+      "src": "assets/intro/ucca_group.jpg",
+      "w": 1600,
+      "h": 1200,
+      "at_phrase": "perception and time",
+      "label": "Visitors in the CENTS room, UCCA Beijing"
      }
+    ]
+   }
+  },
+  {
+   "shot_id": "s27_readings",
+   "start": {
+    "at_phrase": "Collectors offer readings"
+   },
+   "end": {
+    "at_phrase": "cataloging every minute"
+   },
+   "purpose": "Collectors and their readings: MAKES CENTS, then the Trait Council's process.",
+   "visual_kind": "code",
+   "component": "IntroSeq",
+   "props": {
+    "items": [
+     {
+      "src": "assets/intro/mc_rees.jpg",
+      "w": 1400,
+      "h": 1400,
+      "label": "MAKES CENTS: David Rees"
+     },
+     {
+      "src": "assets/intro/mc_archivist.jpg",
+      "w": 1600,
+      "h": 1600,
+      "at_phrase": "the collection's details",
+      "label": "MAKES CENTS: Archivist"
+     },
+     {
+      "src": "assets/189/trait_council_s1075.jpg",
+      "w": 1600,
+      "h": 1124,
+      "fit": "contain",
+      "at_phrase": "and their significances",
+      "label": "The Trait Council's process"
+     }
+    ]
+   }
+  },
+  {
+   "shot_id": "s28_mark",
+   "start": {
+    "at_phrase": "cataloging every minute"
+   },
+   "end": {
+    "at_phrase": "trading and exchanging"
+   },
+   "purpose": "Every minute mark: a slow push onto one Cent's surface.",
+   "visual_kind": "code",
+   "component": "IntroPhoto",
+   "props": {
+    "src": "hires/1328.webp",
+    "w": 1050,
+    "h": 1050,
+    "fit": "contain",
+    "label": "Cent #1328 · Fingerprints, White Drips and Streaks",
+    "from": {
+     "k": 1.0,
+     "x": 0.5,
+     "y": 0.5
+    },
+    "to": {
+     "k": 2.2,
+     "x": 0.45,
+     "y": 0.42
     }
    }
   },
   {
-   "shot_id": "s30_forms",
+   "shot_id": "s29_exchange",
    "start": {
-    "at_phrase": "The coin, its image"
+    "at_phrase": "trading and exchanging"
    },
    "end": {
-    "at_phrase": "Collectors preferred"
+    "at_phrase": "forming a vibrant"
    },
-   "purpose": "Five forms, one tile per word: physical coins, a Cent's image, its inscription number, the copper block, the model. Then all five.",
-   "visual_kind": "code",
-   "component": "IntroForms",
-   "props": {
-    "tiles": [
-     {
-      "at_phrase": "The coin, its",
-      "label": "the coin",
-      "src": "assets/intro/coins_table.jpg"
-     },
-     {
-      "at_phrase": "its image, its",
-      "label": "its image",
-      "src": "hires/1867.webp",
-      "disc": true
-     },
-     {
-      "at_phrase": "its inscription, the",
-      "label": "its inscription",
-      "text": [
-       "Inscription",
-       "66001799"
-      ]
-     },
-     {
-      "at_phrase": "the copper and",
-      "label": "the copper",
-      "src": "assets/intro/block_floor.jpg"
-     },
-     {
-      "at_phrase": "and the model each",
-      "label": "the model",
-      "src": "assets/intro/model_still.jpg"
-     }
-    ],
-    "all_at": "each is a cent",
-    "chip": "Each a cent"
-   }
-  },
-  {
-   "shot_id": "s31_flip",
-   "start": {
-    "at_phrase": "Collectors preferred"
-   },
-   "end": {
-    "at_phrase": "A council of collectors"
-   },
-   "purpose": "Damaged and close to mint state, swapping fast (brief: comparisons cut back and forth), settling on the damaged one.",
-   "visual_kind": "code",
-   "component": "StoryFlip",
-   "props": {
-    "a": {
-     "n": 9344,
-     "inscription": 65999011,
-     "front": "hires/9344.webp",
-     "chip": "Nine traits"
-    },
-    "b": {
-     "n": 4421,
-     "inscription": 65998434,
-     "front": "hires/4421.webp",
-     "chip": "Close to mint state"
-    },
-    "period": 0.3,
-    "settle": "to the clean",
-    "chips_at": "Collectors preferred"
-   }
-  },
-  {
-   "shot_id": "s32_council",
-   "start": {
-    "at_phrase": "A council of collectors"
-   },
-   "end": {
-    "at_phrase": "voted on all ten"
-   },
-   "purpose": "The Trait Council's own process document.",
+   "purpose": "Exchange: the image used at Christie's for CENTS Block 839969 (auction, June 2024, per Chang's statement page).",
    "visual_kind": "code",
    "component": "IntroPhoto",
    "props": {
-    "src": "assets/189/trait_council_s1075.jpg",
-    "w": 1600,
-    "h": 1124,
+    "src": "assets/intro/block_christies.jpg",
+    "w": 1500,
+    "h": 1500,
     "fit": "contain",
-    "label": "The Trait Council's process",
+    "kicker": "Christie's, June 2024",
+    "label": "The image of CENTS Block 839969 used at the auction",
     "from": {
      "k": 1.0,
      "x": 0.5,
@@ -1032,145 +1122,87 @@
    }
   },
   {
-   "shot_id": "s33_rounds",
+   "shot_id": "s30_community",
    "start": {
-    "at_phrase": "voted on all ten"
+    "at_phrase": "forming a vibrant"
    },
    "end": {
-    "at_phrase": "and agreed on nineteen"
+    "at_phrase": "and carrying on"
    },
-   "purpose": "All ten thousand, three times.",
+   "purpose": "The community: MAKES CENTS conversations, in quick cuts.",
    "visual_kind": "code",
-   "component": "IntroFigure",
+   "component": "IntroSeq",
    "props": {
     "items": [
      {
-      "at_phrase": "voted on all ten",
-      "big": "10,000",
-      "small": "Cents reviewed",
-      "size": 150
+      "src": "assets/intro/mc_dazza.jpg",
+      "w": 1400,
+      "h": 1400,
+      "label": "MAKES CENTS: dazza9"
      },
      {
-      "at_phrase": "three times",
-      "big": "×3",
-      "small": "three rounds of votes"
+      "src": "assets/intro/mc_lehnen.jpg",
+      "w": 1400,
+      "h": 1400,
+      "at_phrase": "online community",
+      "label": "MAKES CENTS: Dr. Martin Lehnen"
+     },
+     {
+      "src": "assets/intro/mc_proper.jpg",
+      "w": 1400,
+      "h": 1400,
+      "at_phrase": "around the work",
+      "label": "MAKES CENTS: proper"
+     },
+     {
+      "src": "assets/intro/mc_sk.jpg",
+      "w": 1400,
+      "h": 1400,
+      "at_phrase": "the work and",
+      "plus": 0.15,
+      "label": "MAKES CENTS: SK"
      }
     ]
-   },
-   "join_prev": true
+   }
   },
   {
-   "shot_id": "s34_traits",
+   "shot_id": "s31_carry",
    "start": {
-    "at_phrase": "and agreed on nineteen"
+    "at_phrase": "and carrying on"
    },
    "end": {
-    "at_phrase": "Chang's statement ends"
+    "after_phrase": "set in motion.",
+    "plus": 1.0
    },
-   "purpose": "The nineteen traits (still from the web introduction).",
+   "purpose": "Carrying on: people around the work at UCCA. No closing on an ending.",
    "visual_kind": "code",
    "component": "IntroPhoto",
    "props": {
-    "src": "assets/intro/traits19.jpg",
+    "src": "assets/intro/ucca_wide.jpg",
     "w": 1600,
-    "h": 900,
-    "fit": "contain",
-    "label": "The nineteen traits",
+    "h": 1200,
+    "label": "UCCA Beijing, 2026",
     "from": {
      "k": 1.0,
      "x": 0.5,
      "y": 0.5
     },
     "to": {
-     "k": 1.6,
-     "x": 0.6,
-     "y": 0.45
+     "k": 1.15,
+     "x": 0.55,
+     "y": 0.5
     }
    }
   },
   {
-   "shot_id": "s35_shown",
+   "shot_id": "s32_end",
    "start": {
-    "at_phrase": "Chang's statement ends"
+    "after_phrase": "set in motion.",
+    "plus": 1.0
    },
    "end": {
-    "at_phrase": "its value can continue"
-   },
-   "purpose": "Where the work has been shown, while the statement is introduced.",
-   "visual_kind": "code",
-   "component": "IntroSeq",
-   "props": {
-    "items": [
-     {
-      "src": "assets/intro/ucca_case.jpg",
-      "w": 1200,
-      "h": 1600,
-      "label": "UCCA Beijing: the block, the book, the model"
-     },
-     {
-      "src": "assets/intro/bankable.jpg",
-      "w": 761,
-      "h": 761,
-      "fit": "contain",
-      "at_phrase": "statement ends",
-      "plus": 0.5,
-      "label": "BANKABLE, Basel Social Club, 2025"
-     }
-    ]
-   }
-  },
-  {
-   "shot_id": "s36_redefined",
-   "start": {
-    "at_phrase": "its value can continue"
-   },
-   "end": {
-    "after_phrase": "their transformation.",
-    "plus": 1.2
-   },
-   "purpose": "The statement's last sentence lit over all 10,000 Cents, the camera pulling back from a few to all. The film ends on 'continue to be redefined', not on an ending.",
-   "visual_kind": "code",
-   "component": "IntroQuote",
-   "props": {
-    "quote": {
-     "at_phrase": "its value can continue",
-     "text": "its value can continue to be redefined through this digitally scarce set of 10,000 and the block that encapsulates their transformation.",
-     "spoken": {
-      "10,000": "ten thousand"
-     }
-    },
-    "who": "Rutherford Chang",
-    "where": "Statement for CENTS",
-    "size": 66,
-    "maxLines": 10,
-    "top": 520,
-    "bg": {
-     "src": "assets/intro/mosaic.jpg",
-     "w": 1600,
-     "h": 1600,
-     "dim": 0.72,
-     "from": {
-      "k": 4.0,
-      "x": 0.5,
-      "y": 0.5
-     },
-     "to": {
-      "k": 1.0,
-      "x": 0.5,
-      "y": 0.5
-     }
-    }
-   }
-  },
-  {
-   "shot_id": "s37_end",
-   "start": {
-    "after_phrase": "their transformation.",
-    "plus": 1.2
-   },
-   "end": {
-    "after_phrase": "their transformation.",
-    "plus": 4.4
+    "after_phrase": "set in motion.",
+    "plus": 4.0
    },
    "purpose": "End card.",
    "visual_kind": "code",
@@ -1183,10 +1215,10 @@
    }
   },
   {
-   "shot_id": "s38_credits",
+   "shot_id": "s33_credits",
    "start": {
-    "after_phrase": "their transformation.",
-    "plus": 4.4
+    "after_phrase": "set in motion.",
+    "plus": 4.0
    },
    "end": {
     "at_end": true
@@ -1197,7 +1229,7 @@
    "props": {
     "lines": [
      "Words: Rutherford Chang, The Creative Independent, 2017, and his statement for CENTS",
-     "Images: Rutherford Chang; cents.gallery media library",
+     "Images: Rutherford Chang; cents.gallery media library; cents.vision",
      "UCCA Beijing installation views; MAKES CENTS",
      "mempool.space · Princeton University Art Museum · U.S. Mint (public domain)"
     ],

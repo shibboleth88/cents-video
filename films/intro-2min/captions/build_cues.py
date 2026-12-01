@@ -15,7 +15,7 @@ norm = lambda s: re.sub(r"[^a-z0-9 ]", " ", s.lower().replace("-", " ")).split()
 
 # Written token (punctuation stripped) -> its spoken form, as in audio/tts_text.txt.
 SPOKEN = {"2017": "twenty seventeen", "1983": "nineteen eighty-three", "1.7": "one point seven", "2024": "twenty twenty-four",
-          "839969": "eight three nine nine six nine", "2016": "twenty sixteen", "10,000": "ten thousand", "phorkish": "forkish",
+          "839969": "eight three nine nine six nine", "2016": "twenty sixteen", "10,000": "ten thousand", "US": "U.S.",
           "\u2013": "", "-": ""}
 
 script = open(F / "script/voiceover.txt").read().split()
