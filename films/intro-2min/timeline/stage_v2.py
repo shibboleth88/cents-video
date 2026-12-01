@@ -36,10 +36,10 @@ DATA = "Made for this film from the CENTS images (Rutherford Chang) and data: fi
 CLIPS = {
     "wa_hands": (up("fadcdf56-2ba0-4b0b-b21b-5fb91a464e03"), "Rutherford Chang, We Buy White Albums: hands in gloves leafing through the albums", "Rutherford Chang; " + SHIB, "real"),
     "wa_zoom": (up("473ab12e-16a1-471e-b4de-d841eb2db824"), "Rutherford Chang, We Buy White Albums, at UCCA Beijing: the room, then a zoom into the album wall", "Rutherford Chang; " + SHIB, "real"),
-    "an_keep": (ANIM / "keep.mp4", "All 10,000 Cents in number order, regrouping by the wallet that holds each (cents.vision wallet index, 15 Nov 2026; 2,089 wallets)", DATA, "data"),
+    "an_keep": (ANIM / "keep2.mp4", "All 10,000 Cents in number order, regrouping by the wallet that holds each (cents.vision wallet index, 15 Nov 2026; 2,089 wallets); the camera starts close (Cents about 40 px) and pulls back", DATA, "data"),
     "an_moved": (ANIM / "moved.mp4", "The 58 Cents whose wallet changed between the cents.vision snapshots of 25 Oct and 15 Nov 2026, lit in the grid of all 10,000", DATA, "data"),
     "an_resort": (ANIM / "resort2.mp4", "All 10,000 Cents re-sorted: number order, by year (a column per year), by strongest patina (Trait Council data, Sep 2026), by wallet (15 Nov 2026)", DATA, "data"),
-    "an_prism": (ANIM / "prism2.mp4", "A stream of Cents through a drawn prism, fanning out by strongest patina (Trait Council data, Sep 2026)", DATA, "data"),
+    "an_prism": (ANIM / "prism3.mp4", "A stream of Cents (32 px) through a drawn prism, fanning out by strongest patina (Trait Council data, Sep 2026)", DATA, "data"),
 }
 for k, (src, subject, rights, kind) in CLIPS.items():
     dst = OUT / f"{k}.mp4"

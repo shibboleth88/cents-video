@@ -68,7 +68,7 @@ CLIPS = {
              "Casting CENTS Block Copper: the outdoor pour (C029)", LIB),
     "model": (WEB / "block-model-slow.mp4", 0, 10.0, None, "The model of CENTS Block Copper turning (web introduction clip)", "Rutherford Chang, via the cents.gallery media library"),
 }
-CENTS = [1867, 9344, 4421, 6129, 2616, 478, 8462, 1264, 1328, 8820, 10000, 189, 9002, 9526, 6749, 4336, 1511, 5553, 219, 4273,
+CENTS = [128, 57, 203, 215, 17, 37, 1867, 9344, 4421, 6129, 2616, 478, 8462, 1264, 1328, 8820, 10000, 189, 9002, 9526, 6749, 4336, 1511, 5553, 219, 4273,
          9794, 1605, 3525, 1, 2, 3, 4, 5, 6, 7]
 
 def sha1(p): return hashlib.sha1(open(p, "rb").read()).hexdigest()

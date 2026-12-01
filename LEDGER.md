@@ -42,7 +42,28 @@ row moves to `LEDGER_ARCHIVE.md` verbatim in the same edit that supersedes it.
   as "Cent #1256 was struck the same year, and is close to mint state. Its
   portrait is unmarked."
 
+- **A sort by color is not a visible gradient.** Ordering coins by a color key
+  produces an order whether or not the eye can see it; at mosaic sizes every
+  Cent averages to the same copper, so the "by color" field looks exactly like
+  number order. *Bitten twice:* the web intro's tone sort within one year
+  (2026-11-24, noted in memory: "no visible gradient, so don't claim one"), and
+  the intro film's re-sort and color-wheel clips (2026-12-01): median hue of all
+  10,000 spans h 0.056 to 0.072 (10th to 90th percentile), value 0.56 to 0.65,
+  and a full-resolution crop of the sorted grid showed no gradient. **Separating
+  observation:** before building an ordering for the eye, measure the spread of
+  the key at the size it will be seen and look at one full-resolution frame; if
+  nothing shows, order by something the data makes visible as shape (counts by
+  year, groups by trait) and label it. The clips were rebuilt that way.
+
 ## Candidates — bitten once
+
+- **A mask sized to the frame is not a mask sized to the subject.** The 300 px
+  Cent images have a white ground; the coin spans x, y 27 to 273. Tiles masked
+  at 97% of the frame kept a white ring that was invisible at 8 px (it only made
+  the mosaic look pale) and plain at 32 px (intro film, 2026-12-01). **Separating
+  observation:** measure the subject's extent in a few images before masking,
+  and look at the largest size the tile will be drawn. tiles.py now crops to the
+  coin first.
 
 - **A verified source line is not a verified paraphrase.** The qualifier that
   limits a claim (which objects, which state, which date) is the first word a

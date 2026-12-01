@@ -166,17 +166,16 @@ shot("s26_system", P("and a living system"), P("Collectors offer readings"),
                               {"f": 160, "kicker": "By wallet", "text": "2,089 wallets · cents.vision, 15 Nov 2026"}]})
 
 # ---- 6. The collectors, carrying on
-shot("s27_readings", P("Collectors offer readings"), P("cataloging every minute"),
-     "Readings (no MAKES CENTS stills, shibboleth 2026-12-01): the Traits Atlas on cents.vision, its Verdigris page, the Trait Council's process.",
-     "IntroSeq", {"items": [
-         {**img("vision_atlas"), "label": "cents.vision, the Traits Atlas", "from": {"k": 1.0, "x": 0.5, "y": 0.2}, "to": {"k": 1.1, "x": 0.5, "y": 0.22}},
-         {**img("vision_verdigris"), "at_phrase": "the collection's details", "label": "The Traits Atlas: Verdigris", "from": {"k": 1.0, "x": 0.5, "y": 0.35}, "to": {"k": 1.15, "x": 0.5, "y": 0.45}},
-         {**img("trait_council"), "fit": "contain", "at_phrase": "and their significances", "label": "The Trait Council's process"}]})
-shot("s28_mark", P("cataloging every minute"), P("trading and exchanging"),
-     "Every minute mark: one Cent's catalog entry, its nine traits set one after another (Trait Council data, Sep 2026).",
-     "IntroCatalog", {"front": front(9344), "n": 9344, "head": "1974",
-                      "tags": ["Faceless", "Notable Gold", "Notable Abraded", "Corroded", "Orange", "Significant Obsidian",
-                               "Significant Red", "Significant Verdigris", "Contaminated: Blood"]})
+shot("s27_readings", P("Collectors offer readings"), P("the collection's details"),
+     "Readings: the Traits Atlas on cents.vision.",
+     "IntroPhoto", {**img("vision_atlas"), "label": "cents.vision, the Traits Atlas", "from": {"k": 1.0, "x": 0.5, "y": 0.2}, "to": {"k": 1.12, "x": 0.5, "y": 0.24}})
+# Marks chosen by eye on the 1050 px fronts (2026-12-01), subtle first: specks, a star-shaped spot, a blob on the date,
+# paint at the rim, a crusted stain, a white streak. Traits from the Trait Council data, for the record (not shown):
+# #128 Speckles, #57 Striated, #203 Vandalized, #215 Paint, #17 White Drips and Streaks, #37 White Drips and Streaks.
+ZOOMS = [(128, 0.34, 0.455, 4.2), (57, 0.512, 0.587, 4.6), (203, 0.79, 0.61, 4.4), (215, 0.29, 0.19, 5.0), (17, 0.585, 0.565, 3.6), (37, 0.42, 0.65, 3.2)]
+shot("s28_marks", P("the collection's details"), P("trading and exchanging"),
+     "Details and every minute mark (shibboleth 2026-12-01): zoom-ins on marks on six Cents, subtle ones first.",
+     "IntroZooms", {"items": [{"front": front(n), "n": n, "x": x, "y": y, "k": k} for n, x, y, k in ZOOMS]}, join=True)
 shot("s29_exchange", P("trading and exchanging"), P("forming a vibrant"),
      "Exchange, from the data: the Cents whose wallet changed in three weeks of cents.vision snapshots; then the Market.",
      "IntroSeq", {"items": [

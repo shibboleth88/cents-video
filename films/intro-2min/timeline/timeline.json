@@ -1070,84 +1070,86 @@
     "at_phrase": "Collectors offer readings"
    },
    "end": {
-    "at_phrase": "cataloging every minute"
+    "at_phrase": "the collection's details"
    },
-   "purpose": "Readings (no MAKES CENTS stills, shibboleth 2026-12-01): the Traits Atlas on cents.vision, its Verdigris page, the Trait Council's process.",
+   "purpose": "Readings: the Traits Atlas on cents.vision.",
    "visual_kind": "code",
-   "component": "IntroSeq",
+   "component": "IntroPhoto",
    "props": {
-    "items": [
-     {
-      "src": "assets/intro/vision_atlas.jpg",
-      "w": 900,
-      "h": 1600,
-      "label": "cents.vision, the Traits Atlas",
-      "from": {
-       "k": 1.0,
-       "x": 0.5,
-       "y": 0.2
-      },
-      "to": {
-       "k": 1.1,
-       "x": 0.5,
-       "y": 0.22
-      }
-     },
-     {
-      "src": "assets/intro/vision_verdigris.jpg",
-      "w": 900,
-      "h": 1600,
-      "at_phrase": "the collection's details",
-      "label": "The Traits Atlas: Verdigris",
-      "from": {
-       "k": 1.0,
-       "x": 0.5,
-       "y": 0.35
-      },
-      "to": {
-       "k": 1.15,
-       "x": 0.5,
-       "y": 0.45
-      }
-     },
-     {
-      "src": "assets/189/trait_council_s1075.jpg",
-      "w": 1600,
-      "h": 1124,
-      "fit": "contain",
-      "at_phrase": "and their significances",
-      "label": "The Trait Council's process"
-     }
-    ]
+    "src": "assets/intro/vision_atlas.jpg",
+    "w": 900,
+    "h": 1600,
+    "label": "cents.vision, the Traits Atlas",
+    "from": {
+     "k": 1.0,
+     "x": 0.5,
+     "y": 0.2
+    },
+    "to": {
+     "k": 1.12,
+     "x": 0.5,
+     "y": 0.24
+    }
    }
   },
   {
-   "shot_id": "s28_mark",
+   "shot_id": "s28_marks",
    "start": {
-    "at_phrase": "cataloging every minute"
+    "at_phrase": "the collection's details"
    },
    "end": {
     "at_phrase": "trading and exchanging"
    },
-   "purpose": "Every minute mark: one Cent's catalog entry, its nine traits set one after another (Trait Council data, Sep 2026).",
+   "purpose": "Details and every minute mark (shibboleth 2026-12-01): zoom-ins on marks on six Cents, subtle ones first.",
    "visual_kind": "code",
-   "component": "IntroCatalog",
+   "component": "IntroZooms",
    "props": {
-    "front": "hires/9344.webp",
-    "n": 9344,
-    "head": "1974",
-    "tags": [
-     "Faceless",
-     "Notable Gold",
-     "Notable Abraded",
-     "Corroded",
-     "Orange",
-     "Significant Obsidian",
-     "Significant Red",
-     "Significant Verdigris",
-     "Contaminated: Blood"
+    "items": [
+     {
+      "front": "hires/128.webp",
+      "n": 128,
+      "x": 0.34,
+      "y": 0.455,
+      "k": 4.2
+     },
+     {
+      "front": "hires/57.webp",
+      "n": 57,
+      "x": 0.512,
+      "y": 0.587,
+      "k": 4.6
+     },
+     {
+      "front": "hires/203.webp",
+      "n": 203,
+      "x": 0.79,
+      "y": 0.61,
+      "k": 4.4
+     },
+     {
+      "front": "hires/215.webp",
+      "n": 215,
+      "x": 0.29,
+      "y": 0.19,
+      "k": 5.0
+     },
+     {
+      "front": "hires/17.webp",
+      "n": 17,
+      "x": 0.585,
+      "y": 0.565,
+      "k": 3.6
+     },
+     {
+      "front": "hires/37.webp",
+      "n": 37,
+      "x": 0.42,
+      "y": 0.65,
+      "k": 3.2
+     }
     ]
-   }
+   },
+   "join_prev": true
   },
   {
    "shot_id": "s29_exchange",

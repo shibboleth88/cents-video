@@ -39,7 +39,11 @@ const ramp = (frame: number, from: number, len: number) =>
 const PIC = { x0: 0, y0: 300, x1: 1080, y1: 1150 };
 const LABEL_Y = 1176;
 
-const Label: React.FC<{ text?: string; kicker?: string; o?: number }> = ({ text, kicker, o = 1 }) => !text && !kicker ? null : (
+/** shibboleth 2026-12-01: "the image captions aren't necessary and are distracting for videos, let's not use any of them unless
+ * there is a special reason". Picture labels are off; the timeline keeps them as notes, and the credits carry the sources.
+ * `force` is for the rare special reason. */
+const SHOW_LABELS = false;
+const Label: React.FC<{ text?: string; kicker?: string; o?: number; force?: boolean }> = ({ text, kicker, o = 1, force }) => (!SHOW_LABELS && !force) || (!text && !kicker) ? null : (
   <div style={{ position: "absolute", left: 104, width: 732, top: LABEL_Y, opacity: o }}>
     {kicker ? <SafeText role="label" fontSize={42} maxLines={2} style={caps(42, BRIGHT)}>{kicker}</SafeText> : null}
     {text ? <SafeText role="label" fontSize={42} maxLines={2} color={L.dim} style={{ fontFamily: L.sans, lineHeight: 1.25, marginTop: kicker ? 8 : 0 }}>{text}</SafeText> : null}
@@ -59,15 +63,16 @@ function useCam(a: Cam, b: Cam) {
  * Draws an image (or clip) of size w x h into the box so that, at k = 1, it covers the box (`cover`) or fits inside
  * it (`contain`), then applies the camera (k, centre x/y). A cover crop never zooms out past covering, so no edge shows.
  */
-const Framed: React.FC<{ src: string; w: number; h: number; box: typeof PIC; fit: "cover" | "contain"; cam: Cam; video?: boolean; startFrom?: number }> =
-  ({ src, w, h, box, fit, cam, video, startFrom }) => {
+const Framed: React.FC<{ src: string; w: number; h: number; box: typeof PIC; fit: "cover" | "contain"; cam: Cam; video?: boolean; startFrom?: number; disc?: boolean }> =
+  ({ src, w, h, box, fit, cam, video, startFrom, disc }) => {
   const bw = box.x1 - box.x0, bh = box.y1 - box.y0;
   const base = fit === "cover" ? Math.max(bw / w, bh / h) : Math.min(bw / w, bh / h);
   const s = base * Math.max(fit === "cover" ? 1 : 0.2, cam.k);
   const W = w * s, H = h * s;
   let left = bw / 2 - cam.x * W, top = bh / 2 - cam.y * H;
   if (fit === "cover") { left = Math.min(0, Math.max(bw - W, left)); top = Math.min(0, Math.max(bh - H, top)); }
-  const style: React.CSSProperties = { position: "absolute", left, top, width: W, height: H };
+  // disc: a cents.vision front has a white ground; the coin is a circle of 0.815 of the frame, so clip to it
+  const style: React.CSSProperties = { position: "absolute", left, top, width: W, height: H, ...(disc ? { clipPath: "circle(40.6% at 50% 50%)" } : {}) };
   return (
     <div style={{ position: "absolute", left: box.x0, top: box.y0, width: bw, height: bh, overflow: "hidden" }}>
       {video ? <OffthreadVideo src={staticFile(src)} style={style} muted startFrom={startFrom} /> : <Img src={staticFile(src)} style={style} />}
@@ -607,7 +612,37 @@ export const IntroPrism: React.FC<Anchored & { faces: { src: string; label: stri
   );
 };
 
-for (const C of [IntroTitle, IntroPhoto, IntroSeq, IntroQuote, IntroFigure, IntroFlash, IntroBurst, IntroTriple, IntroForms, IntroPost, IntroNetwork, IntroEnd, IntroCycle, IntroCatalog, IntroPrism])
+
+/* ------------------------------------------------------------------------------------------------ */
+/**
+ * Zoom-ins on marks (shibboleth 2026-12-01: "zoom-ins on notable markings on several cents, including subtle ones"):
+ * one Cent after another, each starting whole and pushing in on one mark. The marks were chosen by eye on the 1050 px
+ * fronts; x, y are the mark's place as fractions of the image, k the final zoom.
+ */
+export const IntroZooms: React.FC<Anchored & { items: { front: string; n: number; x: number; y: number; k: number; at_phrase?: string; plus?: number }[] }> = (props) => {
+  const { items } = props;
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const fade = useShotFade();
+  const at = useAt(props, "IntroZooms");
+  const fs = items.map((it, i) => (it.at_phrase ? at(it.at_phrase, it.plus ?? 0) : i === 0 ? 0 : Math.round((i * durationInFrames) / items.length)));
+  for (let i = 1; i < fs.length; i++) if (fs[i]! <= fs[i - 1]!) throw new Error(`IntroZooms: item ${i + 1} does not come after item ${i}`);
+  const cur = Math.max(0, fs.filter((f) => frame >= f).length - 1);
+  const it = items[cur]!;
+  const end = cur + 1 < fs.length ? fs[cur + 1]! : durationInFrames;
+  const t = interpolate(frame, [fs[cur]! + 3, fs[cur]! + Math.max(6, (end - fs[cur]!) * 0.8)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE.inOut });
+  const cam = { k: 1.0 + (it.k - 1.0) * t, x: 0.5 + (it.x - 0.5) * t, y: 0.5 + (it.y - 0.5) * t };
+  const pop = ramp(frame, fs[cur]!, 3);
+  return (
+    <div style={{ position: "absolute", inset: 0, background: L.bg, opacity: fade }}>
+      <Imagery><div style={{ opacity: 0.3 + 0.7 * pop }}>
+        <Framed src={it.front} w={1050} h={1050} box={{ x0: 0, y0: 260, x1: 1080, y1: 1240 }} fit="contain" cam={cam} disc />
+      </div></Imagery>
+    </div>
+  );
+};
+
+for (const C of [IntroTitle, IntroPhoto, IntroSeq, IntroQuote, IntroFigure, IntroFlash, IntroBurst, IntroTriple, IntroForms, IntroPost, IntroNetwork, IntroEnd, IntroCycle, IntroCatalog, IntroPrism, IntroZooms])
   (C as any).wantsAlignment = true;
 
-export const INTROKIT = { IntroTitle, IntroPhoto, IntroSeq, IntroQuote, IntroFigure, IntroFlash, IntroBurst, IntroTriple, IntroForms, IntroPost, IntroNetwork, IntroEnd, IntroCycle, IntroCatalog, IntroPrism } as const;
+export const INTROKIT = { IntroTitle, IntroPhoto, IntroSeq, IntroQuote, IntroFigure, IntroFlash, IntroBurst, IntroTriple, IntroForms, IntroPost, IntroNetwork, IntroEnd, IntroCycle, IntroCatalog, IntroPrism, IntroZooms } as const;
