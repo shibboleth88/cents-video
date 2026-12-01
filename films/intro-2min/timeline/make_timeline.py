@@ -171,11 +171,10 @@ shot("s28_marks", P("the collection's details"), P("trading and exchanging"),
      "Details and every minute mark (shibboleth 2026-12-01): zoom-ins on marks on six Cents, subtle ones first.",
      "IntroZooms", {"items": [{"front": front(n), "n": n, "x": x, "y": y, "k": k} for n, x, y, k in ZOOMS]}, join=True)
 shot("s29_exchange", P("trading and exchanging"), P("forming a vibrant"),
-     "Exchange, from the data: the Cents whose wallet changed in three weeks of cents.vision snapshots; then the Market.",
-     "IntroSeq", {"items": [
-         {**clip("an_moved"), "fit": "contain", "kicker": "Changed wallets", "label": "58 Cents, 25 Oct to 15 Nov 2026 · cents.vision"},
-         {**img("vision_market"), "at_phrase": "continual transformation", "label": "cents.vision, the Lab Market",
-          "from": {"k": 1.2, "x": 0.5, "y": 0.45}, "to": {"k": 1.0, "x": 0.5, "y": 0.4}}]})
+     "Exchange, from the data: the 58 Cents whose wallet changed between the cents.vision snapshots of 25 Oct and 15 Nov 2026 fly "
+     "from old holder to new (shibboleth 2026-12-01 22:25Z picked this over the Lab Market capture with its listing prices; it "
+     "also replaces the v2 'moved' clip, which showed the same 58 lighting up). Starts 0.6 s in, so the first Cents are lifting.",
+     "IntroPhoto", {**clip("an_handoff"), "startFrom": 18, "fit": "contain", "from": {"k": 1.0, "x": 0.5, "y": 0.5}, "to": {"k": 1.0, "x": 0.5, "y": 0.5}})
 shot("s30_community", P("forming a vibrant"), P("and carrying on"),
      "The community: collectors' Walls and the Sets on cents.vision (wallet addresses hidden in the capture).",
      "IntroSeq", {"items": [
@@ -193,7 +192,8 @@ shot("s33_credits", {"after_phrase": END, "plus": 4.0}, {"at_end": True}, "Credi
                            "Sound: Rutherford Chang, Boom Propaganda; White Albums composite",
                            "Images: Rutherford Chang, cents.gallery, cents.vision, UCCA Beijing",
                            "Animations from CENTS images and cents.vision data",
-                           "mempool.space · Princeton University Art Museum · U.S. Mint (public domain)"]})
+                           "mempool.space · Satoshi Nakamoto, Bitcoin paper, 2008 · U.S. Mint (public domain)"]})
+# v3: the Princeton (Brenner plaque) credit is gone with the plaque shot; Nakamoto's paper, shown since v2, is credited.
 # No url line on the credits in v2: the end card just before shows cents.gallery and cents.vision,
 # and with six credit lines the link's rise-in crossed the safe area (SafeText, 2026-12-01).
 

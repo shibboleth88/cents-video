@@ -1114,38 +1114,26 @@
    "end": {
     "at_phrase": "forming a vibrant"
    },
-   "purpose": "Exchange, from the data: the Cents whose wallet changed in three weeks of cents.vision snapshots; then the Market.",
+   "purpose": "Exchange, from the data: the 58 Cents whose wallet changed between the cents.vision snapshots of 25 Oct and 15 Nov 2026 fly from old holder to new (shibboleth 2026-12-01 22:25Z picked this over the Lab Market capture with its listing prices; it also replaces the v2 'moved' clip, which showed the same 58 lighting up). Starts 0.6 s in, so the first Cents are lifting.",
    "visual_kind": "code",
-   "component": "IntroSeq",
+   "component": "IntroPhoto",
    "props": {
-    "items": [
-     {
-      "src": "assets/intro/an_moved.mp4",
-      "w": 1080,
-      "h": 850,
-      "video": true,
-      "fit": "contain",
-      "kicker": "Changed wallets",
-      "label": "58 Cents, 25 Oct to 15 Nov 2026 · cents.vision"
-     },
-     {
-      "src": "assets/intro/vision_market.jpg",
-      "w": 900,
-      "h": 1600,
-      "at_phrase": "continual transformation",
-      "label": "cents.vision, the Lab Market",
-      "from": {
-       "k": 1.2,
-       "x": 0.5,
-       "y": 0.45
-      },
-      "to": {
-       "k": 1.0,
-       "x": 0.5,
-       "y": 0.4
-      }
-     }
-    ]
+    "src": "assets/intro/an_handoff.mp4",
+    "w": 1080,
+    "h": 850,
+    "video": true,
+    "startFrom": 18,
+    "fit": "contain",
+    "from": {
+     "k": 1.0,
+     "x": 0.5,
+     "y": 0.5
+    },
+    "to": {
+     "k": 1.0,
+     "x": 0.5,
+     "y": 0.5
+    }
    }
   },
   {
@@ -1266,7 +1254,7 @@
      "Sound: Rutherford Chang, Boom Propaganda; White Albums composite",
      "Images: Rutherford Chang, cents.gallery, cents.vision, UCCA Beijing",
      "Animations from CENTS images and cents.vision data",
-     "mempool.space · Princeton University Art Museum · U.S. Mint (public domain)"
+     "mempool.space · Satoshi Nakamoto, Bitcoin paper, 2008 · U.S. Mint (public domain)"
     ]
    }
   }

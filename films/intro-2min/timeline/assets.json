@@ -1075,6 +1075,21 @@
    "source": "melt.mp4",
    "rights": "made for this film",
    "verified_at": "2026-12-01"
+  },
+  "an_handoff": {
+   "path": "public/assets/intro/an_handoff.mp4",
+   "staged_as": "intro/an_handoff.mp4",
+   "sha1": "e5d934218359404d3cf78898d2fd4aa67c4c9518",
+   "bytes": 1370688,
+   "width": 1080,
+   "height": 850,
+   "motion": true,
+   "duration": 6.833,
+   "kind": "data",
+   "subject": "All 10,000 Cents grouped by wallet (cents.vision, 25 Oct 2026); the 58 whose wallet changed by 15 Nov fly from the old holder to the new one",
+   "source": "handoff.mp4",
+   "rights": "Made for this film from the CENTS images (Rutherford Chang): films/intro-2min/anim/anim.py handoff",
+   "verified_at": "2026-12-01"
   }
  }
 }

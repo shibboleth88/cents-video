@@ -19,6 +19,8 @@ CLIPS = {
                   "U.S. Mint penny production: cents pouring through a hopper, then along a conveyor belt", "U.S. Mint footage (public domain); from shibboleth's cents shortlist", "real"),
     "an_prism_eye": (ANIM / "pe5.mp4", None, "Cents in a horizontal line run into the eye at the centre of a triangle; seven separate bands of light leave it, "
                      "one word in each, red to violet: value, network, transformation, history, currency, systems, beauty (shibboleth's words)", DATA + "prism_eye3.py", "made"),
+    "an_handoff": (ANIM / "handoff.mp4", None, "All 10,000 Cents grouped by wallet (cents.vision, 25 Oct 2026); the 58 whose wallet changed by 15 Nov "
+                   "fly from the old holder to the new one", DATA + "anim.py handoff", "data"),
     "an_cent_cycle": (ANIM / "cent_cycle_v1.mp4", None, "The cent sign as a cycle: the c, with an arrowhead at each end, turns once around the fixed stroke",
                       DATA + "cent_cycle.py", "made"),
 }

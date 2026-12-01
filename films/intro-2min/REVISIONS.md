@@ -21,7 +21,7 @@ Picture notes from shibboleth, 2026-12-01 00:51 to 01:50 UTC. Same script and vo
 
 Open for the credits: the Treasury photographer; Boom Propaganda's title and year.
 
-## v3, in preparation (not rendered; shibboleth: "don't make a new version of the intro video yet, there's still more notes")
+## v3, about 2:03 (2026-12-01; shibboleth asked for it at 22:25 UTC: "Please apply all the changes and make the new version!")
 Notes from shibboleth, 2026-12-01 19:00 to 21:15 UTC, set in the timeline so far:
 
 - Opening: title card from the first frame, the cent sign melting under "a brief introduction to CENTS by Rutherford Chang"
@@ -34,3 +34,12 @@ Notes from shibboleth, 2026-12-01 19:00 to 21:15 UTC, set in the timeline so far
 - "living system": the prism with the eye (preview v3): Cents into the eye at the triangle's centre, seven bands of light
   with shibboleth's words, red to violet: value, network, transformation, history, currency, systems, beauty.
 - "carrying on the gesture": the cent sign as a cycle (approved preview), replacing the UCCA audience view.
+- "trading and exchanging ... continual transformation of value": the 58 Cents changing hands between the cents.vision
+  snapshots (shibboleth picked "exchange 1", 22:25Z), replacing the v2 "moved" clip and the Lab Market capture with prices.
+- Credits: the Princeton credit is gone with the Brenner plaque; Nakamoto's paper is credited.
+Still open for the credits: the Treasury photographer, Boom Propaganda's title and year, the sources of the Mint clip and the coins sound.
+Rendered 2026-12-01 22:32 UTC, 2:02.6. Checks run on the file: decode clean; 3678 frames; first frame is the title (YMAX 255);
+the last frame is black (cut out on black); 29 black runs, 28 at shot boundaries and 1 at the end; frozen runs only on the
+opening (the slow melt changes less per frame than the detector's threshold, though it visibly moves from 0 to about 3.9 s),
+the end card and the credits; audio against vo.wav correlation 1.000 at lag 0 (control shifted 0.5 s: -0.002); -18.1 LUFS;
+the coins sound runs 0 to 3.5 s and the voice starts at 4.42 s. Not yet approved.
