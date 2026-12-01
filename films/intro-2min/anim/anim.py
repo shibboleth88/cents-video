@@ -326,3 +326,94 @@ elif CLIP == "prism":         # a beam into a prism, the Cents fanning out by co
             P[n] = (px + 20 + r * math.cos(a), py + r * math.sin(a))
         return draw(P, s=14, extra=extra)
     run(fr(f) for f in range(240))
+elif CLIP == "handoff":       # shibboleth 2026-12-01 21:34Z, option 1 for "continual transformation of value": every Cent in its
+                              # wallet (cents.vision snapshot 25 Oct 2026); the 58 whose wallet changed by 15 Nov fly from the old
+                              # holder to the new one. One layout holds both snapshots: each wallet's block has room for its Cents
+                              # on either date, so the Cents that stay never move. Wallets new by 15 Nov start empty. (6.8 s)
+    def inv(d):
+        m = {}
+        for wal, v in json.load(open(f"{SNAP}/{d}/raw/wallet_index_cents.json")).items():
+            for c in v: m[int(c)] = wal
+        return m
+    a, b = inv("2026-10-25"), inv("2026-11-15")
+    moved = sorted(c for c in a if a[c] != b.get(c)); assert len(a) == len(b) == 10000
+    wl = sorted(set(a.values()) | set(b.values()))
+    old = {w: [] for w in wl}; new = {w: [] for w in wl}
+    for c in N: old[a[c]].append(int(c)); new[b[c]].append(int(c))
+    cap = {w: max(len(old[w]), len(new[w])) for w in wl}
+    order_w = sorted(wl, key=lambda w: (-cap[w], w))
+    blocks = []
+    for w in order_w:
+        bw = math.ceil(math.sqrt(cap[w])); bh = math.ceil(cap[w] / bw); blocks.append((w, bw, bh))
+    # skyline packing in half-slot units, largest block first, each at the lowest place it fits: v1 of this clip used shelf
+    # packing, which left a dark void beside the 1,000-Cent block (Chang's artist wallet)
+    pitch = 8.4
+    def pack(maxu):
+        sky = np.zeros(maxu, int); pos = []
+        for w, bw, bh in blocks:
+            wu, hu = 2 * bw + 1, 2 * bh + 1
+            best = None
+            for x in range(0, maxu - wu + 1):
+                y = sky[x:x + wu].max()
+                if best is None or y < best[1]: best = (x, y)
+            x, y = best; sky[x:x + wu] = y + hu; pos.append((x, y))
+        return pos, sky.max()
+    for maxu in range(160, 700, 8):
+        pos, hu = pack(maxu)
+        if hu / maxu <= (H - 40) / (W - 40): break
+    k = min((W - 40) / (maxu * pitch / 2), (H - 40) / (hu * pitch / 2)); ox = (W - maxu * pitch / 2 * k) / 2; oy = (H - hu * pitch / 2 * k) / 2
+    slot = {}
+    for (w, bw, bh), (x, y) in zip(blocks, pos):
+        slot[w] = [(ox + (x * pitch / 2 + (i % bw) * pitch + pitch / 2) * k, oy + (y * pitch / 2 + (i // bw) * pitch + pitch / 2) * k) for i in range(bw * bh)]
+    S0 = np.zeros((10001, 2)); S1 = np.zeros((10001, 2))
+    for w in wl:
+        stay = sorted(c for c in old[w] if b[c] == w); out_ = sorted(c for c in old[w] if b[c] != w); in_ = sorted(c for c in new[w] if a[c] != w)
+        for i, c in enumerate(stay): S0[c] = S1[c] = slot[w][i]
+        for i, c in enumerate(out_): S0[c] = slot[w][len(stay) + i]
+        for i, c in enumerate(in_): S1[c] = slot[w][len(stay) + i]
+    print("moved:", len(moved), "wallets:", len(wl), "tile scale k:", round(k, 3))
+    rng = np.random.default_rng(11); seq = moved[:]; rng.shuffle(seq)
+    START = {c: 30 + i * 1.9 for i, c in enumerate(seq)}
+    trails = {c: [] for c in seq}
+    def arc(p0, p1, u):
+        d = np.subtract(p1, p0); L = float(np.hypot(*d)) + 1e-6
+        nrm = np.array([-d[1], d[0]]) / L; ctrl = (np.add(p0, p1) / 2) + nrm * min(160, 0.35 * L) * (1 if d[0] >= 0 else -1)
+        return (1 - u) ** 2 * np.array(p0) + 2 * (1 - u) * u * ctrl + u ** 2 * np.array(p1)
+    def fr(f):
+        P = S0.copy(); dim = np.ones(10001) * (1 - 0.6 * ease((f - 12) / 16)); big = []; lines = []
+        for c in seq:
+            t0 = START[c]; g = f - t0
+            if g < 0: continue
+            dim[c] = 1.0
+            fly = ease((g - 8) / 24)
+            p = arc(S0[c], S1[c], fly); P[c] = p
+            size = 8 + 22 * ease(g / 8) - 22 * ease((g - 32) / 10)
+            big.append((c, size))
+            if 8 <= g <= 46:
+                pts = [tuple(arc(S0[c], S1[c], ease((gg - 8) / 24))) for gg in np.linspace(max(8, g - 14), g, 10)]
+                lines.append((pts, 1 - ease((g - 32) / 14)))
+        def extra(cv):
+            if not lines: return cv
+            im = Image.fromarray(cv); ov = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+            for pts, al in lines:
+                if al > 0: d.line(pts, fill=(217, 146, 92, int(150 * al)), width=2)
+            im = im.convert("RGBA"); im.alpha_composite(ov); return np.asarray(im.convert("RGB")).copy()
+        # trails under the travelling Cents: draw the field and trails, then the big Cents on top
+        base = draw(P, dim=dim, extra=extra)
+        if not big: return base
+        P2 = P.copy()
+        return draw_over(base, P2, big)
+    def draw_over(c, P, big):
+        c = c.copy()
+        for n, kk in big:
+            x, y = P[n]; sz = int(kk)
+            if sz < 4: continue
+            im = Image.fromarray(T[48][n - 1]).resize((sz, sz), Image.LANCZOS); aa = np.asarray(im)
+            yy, xx = np.mgrid[0:sz, 0:sz]; mm = ((yy + .5 - sz / 2) ** 2 + (xx + .5 - sz / 2) ** 2) < (sz / 2 * 0.97) ** 2
+            xi, yi = int(round(x - sz / 2)), int(round(y - sz / 2))
+            x0, y0, x1, y1 = max(0, xi), max(0, yi), min(W, xi + sz), min(H, yi + sz)
+            if x1 <= x0 or y1 <= y0: continue
+            reg = c[y0:y1, x0:x1]; sub = aa[y0 - yi:y1 - yi, x0 - xi:x1 - xi]; sm = mm[y0 - yi:y1 - yi, x0 - xi:x1 - xi]
+            reg[sm] = sub[sm]
+        return c
+    run(fr(f) for f in range(205))
