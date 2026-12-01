@@ -5,7 +5,9 @@ from multiprocessing import Pool
 D = sys.argv[1]; SIZES = [int(x) for x in sys.argv[2:]]
 BG = np.array([11, 9, 8], float)
 def one(n):
-    im = Image.open(f"{D}/{n}.webp").convert("RGB")
+    # the coin spans x, y 27..273 of the 300 px image (measured on #1, #500, #5000, #9344); crop to it so the disc
+    # mask meets the coin's edge. v1 masked at 97% of the whole frame and left a white ring (visible from 32 px up)
+    im = Image.open(f"{D}/{n}.webp").convert("RGB").crop((27, 27, 274, 274))
     out = []
     for s in SIZES:
         k = 4

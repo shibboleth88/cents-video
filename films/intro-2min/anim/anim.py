@@ -10,6 +10,7 @@ import json, math, subprocess, sys, colorsys, collections
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 MONO = ImageFont.truetype("ibm-plex-mono-latin-500-normal.ttf", 26)
+MONO_L = ImageFont.truetype("ibm-plex-mono-latin-500-normal.ttf", 40)
 TR = json.load(open("/mnt/project-files/knowledge/data/cents_traits_sep2026.json"))
 PAT = ["verdigris", "obsidian", "red", "desert", "gold"]
 def patina(n):
@@ -27,9 +28,11 @@ IDX = {r["n"]: r for r in json.load(open(f"{CDIR}/index.json"))}
 YEAR = {n: int(r["attrs"]["year"]) for n, r in IDX.items()}
 FE = {int(k): v for k, v in json.load(open("feats.json")).items()}
 N = np.arange(1, 10001)
-T = {s: np.load(f"tiles_{s}.npy") for s in (8, 14, 24)}
+T = {s: np.load(f"tiles_{s}.npy") for s in (8, 14, 16, 24, 32, 48)}
 T[4] = np.stack([np.asarray(Image.fromarray(t).resize((4, 4), Image.LANCZOS)) for t in T[8]])
 MASK = {}
+for _s in (12, 20, 40):   # in-between sizes for the zooming clips, from the 48 px tiles
+    T[_s] = np.stack([np.asarray(Image.fromarray(t).resize((_s, _s), Image.LANCZOS)) for t in T[48]])
 for s in T:
     yy, xx = np.mgrid[0:s, 0:s]; MASK[s] = ((yy + .5 - s / 2) ** 2 + (xx + .5 - s / 2) ** 2) < (s / 2 * 0.97) ** 2
 
@@ -76,6 +79,19 @@ def draw(P, s=8, dim=None, big=None, scale=None, rot=None, extra=None):
             reg[sm] = sub[sm]
     if extra: c = extra(c)
     return c
+
+SIZES = sorted(T)
+def draw_view(P, z, focus, tile_px, only=None):
+    """P in base coordinates; screen = (P - focus) * z + centre; each Cent drawn at the nearest tile size to tile_px"""
+    c = np.empty((H, W, 3), np.uint8); c[:] = BG
+    s = min(SIZES, key=lambda v: abs(v - tile_px)); t, m = T[s], MASK[s]
+    X = (P[:, 0] - focus[0]) * z + W / 2; Y = (P[:, 1] - focus[1]) * z + H / 2
+    for n in (only if only is not None else range(1, 10001)):
+        xi, yi = int(round(X[n] - s / 2)), int(round(Y[n] - s / 2))
+        if xi < 0 or yi < 0 or xi + s > W or yi + s > H: continue
+        reg = c[yi:yi + s, xi:xi + s]; reg[m] = t[n - 1][m]
+    return c
+
 def lerp(A, B, t, stagger=None):
     if stagger is None: return A + (B - A) * ease(t)
     tt = ease(np.clip((t - stagger * 0.4) / 0.6, 0, 1))[:, None]
@@ -193,6 +209,51 @@ elif CLIP == "moved":         # the Cents whose wallet changed, 25 Oct to 15 Nov
                 big.append((n, 8 + 22 * p - 8 * ease((f - t0 - 10) / 12)))
         return draw(A, dim=dim, big=big)
     run(fr(f) for f in range(140))
+elif CLIP == "keep2":         # v2 (shibboleth 2026-12-01: "the cents are very small ... Perhaps it can use larger cents?"):
+                              # the camera starts close, Cents about 40 px, and pulls back to about 16 px as they regroup by wallet
+    groups = wallets(); A = grid(list(N)); B, k = wallet_layout(groups)
+    rank = np.zeros(10001)
+    for i, g in enumerate(groups):
+        for n in g: rank[n] = i / len(groups)
+    # the focus: the first blocks of the wallet layout (the largest wallets), top left of the packed field
+    bx = [B[n] for g in groups[:12] for n in g]; fB = np.array(bx).mean(0); fA = A[groups[0][0]] * 0 + np.array([W * 0.34, H * 0.30])
+    def fr(f):
+        t = ease((f - 8) / 56)
+        P = lerp(A, B, (f - 8) / 56, rank * 0.5)
+        z = 4.6 + (2.1 - 4.6) * t; foc = fA + (fB - fA) * t
+        pitch = 8.4 + (8.4 * k - 8.4) * t
+        return draw_view(P, z, foc, 0.93 * pitch * z)
+    run(fr(f) for f in range(84))
+elif CLIP == "prism3":        # v2 (shibboleth: "Can I see a version with larger cents there as well?"): Cents at 32 px, labels at 40 px
+    groups = {g: [n for n in N if patina(n) == g] for g in GROUPS}
+    px, py = 170, H / 2; rng = np.random.default_rng(3)
+    ang = {g: -0.62 + 1.24 * i / (len(GROUPS) - 1) for i, g in enumerate(GROUPS)}
+    spread = {g: 0.012 + 0.05 * math.sqrt(len(v) / 10000) for g, v in groups.items()}
+    birth = {n: rng.uniform(-1.4, 6.6) for n in N}; jit = {n: rng.uniform(-1, 1) for n in N}
+    def extra(c):
+        im = Image.fromarray(c); d = ImageDraw.Draw(im)
+        tri = [(px - 95, py + 115), (px + 75, py + 115), (px - 10, py - 125)]
+        d.polygon(tri, outline=(243, 236, 230), width=5)
+        for g in GROUPS:
+            a = ang[g]; r = 560
+            d.text((px + 40 + r * math.cos(a), py + r * math.sin(a)), g, font=MONO_L, fill=(200, 188, 178), anchor="lm")
+        return np.asarray(im).copy()
+    def fr(f):
+        t = f / FPS; P = np.full((10001, 2), -500.0); live = []
+        for g, ns in groups.items():
+            for n in ns:
+                age = t - birth[n]
+                if age < 0 or age > 2.4: continue
+                if age < 0.7:
+                    u = age / 0.7; P[n] = (-20 + u * (px - 10), py + 20 * (1 - u) + jit[n] * 10)
+                else:
+                    u = (age - 0.7) / 1.7; r = 20 + u * 520; a = ang[g] + jit[n] * spread[g]
+                    P[n] = (px + 30 + r * math.cos(a), py + r * math.sin(a))
+                live.append(n)
+        live.sort(key=lambda n: birth[n])
+        c = draw_view(P, 1.0, (W / 2, H / 2), 32, only=live)
+        return extra(c)
+    run(fr(f) for f in range(240))
 elif CLIP == "resort2":       # number order, by year, by patina, by wallet (8 s); the film's label names each step
     A = grid(list(N)); Y, yx0, colw, base = year_bars()
     groups = [[n for n in N if patina(n) == g] for g in GROUPS]; Pp, boxes = wallet_layout_rows(groups)
