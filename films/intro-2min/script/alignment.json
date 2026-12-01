@@ -1,0 +1,1486 @@
+{
+ "_source": "eee v1 take 1 (eleven_v4, [thoughtfully] [calm], script v0.6 approved by shibboleth 2026-11-30 23:55Z), heard by scribe_v1 from the take fetched by URL; equal to audio/tts_text.txt (check_heard.py); build_vo.py led 4.3 s and held [('nothing.\"', 1.0), ('runs.', 0.3), ('Cent.', 0.6), ('it.', 1.8), ('value.', 0.4), ('color.', 0.4), ('time.', 0.6)]",
+ "duration": 122.6,
+ "words": [
+  {
+   "word": "In",
+   "start": 4.42,
+   "end": 4.52
+  },
+  {
+   "word": "twenty",
+   "start": 4.7,
+   "end": 5.06
+  },
+  {
+   "word": "seventeen",
+   "start": 5.06,
+   "end": 5.6
+  },
+  {
+   "word": "Rutherford",
+   "start": 5.78,
+   "end": 6.16
+  },
+  {
+   "word": "Chang",
+   "start": 6.28,
+   "end": 6.56
+  },
+  {
+   "word": "said:",
+   "start": 6.68,
+   "end": 6.94
+  },
+  {
+   "word": "\"I'm",
+   "start": 7.38,
+   "end": 7.54
+  },
+  {
+   "word": "going",
+   "start": 7.58,
+   "end": 7.72
+  },
+  {
+   "word": "to",
+   "start": 7.76,
+   "end": 7.84
+  },
+  {
+   "word": "start",
+   "start": 7.9,
+   "end": 8.1
+  },
+  {
+   "word": "hoarding",
+   "start": 8.2,
+   "end": 8.46
+  },
+  {
+   "word": "pennies.\"",
+   "start": 8.6,
+   "end": 9.1
+  },
+  {
+   "word": "The",
+   "start": 9.64,
+   "end": 9.7
+  },
+  {
+   "word": "penny,",
+   "start": 9.78,
+   "end": 10.1
+  },
+  {
+   "word": "he",
+   "start": 10.24,
+   "end": 10.34
+  },
+  {
+   "word": "said,",
+   "start": 10.42,
+   "end": 10.64
+  },
+  {
+   "word": "is",
+   "start": 11.06,
+   "end": 11.32
+  },
+  {
+   "word": "\"the",
+   "start": 11.4,
+   "end": 11.48
+  },
+  {
+   "word": "lowest",
+   "start": 11.58,
+   "end": 11.92
+  },
+  {
+   "word": "common",
+   "start": 12.0,
+   "end": 12.26
+  },
+  {
+   "word": "denominator,",
+   "start": 12.32,
+   "end": 12.98
+  },
+  {
+   "word": "it's",
+   "start": 13.24,
+   "end": 13.36
+  },
+  {
+   "word": "like",
+   "start": 13.38,
+   "end": 13.58
+  },
+  {
+   "word": "junk,",
+   "start": 13.66,
+   "end": 14.0
+  },
+  {
+   "word": "it's",
+   "start": 14.26,
+   "end": 14.38
+  },
+  {
+   "word": "like",
+   "start": 14.42,
+   "end": 14.58
+  },
+  {
+   "word": "nothing.\"",
+   "start": 14.66,
+   "end": 15.04
+  },
+  {
+   "word": "What",
+   "start": 16.64,
+   "end": 16.74
+  },
+  {
+   "word": "he",
+   "start": 16.78,
+   "end": 16.88
+  },
+  {
+   "word": "made,",
+   "start": 16.96,
+   "end": 17.3
+  },
+  {
+   "word": "CENTS,",
+   "start": 17.64,
+   "end": 18.04
+  },
+  {
+   "word": "is",
+   "start": 18.42,
+   "end": 18.5
+  },
+  {
+   "word": "a",
+   "start": 18.56,
+   "end": 18.6
+  },
+  {
+   "word": "work",
+   "start": 18.64,
+   "end": 18.84
+  },
+  {
+   "word": "that",
+   "start": 18.88,
+   "end": 19.0
+  },
+  {
+   "word": "shows",
+   "start": 19.06,
+   "end": 19.34
+  },
+  {
+   "word": "what",
+   "start": 19.4,
+   "end": 19.52
+  },
+  {
+   "word": "happens",
+   "start": 19.6,
+   "end": 19.96
+  },
+  {
+   "word": "to",
+   "start": 20.0,
+   "end": 20.08
+  },
+  {
+   "word": "money",
+   "start": 20.14,
+   "end": 20.4
+  },
+  {
+   "word": "when",
+   "start": 20.46,
+   "end": 20.56
+  },
+  {
+   "word": "its",
+   "start": 20.58,
+   "end": 20.74
+  },
+  {
+   "word": "record",
+   "start": 20.8,
+   "end": 21.08
+  },
+  {
+   "word": "passes",
+   "start": 21.2,
+   "end": 21.6
+  },
+  {
+   "word": "from",
+   "start": 21.64,
+   "end": 21.76
+  },
+  {
+   "word": "a",
+   "start": 21.8,
+   "end": 21.88
+  },
+  {
+   "word": "state",
+   "start": 22.0,
+   "end": 22.18
+  },
+  {
+   "word": "authority",
+   "start": 22.22,
+   "end": 22.76
+  },
+  {
+   "word": "to",
+   "start": 22.92,
+   "end": 23.0
+  },
+  {
+   "word": "a",
+   "start": 23.04,
+   "end": 23.12
+  },
+  {
+   "word": "public",
+   "start": 23.18,
+   "end": 23.48
+  },
+  {
+   "word": "network",
+   "start": 23.56,
+   "end": 23.94
+  },
+  {
+   "word": "that",
+   "start": 24.0,
+   "end": 24.18
+  },
+  {
+   "word": "anyone",
+   "start": 24.26,
+   "end": 24.56
+  },
+  {
+   "word": "can",
+   "start": 24.62,
+   "end": 24.76
+  },
+  {
+   "word": "read",
+   "start": 24.82,
+   "end": 25.1
+  },
+  {
+   "word": "and",
+   "start": 25.26,
+   "end": 25.4
+  },
+  {
+   "word": "no",
+   "start": 25.48,
+   "end": 25.6
+  },
+  {
+   "word": "one",
+   "start": 25.66,
+   "end": 25.78
+  },
+  {
+   "word": "runs.",
+   "start": 25.88,
+   "end": 26.28
+  },
+  {
+   "word": "Ten",
+   "start": 27.14,
+   "end": 27.325
+  },
+  {
+   "word": "thousand",
+   "start": 27.325,
+   "end": 27.82
+  },
+  {
+   "word": "copper",
+   "start": 27.92,
+   "end": 28.2
+  },
+  {
+   "word": "cents",
+   "start": 28.32,
+   "end": 28.66
+  },
+  {
+   "word": "inscribed",
+   "start": 28.76,
+   "end": 29.32
+  },
+  {
+   "word": "on",
+   "start": 29.38,
+   "end": 29.5
+  },
+  {
+   "word": "Bitcoin.",
+   "start": 29.58,
+   "end": 30.08
+  },
+  {
+   "word": "Released",
+   "start": 30.54,
+   "end": 30.88
+  },
+  {
+   "word": "for",
+   "start": 30.92,
+   "end": 31.02
+  },
+  {
+   "word": "next",
+   "start": 31.08,
+   "end": 31.26
+  },
+  {
+   "word": "to",
+   "start": 31.32,
+   "end": 31.4
+  },
+  {
+   "word": "nothing,",
+   "start": 31.44,
+   "end": 31.82
+  },
+  {
+   "word": "one",
+   "start": 32.16,
+   "end": 32.28
+  },
+  {
+   "word": "satoshi",
+   "start": 32.36,
+   "end": 32.82
+  },
+  {
+   "word": "each,",
+   "start": 32.94,
+   "end": 33.18
+  },
+  {
+   "word": "the",
+   "start": 33.56,
+   "end": 33.62
+  },
+  {
+   "word": "inscriptions",
+   "start": 33.66,
+   "end": 34.22
+  },
+  {
+   "word": "moved",
+   "start": 34.32,
+   "end": 34.54
+  },
+  {
+   "word": "each",
+   "start": 34.64,
+   "end": 34.84
+  },
+  {
+   "word": "cent's",
+   "start": 34.9,
+   "end": 35.18
+  },
+  {
+   "word": "value",
+   "start": 35.24,
+   "end": 35.58
+  },
+  {
+   "word": "from",
+   "start": 35.64,
+   "end": 35.76
+  },
+  {
+   "word": "a",
+   "start": 35.8,
+   "end": 35.88
+  },
+  {
+   "word": "figure",
+   "start": 35.96,
+   "end": 36.2
+  },
+  {
+   "word": "set",
+   "start": 36.32,
+   "end": 36.52
+  },
+  {
+   "word": "by",
+   "start": 36.56,
+   "end": 36.66
+  },
+  {
+   "word": "the",
+   "start": 36.7,
+   "end": 36.78
+  },
+  {
+   "word": "U.S.",
+   "start": 36.86,
+   "end": 37.1
+  },
+  {
+   "word": "Treasury",
+   "start": 37.18,
+   "end": 37.6
+  },
+  {
+   "word": "into",
+   "start": 37.759,
+   "end": 37.94
+  },
+  {
+   "word": "an",
+   "start": 37.96,
+   "end": 38.1
+  },
+  {
+   "word": "ongoing",
+   "start": 38.2,
+   "end": 38.62
+  },
+  {
+   "word": "process,",
+   "start": 38.7,
+   "end": 39.26
+  },
+  {
+   "word": "set",
+   "start": 39.7,
+   "end": 39.94
+  },
+  {
+   "word": "and",
+   "start": 40.04,
+   "end": 40.16
+  },
+  {
+   "word": "set",
+   "start": 40.26,
+   "end": 40.4
+  },
+  {
+   "word": "again",
+   "start": 40.46,
+   "end": 40.78
+  },
+  {
+   "word": "by",
+   "start": 40.84,
+   "end": 40.94
+  },
+  {
+   "word": "the",
+   "start": 40.98,
+   "end": 41.04
+  },
+  {
+   "word": "people",
+   "start": 41.08,
+   "end": 41.32
+  },
+  {
+   "word": "who",
+   "start": 41.38,
+   "end": 41.52
+  },
+  {
+   "word": "keep,",
+   "start": 41.6,
+   "end": 41.86
+  },
+  {
+   "word": "read",
+   "start": 42.26,
+   "end": 42.54
+  },
+  {
+   "word": "and",
+   "start": 42.64,
+   "end": 42.72
+  },
+  {
+   "word": "exchange",
+   "start": 42.76,
+   "end": 43.34
+  },
+  {
+   "word": "each",
+   "start": 43.44,
+   "end": 43.62
+  },
+  {
+   "word": "Cent.",
+   "start": 43.7,
+   "end": 44.0
+  },
+  {
+   "word": "It",
+   "start": 45.16,
+   "end": 45.22
+  },
+  {
+   "word": "was",
+   "start": 45.26,
+   "end": 45.4
+  },
+  {
+   "word": "born",
+   "start": 45.44,
+   "end": 45.66
+  },
+  {
+   "word": "out",
+   "start": 45.7,
+   "end": 45.78
+  },
+  {
+   "word": "of",
+   "start": 45.8,
+   "end": 45.86
+  },
+  {
+   "word": "a",
+   "start": 45.9,
+   "end": 45.98
+  },
+  {
+   "word": "fascination",
+   "start": 46.04,
+   "end": 46.68
+  },
+  {
+   "word": "with",
+   "start": 46.72,
+   "end": 46.86
+  },
+  {
+   "word": "copper",
+   "start": 46.92,
+   "end": 47.22
+  },
+  {
+   "word": "hoarders,",
+   "start": 47.3,
+   "end": 47.78
+  },
+  {
+   "word": "a",
+   "start": 48.02,
+   "end": 48.1
+  },
+  {
+   "word": "strange",
+   "start": 48.18,
+   "end": 48.44
+  },
+  {
+   "word": "kind",
+   "start": 48.5,
+   "end": 48.62
+  },
+  {
+   "word": "of",
+   "start": 48.66,
+   "end": 48.74
+  },
+  {
+   "word": "colleague",
+   "start": 48.82,
+   "end": 49.24
+  },
+  {
+   "word": "for",
+   "start": 49.28,
+   "end": 49.38
+  },
+  {
+   "word": "Rutherford",
+   "start": 49.42,
+   "end": 49.82
+  },
+  {
+   "word": "Chang,",
+   "start": 49.88,
+   "end": 50.18
+  },
+  {
+   "word": "who",
+   "start": 50.5,
+   "end": 50.58
+  },
+  {
+   "word": "had",
+   "start": 50.6,
+   "end": 50.7
+  },
+  {
+   "word": "built",
+   "start": 50.74,
+   "end": 50.92
+  },
+  {
+   "word": "a",
+   "start": 50.96,
+   "end": 51.04
+  },
+  {
+   "word": "body",
+   "start": 51.08,
+   "end": 51.32
+  },
+  {
+   "word": "of",
+   "start": 51.36,
+   "end": 51.44
+  },
+  {
+   "word": "artistic",
+   "start": 51.46,
+   "end": 51.94
+  },
+  {
+   "word": "work",
+   "start": 52.02,
+   "end": 52.24
+  },
+  {
+   "word": "around",
+   "start": 52.3,
+   "end": 52.54
+  },
+  {
+   "word": "collecting",
+   "start": 52.6,
+   "end": 53.04
+  },
+  {
+   "word": "as",
+   "start": 53.1,
+   "end": 53.16
+  },
+  {
+   "word": "a",
+   "start": 53.2,
+   "end": 53.26
+  },
+  {
+   "word": "practice",
+   "start": 53.3,
+   "end": 53.84
+  },
+  {
+   "word": "and",
+   "start": 53.94,
+   "end": 54.02
+  },
+  {
+   "word": "the",
+   "start": 54.06,
+   "end": 54.14
+  },
+  {
+   "word": "systems",
+   "start": 54.2,
+   "end": 54.62
+  },
+  {
+   "word": "that",
+   "start": 54.66,
+   "end": 54.76
+  },
+  {
+   "word": "grow",
+   "start": 54.8,
+   "end": 55.02
+  },
+  {
+   "word": "from",
+   "start": 55.06,
+   "end": 55.22
+  },
+  {
+   "word": "it.",
+   "start": 55.26,
+   "end": 55.38
+  },
+  {
+   "word": "A",
+   "start": 57.7,
+   "end": 57.72
+  },
+  {
+   "word": "copper",
+   "start": 57.8,
+   "end": 58.08
+  },
+  {
+   "word": "cent",
+   "start": 58.18,
+   "end": 58.38
+  },
+  {
+   "word": "struck",
+   "start": 58.52,
+   "end": 58.76
+  },
+  {
+   "word": "before",
+   "start": 58.8,
+   "end": 59.2
+  },
+  {
+   "word": "nineteen",
+   "start": 59.24,
+   "end": 59.624
+  },
+  {
+   "word": "eighty-three",
+   "start": 59.624,
+   "end": 60.2
+  },
+  {
+   "word": "holds",
+   "start": 60.26,
+   "end": 60.5
+  },
+  {
+   "word": "more",
+   "start": 60.64,
+   "end": 60.82
+  },
+  {
+   "word": "than",
+   "start": 60.86,
+   "end": 60.96
+  },
+  {
+   "word": "a",
+   "start": 61.0,
+   "end": 61.08
+  },
+  {
+   "word": "cent's",
+   "start": 61.14,
+   "end": 61.4
+  },
+  {
+   "word": "worth",
+   "start": 61.44,
+   "end": 61.6
+  },
+  {
+   "word": "of",
+   "start": 61.64,
+   "end": 61.7
+  },
+  {
+   "word": "copper.",
+   "start": 61.78,
+   "end": 62.14
+  },
+  {
+   "word": "Chang's",
+   "start": 62.7,
+   "end": 62.98
+  },
+  {
+   "word": "statement",
+   "start": 63.06,
+   "end": 63.4
+  },
+  {
+   "word": "for",
+   "start": 63.44,
+   "end": 63.52
+  },
+  {
+   "word": "the",
+   "start": 63.56,
+   "end": 63.62
+  },
+  {
+   "word": "work",
+   "start": 63.68,
+   "end": 63.86
+  },
+  {
+   "word": "begins",
+   "start": 63.92,
+   "end": 64.32
+  },
+  {
+   "word": "from",
+   "start": 64.36,
+   "end": 64.5
+  },
+  {
+   "word": "this",
+   "start": 64.54,
+   "end": 64.68
+  },
+  {
+   "word": "discrepancy",
+   "start": 64.7,
+   "end": 65.32
+  },
+  {
+   "word": "in",
+   "start": 65.36,
+   "end": 65.46
+  },
+  {
+   "word": "value.",
+   "start": 65.52,
+   "end": 65.92
+  },
+  {
+   "word": "He",
+   "start": 66.78,
+   "end": 66.88
+  },
+  {
+   "word": "took",
+   "start": 66.92,
+   "end": 67.12
+  },
+  {
+   "word": "ten",
+   "start": 67.2,
+   "end": 67.38
+  },
+  {
+   "word": "thousand",
+   "start": 67.38,
+   "end": 67.86
+  },
+  {
+   "word": "copper",
+   "start": 67.96,
+   "end": 68.22
+  },
+  {
+   "word": "cents",
+   "start": 68.32,
+   "end": 68.6
+  },
+  {
+   "word": "out",
+   "start": 68.78,
+   "end": 68.88
+  },
+  {
+   "word": "of",
+   "start": 68.92,
+   "end": 69.0
+  },
+  {
+   "word": "circulation.",
+   "start": 69.06,
+   "end": 69.74
+  },
+  {
+   "word": "Coins",
+   "start": 70.26,
+   "end": 70.58
+  },
+  {
+   "word": "made",
+   "start": 70.64,
+   "end": 70.8
+  },
+  {
+   "word": "to",
+   "start": 70.84,
+   "end": 70.9
+  },
+  {
+   "word": "be",
+   "start": 70.94,
+   "end": 71.02
+  },
+  {
+   "word": "identical",
+   "start": 71.08,
+   "end": 71.6
+  },
+  {
+   "word": "turned",
+   "start": 71.72,
+   "end": 71.92
+  },
+  {
+   "word": "out",
+   "start": 71.94,
+   "end": 72.06
+  },
+  {
+   "word": "to",
+   "start": 72.12,
+   "end": 72.2
+  },
+  {
+   "word": "differ,",
+   "start": 72.28,
+   "end": 72.6
+  },
+  {
+   "word": "each",
+   "start": 72.98,
+   "end": 73.18
+  },
+  {
+   "word": "marked",
+   "start": 73.24,
+   "end": 73.48
+  },
+  {
+   "word": "by",
+   "start": 73.54,
+   "end": 73.62
+  },
+  {
+   "word": "its",
+   "start": 73.66,
+   "end": 73.779
+  },
+  {
+   "word": "own",
+   "start": 73.82,
+   "end": 73.98
+  },
+  {
+   "word": "wear,",
+   "start": 74.1,
+   "end": 74.38
+  },
+  {
+   "word": "toning",
+   "start": 74.7,
+   "end": 75.08
+  },
+  {
+   "word": "and",
+   "start": 75.18,
+   "end": 75.28
+  },
+  {
+   "word": "color.",
+   "start": 75.38,
+   "end": 75.66
+  },
+  {
+   "word": "These",
+   "start": 76.64,
+   "end": 76.8
+  },
+  {
+   "word": "became",
+   "start": 76.84,
+   "end": 77.2
+  },
+  {
+   "word": "ten",
+   "start": 77.28,
+   "end": 77.455
+  },
+  {
+   "word": "thousand",
+   "start": 77.455,
+   "end": 77.92
+  },
+  {
+   "word": "inscriptions",
+   "start": 77.98,
+   "end": 78.64
+  },
+  {
+   "word": "on",
+   "start": 78.68,
+   "end": 78.74
+  },
+  {
+   "word": "the",
+   "start": 78.78,
+   "end": 78.9
+  },
+  {
+   "word": "decentralized",
+   "start": 78.94,
+   "end": 79.66
+  },
+  {
+   "word": "network",
+   "start": 79.72,
+   "end": 80.02
+  },
+  {
+   "word": "of",
+   "start": 80.06,
+   "end": 80.18
+  },
+  {
+   "word": "Bitcoin,",
+   "start": 80.2,
+   "end": 80.7
+  },
+  {
+   "word": "a",
+   "start": 81.12,
+   "end": 81.18
+  },
+  {
+   "word": "melted",
+   "start": 81.26,
+   "end": 81.6
+  },
+  {
+   "word": "mass",
+   "start": 81.68,
+   "end": 81.96
+  },
+  {
+   "word": "of",
+   "start": 82.02,
+   "end": 82.12
+  },
+  {
+   "word": "physical",
+   "start": 82.16,
+   "end": 82.5
+  },
+  {
+   "word": "copper",
+   "start": 82.62,
+   "end": 82.96
+  },
+  {
+   "word": "in",
+   "start": 83.1,
+   "end": 83.26
+  },
+  {
+   "word": "CENTS",
+   "start": 83.34,
+   "end": 83.58
+  },
+  {
+   "word": "Block",
+   "start": 83.68,
+   "end": 83.9
+  },
+  {
+   "word": "Copper,",
+   "start": 84.0,
+   "end": 84.36
+  },
+  {
+   "word": "a",
+   "start": 84.78,
+   "end": 84.82
+  },
+  {
+   "word": "digital",
+   "start": 84.9,
+   "end": 85.2
+  },
+  {
+   "word": "sculpture",
+   "start": 85.3,
+   "end": 85.76
+  },
+  {
+   "word": "as",
+   "start": 85.82,
+   "end": 85.88
+  },
+  {
+   "word": "a",
+   "start": 85.94,
+   "end": 86.04
+  },
+  {
+   "word": "full-block",
+   "start": 86.1,
+   "end": 86.56
+  },
+  {
+   "word": "inscription",
+   "start": 86.62,
+   "end": 87.2
+  },
+  {
+   "word": "in",
+   "start": 87.28,
+   "end": 87.42
+  },
+  {
+   "word": "CENTS",
+   "start": 87.5,
+   "end": 87.74
+  },
+  {
+   "word": "Block",
+   "start": 87.82,
+   "end": 88.06
+  },
+  {
+   "word": "eight",
+   "start": 88.34,
+   "end": 88.644
+  },
+  {
+   "word": "three",
+   "start": 88.644,
+   "end": 88.948
+  },
+  {
+   "word": "nine",
+   "start": 88.948,
+   "end": 89.191
+  },
+  {
+   "word": "nine",
+   "start": 89.191,
+   "end": 89.434
+  },
+  {
+   "word": "six",
+   "start": 89.434,
+   "end": 89.616
+  },
+  {
+   "word": "nine,",
+   "start": 89.616,
+   "end": 89.92
+  },
+  {
+   "word": "and",
+   "start": 90.34,
+   "end": 90.4
+  },
+  {
+   "word": "a",
+   "start": 90.46,
+   "end": 90.5
+  },
+  {
+   "word": "living",
+   "start": 90.58,
+   "end": 90.84
+  },
+  {
+   "word": "system",
+   "start": 90.96,
+   "end": 91.34
+  },
+  {
+   "word": "whose",
+   "start": 91.44,
+   "end": 91.58
+  },
+  {
+   "word": "elegant,",
+   "start": 91.74,
+   "end": 92.12
+  },
+  {
+   "word": "prismatic",
+   "start": 92.22,
+   "end": 92.78
+  },
+  {
+   "word": "form",
+   "start": 92.9,
+   "end": 93.16
+  },
+  {
+   "word": "continually",
+   "start": 93.26,
+   "end": 94.0
+  },
+  {
+   "word": "moves",
+   "start": 94.06,
+   "end": 94.36
+  },
+  {
+   "word": "through",
+   "start": 94.4,
+   "end": 94.64
+  },
+  {
+   "word": "value,",
+   "start": 94.7,
+   "end": 95.08
+  },
+  {
+   "word": "perception",
+   "start": 95.4,
+   "end": 96.02
+  },
+  {
+   "word": "and",
+   "start": 96.16,
+   "end": 96.28
+  },
+  {
+   "word": "time.",
+   "start": 96.38,
+   "end": 96.7
+  },
+  {
+   "word": "Collectors",
+   "start": 97.84,
+   "end": 98.3
+  },
+  {
+   "word": "offer",
+   "start": 98.36,
+   "end": 98.58
+  },
+  {
+   "word": "readings",
+   "start": 98.68,
+   "end": 99.02
+  },
+  {
+   "word": "of",
+   "start": 99.08,
+   "end": 99.14
+  },
+  {
+   "word": "the",
+   "start": 99.18,
+   "end": 99.24
+  },
+  {
+   "word": "collection's",
+   "start": 99.28,
+   "end": 99.76
+  },
+  {
+   "word": "details",
+   "start": 99.84,
+   "end": 100.32
+  },
+  {
+   "word": "and",
+   "start": 100.34,
+   "end": 100.42
+  },
+  {
+   "word": "their",
+   "start": 100.46,
+   "end": 100.56
+  },
+  {
+   "word": "significances,",
+   "start": 100.62,
+   "end": 101.46
+  },
+  {
+   "word": "cataloging",
+   "start": 101.78,
+   "end": 102.32
+  },
+  {
+   "word": "every",
+   "start": 102.48,
+   "end": 102.7
+  },
+  {
+   "word": "minute",
+   "start": 102.8,
+   "end": 103.12
+  },
+  {
+   "word": "mark",
+   "start": 103.2,
+   "end": 103.42
+  },
+  {
+   "word": "on",
+   "start": 103.48,
+   "end": 103.64
+  },
+  {
+   "word": "every",
+   "start": 103.7,
+   "end": 103.92
+  },
+  {
+   "word": "Cent,",
+   "start": 104.06,
+   "end": 104.34
+  },
+  {
+   "word": "trading",
+   "start": 104.76,
+   "end": 105.16
+  },
+  {
+   "word": "and",
+   "start": 105.2,
+   "end": 105.28
+  },
+  {
+   "word": "exchanging",
+   "start": 105.32,
+   "end": 105.86
+  },
+  {
+   "word": "the",
+   "start": 105.9,
+   "end": 105.98
+  },
+  {
+   "word": "pieces",
+   "start": 106.04,
+   "end": 106.44
+  },
+  {
+   "word": "in",
+   "start": 106.48,
+   "end": 106.54
+  },
+  {
+   "word": "a",
+   "start": 106.58,
+   "end": 106.62
+  },
+  {
+   "word": "continual",
+   "start": 106.68,
+   "end": 107.26
+  },
+  {
+   "word": "transformation",
+   "start": 107.34,
+   "end": 108.02
+  },
+  {
+   "word": "of",
+   "start": 108.06,
+   "end": 108.14
+  },
+  {
+   "word": "value,",
+   "start": 108.2,
+   "end": 108.58
+  },
+  {
+   "word": "forming",
+   "start": 108.98,
+   "end": 109.22
+  },
+  {
+   "word": "a",
+   "start": 109.28,
+   "end": 109.38
+  },
+  {
+   "word": "vibrant",
+   "start": 109.44,
+   "end": 109.82
+  },
+  {
+   "word": "online",
+   "start": 109.92,
+   "end": 110.22
+  },
+  {
+   "word": "community",
+   "start": 110.3,
+   "end": 110.74
+  },
+  {
+   "word": "around",
+   "start": 110.8,
+   "end": 111.02
+  },
+  {
+   "word": "the",
+   "start": 111.06,
+   "end": 111.14
+  },
+  {
+   "word": "work,",
+   "start": 111.2,
+   "end": 111.48
+  },
+  {
+   "word": "and",
+   "start": 111.78,
+   "end": 111.86
+  },
+  {
+   "word": "carrying",
+   "start": 111.96,
+   "end": 112.32
+  },
+  {
+   "word": "on",
+   "start": 112.38,
+   "end": 112.48
+  },
+  {
+   "word": "the",
+   "start": 112.52,
+   "end": 112.6
+  },
+  {
+   "word": "gesture",
+   "start": 112.66,
+   "end": 113.04
+  },
+  {
+   "word": "that",
+   "start": 113.1,
+   "end": 113.24
+  },
+  {
+   "word": "Chang",
+   "start": 113.3,
+   "end": 113.58
+  },
+  {
+   "word": "set",
+   "start": 113.68,
+   "end": 113.82
+  },
+  {
+   "word": "in",
+   "start": 113.86,
+   "end": 113.96
+  },
+  {
+   "word": "motion.",
+   "start": 114.0,
+   "end": 114.38
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+[
+ {
+  "height": 836281,
+  "date": "2024-03-25",
+  "holder": 1,
+  "kind": "reveal",
+  "n_in": 1,
+  "n_out": 2,
+  "txid_short": "7188ed\u20261e35"
+ },
+ {
+  "height": 849049,
+  "date": "2024-06-22",
+  "holder": 2,
+  "kind": "transfer",
+  "n_in": 2,
+  "n_out": 2,
+  "txid_short": "a73be7\u202660d1"
+ },
+ {
+  "height": 966841,
+  "date": "2026-09-13",
+  "holder": 3,
+  "kind": "transfer",
+  "n_in": 2,
+  "n_out": 2,
+  "txid_short": "e45d40\u202658c1"
+ },
+ {
+  "height": 966841,
+  "date": "2026-09-13",
+  "holder": 4,
+  "kind": "transfer",
+  "n_in": 2,
+  "n_out": 4,
+  "txid_short": "f27ef3\u2026a00e"
+ },
+ {
+  "height": 966852,
+  "date": "2026-09-13",
+  "holder": 5,
+  "kind": "transfer",
+  "n_in": 2,
+  "n_out": 4,
+  "txid_short": "e4c9b3\u2026e3b8"
+ },
+ {
+  "height": 967178,
+  "date": "2026-09-15",
+  "holder": 4,
+  "kind": "transfer",
+  "n_in": 2,
+  "n_out": 4,
+  "txid_short": "06e7ff\u20268a48"
+ },
+ {
+  "height": 968285,
+  "date": "2026-09-23",
+  "holder": 6,
+  "kind": "transfer",
+  "n_in": 2,
+  "n_out": 4,
+  "txid_short": "a5528b\u2026981e"
+ },
+ {
+  "height": 969392,
+  "date": "2026-10-01",
+  "holder": 4,
+  "kind": "transfer",
+  "n_in": 2,
+  "n_out": 4,
+  "txid_short": "243326\u2026a0d0"
+ },
+ {
+  "height": 970497,
+  "date": "2026-10-08",
+  "holder": 7,
+  "kind": "transfer",
+  "n_in": 2,
+  "n_out": 4,
+  "txid_short": "694903\u20268072"
+ },
+ {
+  "height": 974873,
+  "date": "2026-11-07",
+  "holder": 4,
+  "kind": "transfer",
+  "n_in": 3,
+  "n_out": 4,
+  "txid_short": "8357b5\u20260ce5"
+ },
+ {
+  "height": 974875,
+  "date": "2026-11-07",
+  "holder": 8,
+  "kind": "transfer",
+  "n_in": 2,
+  "n_out": 4,
+  "txid_short": "71026e\u202649ff"
+ }
+]

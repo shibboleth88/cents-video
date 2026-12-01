@@ -1,0 +1,1262 @@
+{
+ "essay": {
+  "title": "CENTS",
+  "subtitle": "An introduction",
+  "author": "shibboleth",
+  "source": "/mnt/project-files/intro-videos/intro-2min/intro_proposal_v0.5.md",
+  "version": "v2 (2026-12-01): shibboleth's picture and sound notes of 2026-12-01 on v1; script v0.6, eee take 1"
+ },
+ "_what": "The CENTS introduction (about 1:58): Chang's penny lines, the medium and network, the copper hoarders and the UCCA survey, the discrepancy, ten thousand coins that differ, what they became, the collectors carrying on the gesture. Quotes from Chang only. A new picture about every 2-3 s.",
+ "shots": [
+  {
+   "shot_id": "s01_title",
+   "start": {
+    "at_start": true
+   },
+   "end": {
+    "at_phrase": "I'm going to start"
+   },
+   "purpose": "Title card from the first frame (v3, shibboleth 2026-12-01): the cent sign melts under \"a brief introduction to CENTS by Rutherford Chang\" over the coins sound; the voice starts after it. Not black at frame 0.",
+   "visual_kind": "code",
+   "component": "IntroTitle",
+   "props": {
+    "melt": "assets/intro/melt_slow.mp4",
+    "titleAt": 0,
+    "hold": true,
+    "pre": "a brief introduction to"
+   }
+  },
+  {
+   "shot_id": "s02_hoard",
+   "start": {
+    "at_phrase": "I'm going to start"
+   },
+   "end": {
+    "at_phrase": "The penny, he said"
+   },
+   "purpose": "Chang's line lit as he is quoted, over his studio desk of pennies (dimmed).",
+   "visual_kind": "code",
+   "component": "IntroQuote",
+   "props": {
+    "quote": {
+     "at_phrase": "I'm going to start",
+     "text": "I'm going to start hoarding pennies."
+    },
+    "who": "Rutherford Chang",
+    "where": "The Creative Independent, 2017",
+    "bg": {
+     "src": "assets/intro/desk.jpg",
+     "w": 1600,
+     "h": 1200,
+     "dim": 0.74,
+     "from": {
+      "k": 1.15,
+      "x": 0.45,
+      "y": 0.5
+     },
+     "to": {
+      "k": 1.0,
+      "x": 0.5,
+      "y": 0.5
+     }
+    }
+   }
+  },
+  {
+   "shot_id": "s03_table",
+   "start": {
+    "at_phrase": "The penny, he said"
+   },
+   "end": {
+    "at_phrase": "the lowest common"
+   },
+   "purpose": "Copper cents on a table at the studio: the pennies he means.",
+   "visual_kind": "code",
+   "component": "IntroPhoto",
+   "props": {
+    "src": "assets/intro/coins_table.jpg",
+    "w": 640,
+    "h": 640,
+    "label": "Copper cents at Chang's studio",
+    "from": {
+     "k": 1.0,
+     "x": 0.5,
+     "y": 0.5
+    },
+    "to": {
+     "k": 1.1,
+     "x": 0.5,
+     "y": 0.5
+    }
+   }
+  },
+  {
+   "shot_id": "s04_junk",
+   "start": {
+    "at_phrase": "the lowest common"
+   },
+   "end": {
+    "at_phrase": "it's like nothing"
+   },
+   "purpose": "'Junk': different Cents in succession behind his words.",
+   "visual_kind": "code",
+   "component": "IntroFlash",
+   "props": {
+    "fronts": [
+     "hires/9344.webp",
+     "hires/2616.webp",
+     "hires/1511.webp",
+     "hires/4273.webp",
+     "hires/6129.webp",
+     "hires/189.webp",
+     "hires/1328.webp",
+     "hires/9526.webp",
+     "hires/478.webp"
+    ],
+    "every": 4,
+    "who": "Rutherford Chang",
+    "quote": {
+     "at_phrase": "the lowest common",
+     "text": "the lowest common denominator, it's like junk,"
+    }
+   },
+   "join_prev": true
+  },
+  {
+   "shot_id": "s05_nothing",
+   "start": {
+    "at_phrase": "it's like nothing"
+   },
+   "end": {
+    "after_phrase": "it's like nothing.",
+    "plus": 0.7
+   },
+   "purpose": "A card with only his words 'it's like nothing' (shibboleth, 2026-11-27).",
+   "visual_kind": "code",
+   "component": "IntroQuote",
+   "props": {
+    "quote": {
+     "at_phrase": "it's like nothing",
+     "text": "it's like nothing."
+    },
+    "size": 150,
+    "maxLines": 2,
+    "top": 720
+   }
+  },
+  {
+   "shot_id": "s06_burst",
+   "start": {
+    "after_phrase": "it's like nothing.",
+    "plus": 0.7
+   },
+   "end": {
+    "at_phrase": "is a work that"
+   },
+   "purpose": "Many Cents in quick succession (shibboleth), the work's name rising on 'CENTS'. 160 Cents drawn at random.",
+   "visual_kind": "code",
+   "component": "IntroBurst",
+   "props": {
+    "fronts": [
+     "assets/intro/burst/4.webp",
+     "assets/intro/burst/42.webp",
+     "assets/intro/burst/85.webp",
+     "assets/intro/burst/152.webp",
+     "assets/intro/burst/189.webp",
+     "assets/intro/burst/230.webp",
+     "assets/intro/burst/406.webp",
+     "assets/intro/burst/416.webp",
+     "assets/intro/burst/543.webp",
+     "assets/intro/burst/551.webp",
+     "assets/intro/burst/732.webp",
+     "assets/intro/burst/801.webp",
+     "assets/intro/burst/1054.webp",
+     "assets/intro/burst/1251.webp",
+     "assets/intro/burst/1323.webp",
+     "assets/intro/burst/1361.webp",
+     "assets/intro/burst/1384.webp",
+     "assets/intro/burst/1470.webp",
+     "assets/intro/burst/1486.webp",
+     "assets/intro/burst/1511.webp",
+     "assets/intro/burst/1584.webp",
+     "assets/intro/burst/1607.webp",
+     "assets/intro/burst/1612.webp",
+     "assets/intro/burst/1681.webp",
+     "assets/intro/burst/1682.webp",
+     "assets/intro/burst/1815.webp",
+     "assets/intro/burst/1908.webp",
+     "assets/intro/burst/1952.webp",
+     "assets/intro/burst/1980.webp",
+     "assets/intro/burst/2000.webp",
+     "assets/intro/burst/2114.webp",
+     "assets/intro/burst/2150.webp",
+     "assets/intro/burst/2210.webp",
+     "assets/intro/burst/2309.webp",
+     "assets/intro/burst/2334.webp",
+     "assets/intro/burst/2398.webp",
+     "assets/intro/burst/2456.webp",
+     "assets/intro/burst/2536.webp",
+     "assets/intro/burst/3000.webp",
+     "assets/intro/burst/3189.webp",
+     "assets/intro/burst/3258.webp",
+     "assets/intro/burst/3275.webp",
+     "assets/intro/burst/3319.webp",
+     "assets/intro/burst/3445.webp",
+     "assets/intro/burst/3653.webp",
+     "assets/intro/burst/3659.webp",
+     "assets/intro/burst/3679.webp",
+     "assets/intro/burst/3751.webp",
+     "assets/intro/burst/3932.webp",
+     "assets/intro/burst/4061.webp",
+     "assets/intro/burst/4113.webp",
+     "assets/intro/burst/4121.webp",
+     "assets/intro/burst/4238.webp",
+     "assets/intro/burst/4241.webp",
+     "assets/intro/burst/4262.webp",
+     "assets/intro/burst/4366.webp",
+     "assets/intro/burst/4400.webp",
+     "assets/intro/burst/4408.webp",
+     "assets/intro/burst/4707.webp",
+     "assets/intro/burst/4713.webp",
+     "assets/intro/burst/4753.webp",
+     "assets/intro/burst/4763.webp",
+     "assets/intro/burst/4787.webp",
+     "assets/intro/burst/4824.webp",
+     "assets/intro/burst/5041.webp",
+     "assets/intro/burst/5063.webp",
+     "assets/intro/burst/5136.webp",
+     "assets/intro/burst/5149.webp",
+     "assets/intro/burst/5189.webp",
+     "assets/intro/burst/5235.webp",
+     "assets/intro/burst/5578.webp",
+     "assets/intro/burst/5697.webp",
+     "assets/intro/burst/5844.webp",
+     "assets/intro/burst/5854.webp",
+     "assets/intro/burst/5898.webp",
+     "assets/intro/burst/5957.webp",
+     "assets/intro/burst/6044.webp",
+     "assets/intro/burst/6065.webp",
+     "assets/intro/burst/6167.webp",
+     "assets/intro/burst/6509.webp",
+     "assets/intro/burst/6524.webp",
+     "assets/intro/burst/6534.webp",
+     "assets/intro/burst/6586.webp",
+     "assets/intro/burst/6588.webp",
+     "assets/intro/burst/6739.webp",
+     "assets/intro/burst/6881.webp",
+     "assets/intro/burst/6892.webp",
+     "assets/intro/burst/6918.webp",
+     "assets/intro/burst/6971.webp",
+     "assets/intro/burst/6976.webp",
+     "assets/intro/burst/7036.webp",
+     "assets/intro/burst/7096.webp",
+     "assets/intro/burst/7115.webp",
+     "assets/intro/burst/7184.webp",
+     "assets/intro/burst/7227.webp",
+     "assets/intro/burst/7363.webp",
+     "assets/intro/burst/7368.webp",
+     "assets/intro/burst/7393.webp",
+     "assets/intro/burst/7421.webp",
+     "assets/intro/burst/7485.webp",
+     "assets/intro/burst/7495.webp",
+     "assets/intro/burst/7499.webp",
+     "assets/intro/burst/7508.webp",
+     "assets/intro/burst/7555.webp",
+     "assets/intro/burst/7646.webp",
+     "assets/intro/burst/7691.webp",
+     "assets/intro/burst/7702.webp",
+     "assets/intro/burst/7750.webp",
+     "assets/intro/burst/7847.webp",
+     "assets/intro/burst/7851.webp",
+     "assets/intro/burst/7852.webp",
+     "assets/intro/burst/7899.webp",
+     "assets/intro/burst/7956.webp",
+     "assets/intro/burst/8021.webp",
+     "assets/intro/burst/8033.webp",
+     "assets/intro/burst/8043.webp",
+     "assets/intro/burst/8046.webp",
+     "assets/intro/burst/8061.webp",
+     "assets/intro/burst/8146.webp",
+     "assets/intro/burst/8167.webp",
+     "assets/intro/burst/8224.webp",
+     "assets/intro/burst/8234.webp",
+     "assets/intro/burst/8270.webp",
+     "assets/intro/burst/8297.webp",
+     "assets/intro/burst/8377.webp",
+     "assets/intro/burst/8386.webp",
+     "assets/intro/burst/8405.webp",
+     "assets/intro/burst/8415.webp",
+     "assets/intro/burst/8441.webp",
+     "assets/intro/burst/8487.webp",
+     "assets/intro/burst/8568.webp",
+     "assets/intro/burst/8573.webp",
+     "assets/intro/burst/8596.webp",
+     "assets/intro/burst/8816.webp",
+     "assets/intro/burst/8940.webp",
+     "assets/intro/burst/8943.webp",
+     "assets/intro/burst/8954.webp",
+     "assets/intro/burst/8956.webp",
+     "assets/intro/burst/8976.webp",
+     "assets/intro/burst/8981.webp",
+     "assets/intro/burst/9085.webp",
+     "assets/intro/burst/9119.webp",
+     "assets/intro/burst/9134.webp",
+     "assets/intro/burst/9140.webp",
+     "assets/intro/burst/9172.webp",
+     "assets/intro/burst/9241.webp",
+     "assets/intro/burst/9381.webp",
+     "assets/intro/burst/9410.webp",
+     "assets/intro/burst/9430.webp",
+     "assets/intro/burst/9461.webp",
+     "assets/intro/burst/9514.webp",
+     "assets/intro/burst/9553.webp",
+     "assets/intro/burst/9597.webp",
+     "assets/intro/burst/9610.webp",
+     "assets/intro/burst/9633.webp",
+     "assets/intro/burst/9786.webp",
+     "assets/intro/burst/9800.webp",
+     "assets/intro/burst/9834.webp",
+     "assets/intro/burst/9848.webp",
+     "assets/intro/burst/9997.webp"
+    ],
+    "every": 2,
+    "title": {
+     "at_phrase": "What he made, CENTS",
+     "text": "CENTS"
+    }
+   }
+  },
+  {
+   "shot_id": "s07_mint",
+   "start": {
+    "at_phrase": "is a work that"
+   },
+   "end": {
+    "at_phrase": "to a public network"
+   },
+   "purpose": "Money as the state's record: U.S. Mint penny production, a hopper then a conveyor belt (shibboleth 2026-12-01 21:13Z, replacing Brenner's Lincoln plaque; the clip's burned-in source credit is cropped away, the Mint is in the credits).",
+   "visual_kind": "code",
+   "component": "IntroPhoto",
+   "props": {
+    "src": "assets/intro/mint_belt.mp4",
+    "w": 1320,
+    "h": 1000,
+    "video": true,
+    "fit": "cover",
+    "from": {
+     "k": 1.0,
+     "x": 0.5,
+     "y": 0.5
+    },
+    "to": {
+     "k": 1.08,
+     "x": 0.5,
+     "y": 0.5
+    }
+   }
+  },
+  {
+   "shot_id": "s08_network",
+   "start": {
+    "at_phrase": "to a public network"
+   },
+   "end": {
+    "at_phrase": "Ten thousand copper cents inscribed on Bitcoin"
+   },
+   "purpose": "A drawing of the idea, not a map of real nodes: one holder of the record, then many.",
+   "visual_kind": "code",
+   "component": "IntroNetwork",
+   "props": {
+    "net_at": "a public network",
+    "one": "A state authority",
+    "lines": [
+     {
+      "at_phrase": "a public network",
+      "text": "A public network"
+     },
+     {
+      "at_phrase": "anyone can read",
+      "text": "Anyone can read"
+     },
+     {
+      "at_phrase": "no one runs",
+      "text": "No one runs"
+     }
+    ]
+   }
+  },
+  {
+   "shot_id": "s09_mosaic",
+   "start": {
+    "at_phrase": "Ten thousand copper cents inscribed on Bitcoin"
+   },
+   "end": {
+    "at_phrase": "Released for next"
+   },
+   "purpose": "All 10,000 Cents in number order, the camera pulling back from a few to all. The label says images, as the inscriptions are.",
+   "visual_kind": "code",
+   "component": "IntroPhoto",
+   "props": {
+    "src": "assets/intro/mosaic.jpg",
+    "w": 1600,
+    "h": 1600,
+    "kicker": "10,000 images, inscribed on Bitcoin",
+    "label": "Every Cent in CENTS, in number order",
+    "from": {
+     "k": 5.0,
+     "x": 0.5,
+     "y": 0.5
+    },
+    "to": {
+     "k": 1.0,
+     "x": 0.5,
+     "y": 0.5
+    }
+   }
+  },
+  {
+   "shot_id": "s10_one_sat",
+   "start": {
+    "at_phrase": "Released for next"
+   },
+   "end": {
+    "at_phrase": "the inscriptions moved"
+   },
+   "purpose": "Released at one satoshi each. No dollar price.",
+   "visual_kind": "code",
+   "component": "IntroFigure",
+   "props": {
+    "items": [
+     {
+      "at_phrase": "Released for next",
+      "big": "1 satoshi",
+      "small": "each, at release"
+     }
+    ]
+   }
+  },
+  {
+   "shot_id": "s11_figure",
+   "start": {
+    "at_phrase": "the inscriptions moved"
+   },
+   "end": {
+    "at_phrase": "set by the U.S. Treasury"
+   },
+   "purpose": "A cent's value as a figure.",
+   "visual_kind": "code",
+   "component": "IntroFigure",
+   "props": {
+    "items": [
+     {
+      "at_phrase": "the inscriptions moved",
+      "big": "1¢",
+      "small": "a figure"
+     }
+    ]
+   }
+  },
+  {
+   "shot_id": "s11_treasury",
+   "start": {
+    "at_phrase": "set by the U.S. Treasury"
+   },
+   "end": {
+    "at_phrase": "into an ongoing"
+   },
+   "purpose": "The U.S. Treasury building while 'U.S. Treasury' is spoken (shibboleth 2026-12-01, the uploaded photograph).",
+   "visual_kind": "code",
+   "component": "IntroPhoto",
+   "props": {
+    "src": "assets/intro/treasury.jpg",
+    "w": 1500,
+    "h": 1079,
+    "kicker": "The U.S. Treasury",
+    "label": "Washington, D.C.",
+    "from": {
+     "k": 1.0,
+     "x": 0.5,
+     "y": 0.45
+    },
+    "to": {
+     "k": 1.12,
+     "x": 0.5,
+     "y": 0.4
+    }
+   }
+  },
+  {
+   "shot_id": "s11_cycle",
+   "start": {
+    "at_phrase": "into an ongoing"
+   },
+   "end": {
+    "at_phrase": "set and set again"
+   },
+   "purpose": "Arrows going round a circle in place of the words 'ongoing process' (shibboleth 2026-12-01). No text.",
+   "visual_kind": "code",
+   "component": "IntroCycle",
+   "props": {}
+  },
+  {
+   "shot_id": "s12_people",
+   "start": {
+    "at_phrase": "set and set again"
+   },
+   "end": {
+    "at_phrase": "It was born out"
+   },
+   "purpose": "Keep, read, exchange. Keep: the 10,000 regrouping by wallet (data). Then the nineteen traits from \"keep\", and Nakamoto's chain of transactions from \"exchange\" to the end of the line. v2 also flashed the cents.vision Traits Lab for 0.38 s and the diagram for 0.8 s; shibboleth (2026-12-01 21:15Z) found it jumpy and asked for the traits image and the transfer diagram only.",
+   "visual_kind": "code",
+   "component": "IntroSeq",
+   "props": {
+    "items": [
+     {
+      "src": "assets/intro/an_keep.mp4",
+      "w": 1080,
+      "h": 850,
+      "video": true,
+      "fit": "contain"
+     },
+     {
+      "src": "assets/intro/traits19.jpg",
+      "w": 1600,
+      "h": 900,
+      "fit": "contain",
+      "at_phrase": "who keep",
+      "plus": 0.22
+     },
+     {
+      "src": "assets/intro/whitepaper.jpg",
+      "w": 1600,
+      "h": 952,
+      "fit": "contain",
+      "at_phrase": "exchange each"
+     }
+    ]
+   }
+  },
+  {
+   "shot_id": "s13_practice",
+   "start": {
+    "at_phrase": "It was born out"
+   },
+   "end": {
+    "at_phrase": "A copper cent struck"
+   },
+   "purpose": "Hoarding (penny rolls), the studio, then his body of work (shibboleth 2026-12-01): We Buy White Albums at UCCA and in the hand, with the White Albums composite under them; Class of 2008 for the systems, with Boom Propaganda heard in the pause after 'it.'.",
+   "visual_kind": "code",
+   "component": "IntroSeq",
+   "props": {
+    "items": [
+     {
+      "src": "assets/intro/rolls.jpg",
+      "w": 1600,
+      "h": 1200,
+      "label": "Penny rolls at Chang's studio"
+     },
+     {
+      "src": "assets/intro/studio.jpg",
+      "w": 1400,
+      "h": 1050,
+      "at_phrase": "a strange kind of",
+      "label": "Chang's studio"
+     },
+     {
+      "src": "assets/intro/wa_zoom.mp4",
+      "w": 1276,
+      "h": 720,
+      "video": true,
+      "at_phrase": "who had built a body",
+      "kicker": "We Buy White Albums",
+      "label": "UCCA Beijing, 2026. Sound: White Albums composite"
+     },
+     {
+      "src": "assets/intro/wa_hands.mp4",
+      "w": 1276,
+      "h": 720,
+      "video": true,
+      "at_phrase": "collecting as a practice",
+      "kicker": "We Buy White Albums",
+      "label": "Sound: White Albums composite, Side 1 x 100"
+     },
+     {
+      "src": "assets/intro/class2008.jpg",
+      "w": 1600,
+      "h": 1128,
+      "at_phrase": "and the systems that",
+      "kicker": "Class of 2008",
+      "label": "2008 to 2012, detail. Sound: Boom Propaganda",
+      "from": {
+       "k": 1.0,
+       "x": 0.3,
+       "y": 0.5
+      },
+      "to": {
+       "k": 1.25,
+       "x": 0.62,
+       "y": 0.4
+      }
+     }
+    ]
+   }
+  },
+  {
+   "shot_id": "s14_1974",
+   "start": {
+    "at_phrase": "A copper cent struck"
+   },
+   "end": {
+    "at_phrase": "holds more than"
+   },
+   "purpose": "Copper cents, each from before 1983: four Cents dated 1974.",
+   "visual_kind": "code",
+   "component": "IntroPhoto",
+   "props": {
+    "src": "assets/intro/one_year_1974.jpg",
+    "w": 1600,
+    "h": 390,
+    "fit": "contain",
+    "label": "Four Cents dated 1974",
+    "from": {
+     "k": 1.0,
+     "x": 0.5,
+     "y": 0.5
+    },
+    "to": {
+     "k": 1.5,
+     "x": 0.38,
+     "y": 0.5
+    }
+   }
+  },
+  {
+   "shot_id": "s15_stamp",
+   "start": {
+    "at_phrase": "holds more than"
+   },
+   "end": {
+    "at_phrase": "Chang's statement for the work"
+   },
+   "purpose": "More copper than a cent's worth: one design, many decades of Cents.",
+   "visual_kind": "code",
+   "component": "IntroPhoto",
+   "props": {
+    "src": "assets/intro/one_stamp.jpg",
+    "w": 1600,
+    "h": 793,
+    "fit": "contain",
+    "label": "One design, struck across decades",
+    "from": {
+     "k": 1.0,
+     "x": 0.5,
+     "y": 0.5
+    },
+    "to": {
+     "k": 1.1,
+     "x": 0.5,
+     "y": 0.5
+    }
+   },
+   "join_prev": true
+  },
+  {
+   "shot_id": "s16_statement",
+   "start": {
+    "at_phrase": "Chang's statement for the work"
+   },
+   "end": {
+    "at_phrase": "He took ten thousand"
+   },
+   "purpose": "The statement's own words on screen (Chang's), over every Cent dated 1971. The narration paraphrases them.",
+   "visual_kind": "code",
+   "component": "IntroPhoto",
+   "props": {
+    "src": "assets/intro/struck_1971.jpg",
+    "w": 1600,
+    "h": 860,
+    "fit": "contain",
+    "kicker": "Chang's statement",
+    "label": "“Recognizing these discrepancies in value…”",
+    "from": {
+     "k": 1.0,
+     "x": 0.5,
+     "y": 0.5
+    },
+    "to": {
+     "k": 1.4,
+     "x": 0.6,
+     "y": 0.5
+    }
+   }
+  },
+  {
+   "shot_id": "s17_desk",
+   "start": {
+    "at_phrase": "He took ten thousand"
+   },
+   "end": {
+    "at_phrase": "Coins made to be identical"
+   },
+   "purpose": "Out of circulation: pennies at the studio.",
+   "visual_kind": "code",
+   "component": "IntroPhoto",
+   "props": {
+    "src": "assets/intro/desk.jpg",
+    "w": 1600,
+    "h": 1200,
+    "label": "Pennies at Chang's studio",
+    "from": {
+     "k": 1.25,
+     "x": 0.5,
+     "y": 0.6
+    },
+    "to": {
+     "k": 1.0,
+     "x": 0.5,
+     "y": 0.5
+    }
+   }
+  },
+  {
+   "shot_id": "s18_die",
+   "start": {
+    "at_phrase": "Coins made to be identical"
+   },
+   "end": {
+    "at_phrase": "turned out to differ"
+   },
+   "purpose": "Made to be identical: a die strikes every cent alike.",
+   "visual_kind": "code",
+   "component": "IntroPhoto",
+   "props": {
+    "src": "assets/intro/die.jpg",
+    "w": 1290,
+    "h": 860,
+    "label": "A die for the Lincoln cent, 2025",
+    "kicker": "United States Mint",
+    "from": {
+     "k": 1.0,
+     "x": 0.5,
+     "y": 0.5
+    },
+    "to": {
+     "k": 1.25,
+     "x": 0.52,
+     "y": 0.42
+    }
+   }
+  },
+  {
+   "shot_id": "s19_three",
+   "start": {
+    "at_phrase": "turned out to differ"
+   },
+   "end": {
+    "at_phrase": "These became ten thousand"
+   },
+   "purpose": "Wear, toning, color, one Cent each as the word is said. Traits from the Trait Council's data (Sep 2026).",
+   "visual_kind": "code",
+   "component": "IntroTriple",
+   "props": {
+    "cents": [
+     {
+      "at_phrase": "turned out to differ",
+      "front": "hires/4336.webp",
+      "n": 4336,
+      "chip": "Wear",
+      "trait": "Heavily Abraded",
+      "box": [
+       0.3,
+       0.3,
+       0.7,
+       0.7
+      ]
+     },
+     {
+      "at_phrase": "toning and color",
+      "front": "hires/1511.webp",
+      "n": 1511,
+      "chip": "Toning",
+      "trait": "Full Obsidian",
+      "box": [
+       0.3,
+       0.3,
+       0.7,
+       0.7
+      ]
+     },
+     {
+      "at_phrase": "and color",
+      "front": "hires/4273.webp",
+      "n": 4273,
+      "chip": "Color",
+      "trait": "Full Gold",
+      "box": [
+       0.3,
+       0.3,
+       0.7,
+       0.7
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "shot_id": "s20_inscriptions",
+   "start": {
+    "at_phrase": "These became ten thousand"
+   },
+   "end": {
+    "at_phrase": "a melted mass"
+   },
+   "purpose": "Ten thousand inscriptions: Cents in succession, others than the opening runs.",
+   "visual_kind": "code",
+   "component": "IntroFlash",
+   "props": {
+    "fronts": [
+     "hires/1.webp",
+     "hires/2.webp",
+     "hires/3.webp",
+     "hires/4.webp",
+     "hires/5.webp",
+     "hires/6.webp",
+     "hires/7.webp",
+     "hires/8820.webp",
+     "hires/5553.webp",
+     "hires/219.webp",
+     "hires/1264.webp",
+     "hires/9002.webp",
+     "hires/6749.webp",
+     "hires/8462.webp",
+     "hires/1867.webp",
+     "hires/10000.webp",
+     "hires/1605.webp",
+     "hires/3525.webp",
+     "hires/9794.webp"
+    ],
+    "every": 3,
+    "label": "10,000 inscriptions on Bitcoin"
+   }
+  },
+  {
+   "shot_id": "s21_pour",
+   "start": {
+    "at_phrase": "a melted mass"
+   },
+   "end": {
+    "at_phrase": "in CENTS Block Copper"
+   },
+   "purpose": "The melted copper: the outdoor pour, at its own resolution.",
+   "visual_kind": "code",
+   "component": "IntroPhoto",
+   "props": {
+    "src": "assets/intro/pour.mp4",
+    "w": 480,
+    "h": 848,
+    "video": true,
+    "fit": "contain",
+    "kicker": "Casting CENTS Block Copper",
+    "label": "The pour",
+    "from": {
+     "k": 1.0,
+     "x": 0.5,
+     "y": 0.5
+    },
+    "to": {
+     "k": 1.0,
+     "x": 0.5,
+     "y": 0.5
+    }
+   }
+  },
+  {
+   "shot_id": "s22_block",
+   "start": {
+    "at_phrase": "in CENTS Block Copper"
+   },
+   "end": {
+    "at_phrase": "a digital sculpture"
+   },
+   "purpose": "CENTS Block Copper at UCCA on its podium, the screens behind, the book on its stand: shibboleth's own photograph, picked 2026-12-01 (option A). The earlier shot (C040, visitors photographing the block) is retired from all videos.",
+   "visual_kind": "code",
+   "component": "IntroPhoto",
+   "props": {
+    "src": "assets/intro/ucca_vitrine.jpg",
+    "w": 1600,
+    "h": 1030,
+    "from": {
+     "k": 1.0,
+     "x": 0.5,
+     "y": 0.5
+    },
+    "to": {
+     "k": 1.1,
+     "x": 0.47,
+     "y": 0.5
+    }
+   }
+  },
+  {
+   "shot_id": "s23_model",
+   "start": {
+    "at_phrase": "a digital sculpture"
+   },
+   "end": {
+    "at_phrase": "as a full-block inscription"
+   },
+   "purpose": "The block's digital model, turning.",
+   "visual_kind": "code",
+   "component": "IntroPhoto",
+   "props": {
+    "src": "assets/intro/model.mp4",
+    "w": 720,
+    "h": 720,
+    "video": true,
+    "fit": "contain",
+    "kicker": "The block's digital model",
+    "label": "A model of CENTS Block Copper",
+    "from": {
+     "k": 1.0,
+     "x": 0.5,
+     "y": 0.5
+    },
+    "to": {
+     "k": 1.0,
+     "x": 0.5,
+     "y": 0.5
+    }
+   }
+  },
+  {
+   "shot_id": "s24_mempool",
+   "start": {
+    "at_phrase": "as a full-block inscription"
+   },
+   "end": {
+    "at_phrase": "in CENTS Block eight three"
+   },
+   "purpose": "The whole block of the chain that the inscription fills.",
+   "visual_kind": "code",
+   "component": "IntroPhoto",
+   "props": {
+    "src": "assets/intro/mempool.jpg",
+    "w": 1122,
+    "h": 677,
+    "fit": "contain",
+    "kicker": "Bitcoin block 839,969",
+    "label": "As mempool.space shows it",
+    "from": {
+     "k": 1.0,
+     "x": 0.5,
+     "y": 0.5
+    },
+    "to": {
+     "k": 1.25,
+     "x": 0.75,
+     "y": 0.55
+    }
+   }
+  },
+  {
+   "shot_id": "s25_839969",
+   "start": {
+    "at_phrase": "in CENTS Block eight three"
+   },
+   "end": {
+    "at_phrase": "and a living system"
+   },
+   "purpose": "The name said over the model again (later in the clip): CENTS Block 839969 is the model, never the copper.",
+   "visual_kind": "code",
+   "component": "IntroPhoto",
+   "props": {
+    "src": "assets/intro/model.mp4",
+    "w": 720,
+    "h": 720,
+    "video": true,
+    "startFrom": 150,
+    "fit": "contain",
+    "kicker": "CENTS Block 839969",
+    "label": "The model, inscribed on Bitcoin",
+    "from": {
+     "k": 1.0,
+     "x": 0.5,
+     "y": 0.5
+    },
+    "to": {
+     "k": 1.12,
+     "x": 0.5,
+     "y": 0.5
+    }
+   }
+  },
+  {
+   "shot_id": "s26_system",
+   "start": {
+    "at_phrase": "and a living system"
+   },
+   "end": {
+    "at_phrase": "Collectors offer readings"
+   },
+   "purpose": "The living system: Cents run into the eye at the centre of a triangle and leave as seven bands of light, one word in each (shibboleth 2026-12-01, previews v1 to v3; words and order are shibboleth's).",
+   "visual_kind": "code",
+   "component": "IntroPhoto",
+   "props": {
+    "src": "assets/intro/an_prism_eye.mp4",
+    "w": 1080,
+    "h": 850,
+    "video": true,
+    "fit": "contain",
+    "from": {
+     "k": 1.0,
+     "x": 0.5,
+     "y": 0.5
+    },
+    "to": {
+     "k": 1.0,
+     "x": 0.5,
+     "y": 0.5
+    }
+   }
+  },
+  {
+   "shot_id": "s27_readings",
+   "start": {
+    "at_phrase": "Collectors offer readings"
+   },
+   "end": {
+    "at_phrase": "the collection's details"
+   },
+   "purpose": "Readings: the Traits Atlas on cents.vision.",
+   "visual_kind": "code",
+   "component": "IntroPhoto",
+   "props": {
+    "src": "assets/intro/vision_atlas.jpg",
+    "w": 900,
+    "h": 1600,
+    "label": "cents.vision, the Traits Atlas",
+    "from": {
+     "k": 1.0,
+     "x": 0.5,
+     "y": 0.2
+    },
+    "to": {
+     "k": 1.12,
+     "x": 0.5,
+     "y": 0.24
+    }
+   }
+  },
+  {
+   "shot_id": "s28_marks",
+   "start": {
+    "at_phrase": "the collection's details"
+   },
+   "end": {
+    "at_phrase": "trading and exchanging"
+   },
+   "purpose": "Details and every minute mark (shibboleth 2026-12-01): zoom-ins on marks on six Cents, subtle ones first.",
+   "visual_kind": "code",
+   "component": "IntroZooms",
+   "props": {
+    "items": [
+     {
+      "front": "hires/128.webp",
+      "n": 128,
+      "x": 0.34,
+      "y": 0.455,
+      "k": 4.2
+     },
+     {
+      "front": "hires/57.webp",
+      "n": 57,
+      "x": 0.512,
+      "y": 0.587,
+      "k": 4.6
+     },
+     {
+      "front": "hires/203.webp",
+      "n": 203,
+      "x": 0.79,
+      "y": 0.61,
+      "k": 4.4
+     },
+     {
+      "front": "hires/215.webp",
+      "n": 215,
+      "x": 0.29,
+      "y": 0.19,
+      "k": 5.0
+     },
+     {
+      "front": "hires/17.webp",
+      "n": 17,
+      "x": 0.585,
+      "y": 0.565,
+      "k": 3.6
+     },
+     {
+      "front": "hires/37.webp",
+      "n": 37,
+      "x": 0.42,
+      "y": 0.65,
+      "k": 3.2
+     }
+    ]
+   },
+   "join_prev": true
+  },
+  {
+   "shot_id": "s29_exchange",
+   "start": {
+    "at_phrase": "trading and exchanging"
+   },
+   "end": {
+    "at_phrase": "forming a vibrant"
+   },
+   "purpose": "Exchange, from the data: the 58 Cents whose wallet changed between the cents.vision snapshots of 25 Oct and 15 Nov 2026 fly from old holder to new (shibboleth 2026-12-01 22:25Z picked this over the Lab Market capture with its listing prices; it also replaces the v2 'moved' clip, which showed the same 58 lighting up). Starts 0.6 s in, so the first Cents are lifting.",
+   "visual_kind": "code",
+   "component": "IntroPhoto",
+   "props": {
+    "src": "assets/intro/an_handoff.mp4",
+    "w": 1080,
+    "h": 850,
+    "video": true,
+    "startFrom": 18,
+    "fit": "contain",
+    "from": {
+     "k": 1.0,
+     "x": 0.5,
+     "y": 0.5
+    },
+    "to": {
+     "k": 1.0,
+     "x": 0.5,
+     "y": 0.5
+    }
+   }
+  },
+  {
+   "shot_id": "s30_community",
+   "start": {
+    "at_phrase": "forming a vibrant"
+   },
+   "end": {
+    "at_phrase": "and carrying on"
+   },
+   "purpose": "The community: collectors' Walls and the Sets on cents.vision (wallet addresses hidden in the capture).",
+   "visual_kind": "code",
+   "component": "IntroSeq",
+   "props": {
+    "items": [
+     {
+      "src": "assets/intro/vision_collectors.jpg",
+      "w": 900,
+      "h": 1600,
+      "label": "cents.vision, Collectors: claimed Walls",
+      "from": {
+       "k": 1.0,
+       "x": 0.5,
+       "y": 0.2
+      },
+      "to": {
+       "k": 1.0,
+       "x": 0.5,
+       "y": 0.45
+      }
+     },
+     {
+      "src": "assets/intro/vision_sets.jpg",
+      "w": 900,
+      "h": 1600,
+      "at_phrase": "around the work",
+      "label": "cents.vision, the Sets",
+      "from": {
+       "k": 1.0,
+       "x": 0.5,
+       "y": 0.2
+      },
+      "to": {
+       "k": 1.1,
+       "x": 0.5,
+       "y": 0.25
+      }
+     }
+    ]
+   }
+  },
+  {
+   "shot_id": "s31_carry",
+   "start": {
+    "at_phrase": "and carrying on"
+   },
+   "end": {
+    "after_phrase": "set in motion.",
+    "plus": 1.0
+   },
+   "purpose": "The cent sign as a cycle: arrowheads on the c, turning (shibboleth 2026-12-01 20:31Z; preview approved 20:57Z). Replaces the UCCA audience view.",
+   "visual_kind": "code",
+   "component": "IntroPhoto",
+   "props": {
+    "src": "assets/intro/an_cent_cycle.mp4",
+    "w": 1080,
+    "h": 850,
+    "video": true,
+    "fit": "contain",
+    "from": {
+     "k": 1.0,
+     "x": 0.5,
+     "y": 0.5
+    },
+    "to": {
+     "k": 1.0,
+     "x": 0.5,
+     "y": 0.5
+    }
+   }
+  },
+  {
+   "shot_id": "s32_end",
+   "start": {
+    "after_phrase": "set in motion.",
+    "plus": 1.0
+   },
+   "end": {
+    "after_phrase": "set in motion.",
+    "plus": 4.0
+   },
+   "purpose": "End card.",
+   "visual_kind": "code",
+   "component": "IntroEnd",
+   "props": {
+    "sites": [
+     "cents.gallery",
+     "cents.vision"
+    ]
+   }
+  },
+  {
+   "shot_id": "s33_credits",
+   "start": {
+    "after_phrase": "set in motion.",
+    "plus": 4.0
+   },
+   "end": {
+    "at_end": true
+   },
+   "purpose": "Credits.",
+   "visual_kind": "code",
+   "component": "Credits",
+   "props": {
+    "lines": [
+     "Words: Rutherford Chang, The Creative Independent, 2017, and his CENTS statement",
+     "Works: Rutherford Chang, We Buy White Albums; Class of 2008",
+     "Sound: Rutherford Chang, Boom Propaganda; White Albums composite",
+     "Images: Rutherford Chang, cents.gallery, cents.vision, UCCA Beijing",
+     "Animations from CENTS images and cents.vision data",
+     "mempool.space · Satoshi Nakamoto, Bitcoin paper, 2008 · U.S. Mint (public domain)"
+    ]
+   }
+  }
+ ]
+}
