@@ -15,6 +15,11 @@
  *                             page = the ledger page itself, filtered, scrolled so the whole
  *                             first card fits (1080x1920 only unless --size 1350 is given)
  *                             (default card)
+ *   --layout story            Instagram story frames: several cards per 1080x1920 frame, 2 columns,
+ *                             the page's own heading on top, cards captured at a 300 px phone width
+ *                             so their text stays readable when four share a frame
+ *   --per-frame N             cards per story frame, 1-4 (default 4); sales are spread evenly, so
+ *                             17 sales make frames of 4, 4, 3, 3, 3 rather than 4, 4, 4, 4, 1
  *   --sort date-desc|date-asc|price-desc|price-asc|usd-desc|cent-asc   (default: the tab's own sort)
  *   --max N                   most sales to capture (default 20, Instagram's carousel limit)
  *   --heading tall|always|never   the page's own "CENTS Sales Ledger" heading above the card
@@ -56,6 +61,7 @@ const { chromium } = require('playwright');
 const LEDGER = 'https://cents.vision/sales.html';
 const HIRES = n => `https://cents.vision/pics/frontswebp/${n}.webp`;
 const CARD_VIEWPORT = 430;      // CSS px: the ledger's one-column phone layout
+const STORY_VIEWPORT = 300;     // CSS px for story cards: narrower card, same text size, so text is larger relative to the card
 const CARD_DPR = 3;             // card captured at 3x, then scaled down into the frame
 const MARGIN = 60;              // px of white around the card in the frame
 const EDGE = 8;                 // "not clipped": no ink this close to the frame edge
@@ -64,7 +70,7 @@ const ADDRESS_RE = /\b(?:bc1[02-9ac-hj-np-z]{8,}|[13][1-9A-HJ-NP-Za-km-z]{25,34}
 
 function parseArgs(argv) {
   const a = { size: 'both', layout: 'card', max: 20, heading: 'tall', wallets: false, links: false,
-              lowres: false, selfTest: false, view: 'recent', sort: null, cents: [], from: null, to: null, out: null, latest: null };
+              lowres: false, selfTest: false, view: 'recent', sort: null, cents: [], from: null, to: null, out: null, latest: null, perFrame: 4 };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
     const v = () => { const x = argv[++i]; if (x === undefined) die(`${k} needs a value`); return x; };
@@ -78,6 +84,7 @@ function parseArgs(argv) {
     else if (k === '--layout') a.layout = v();
     else if (k === '--max') a.max = Number(v());
     else if (k === '--heading') a.heading = v();
+    else if (k === '--per-frame') a.perFrame = Number(v());
     else if (k === '--out') a.out = v();
     else if (k === '--wallets') a.wallets = true;
     else if (k === '--links') a.links = true;
@@ -91,7 +98,8 @@ function parseArgs(argv) {
   if (!['recent', 'top'].includes(a.view)) die('--view is recent or top');
   if (a.sort && !['date-desc', 'date-asc', 'price-desc', 'price-asc', 'usd-desc', 'cent-asc'].includes(a.sort)) die(`unknown --sort ${a.sort}`);
   if (!['1350', '1920', 'both'].includes(a.size)) die('--size is 1350, 1920 or both');
-  if (!['card', 'page', 'both'].includes(a.layout)) die('--layout is card, page or both');
+  if (!['card', 'page', 'both', 'story'].includes(a.layout)) die('--layout is card, page, both or story');
+  if (!(Number.isInteger(a.perFrame) && a.perFrame >= 1 && a.perFrame <= 4)) die('--per-frame is 1 to 4');
   if (!['tall', 'always', 'never'].includes(a.heading)) die('--heading is tall, always or never');
   if (!(a.max >= 1)) die('--max must be at least 1');
   if (a.latest !== null) {
@@ -110,6 +118,7 @@ function slugFor(a) {
   if (a.cents.length) parts.push('cent-' + a.cents.join('-'));
   if (a.from || a.to) parts.push(`${a.from || 'start'}_${a.to || 'now'}`);
   if (a.sort) parts.push(a.sort);
+  if (a.layout === 'story') parts.push('story');
   return parts.join('_');
 }
 
@@ -341,6 +350,58 @@ function verdict(m, H, layout) {
   return fails;
 }
 
+// ---------- story frames ----------
+
+const STORY = { H: 1920, M: 48, G: 24, GH: 28 };   // frame height, outer margin, card gap, heading gap
+
+// Spread n sales over as few frames as hold perFrame each, as evenly as possible.
+function storyChunks(n, perFrame) {
+  const frames = Math.ceil(n / perFrame), base = Math.floor(n / frames), extra = n % frames;
+  const out = []; let i = 0;
+  for (let f = 0; f < frames; f++) { const k = base + (f < extra ? 1 : 0); out.push([i, i + k]); i += k; }
+  return out;
+}
+
+// One scale for every card, heading and frame of the run, so text is the same size throughout:
+// two columns must fit the width, and the tallest card twice over (plus heading) the height.
+function storyScale(cardW, maxCardH, heading, perFrame) {
+  const rows = Math.ceil(perFrame / 2), cols = perFrame === 1 ? 1 : 2;
+  const sW = (1080 - 2 * STORY.M - (cols - 1) * STORY.G) / (cols * cardW);
+  const hH = heading ? heading.h : 0, gH = heading ? STORY.GH : 0;
+  const sH = (STORY.H - 2 * STORY.M - gH - (rows - 1) * STORY.G) / (hH + rows * maxCardH);
+  return Math.min(sW, sH, 1);
+}
+
+async function pngSize(browser, png) {
+  const p = await composerPage(browser, 1920);
+  return p.evaluate(async src => { const i = new Image(); i.src = src; await i.decode(); return { w: i.naturalWidth, h: i.naturalHeight }; }, dataUrl(png));
+}
+
+// top: where the heading starts, the same on every frame of a run so the heading doesn't jump
+// between story frames (centring each frame on its own content moved it by up to 25 px, 2026-12-07).
+function storyTop(maxCardH, headSize, k, perFrame) {
+  const rows = Math.ceil(perFrame / 2);
+  const tall = (headSize ? headSize.h * k + STORY.GH : 0) + rows * maxCardH * k + (rows - 1) * STORY.G;
+  return Math.max(STORY.M, Math.floor((STORY.H - tall) / 2));
+}
+
+async function composeStory(browser, cardPngs, sizes, headingPng, headSize, k, cols, top = null) {
+  const p = await composerPage(browser, STORY.H);
+  const cw = sizes[0].w * k, gridW = cols * cw + (cols - 1) * STORY.G;
+  const cells = cardPngs.map((png, i) => {
+    const lone = cols === 2 && i === cardPngs.length - 1 && cardPngs.length % 2 === 1;
+    return `<img src="${dataUrl(png)}" style="display:block;width:${sizes[i].w * k}px;height:${sizes[i].h * k}px;${lone ? 'grid-column:1 / span 2;justify-self:center;' : ''}">`;
+  }).join('');
+  await p.setContent(`<!doctype html><html><body style="margin:0;background:#fff;width:1080px;height:${STORY.H}px;
+    display:flex;flex-direction:column;align-items:center;justify-content:${top === null ? 'center' : 'flex-start'};
+    ${top === null ? '' : `padding-top:${top}px;box-sizing:border-box;`}gap:${headingPng ? STORY.GH : 0}px;overflow:hidden">
+    ${headingPng ? `<div style="width:${gridW}px"><img src="${dataUrl(headingPng)}" style="display:block;width:${headSize.w * k}px;height:${headSize.h * k}px"></div>` : ''}
+    <div style="display:grid;grid-template-columns:repeat(${cols}, ${cw}px);gap:${STORY.G}px;align-items:start">${cells}</div>
+  </body></html>`);
+  await p.evaluate(() => Promise.all([...document.images].map(i => i.decode())));
+  return p.screenshot({ type: 'png' });
+}
+
 // ---------- main ----------
 
 async function main() {
@@ -351,7 +412,8 @@ async function main() {
   const failures = [];
   const written = [];
   try {
-    const { ctx, page, total } = await openLedger(browser, a, { width: CARD_VIEWPORT, height: 1400 }, CARD_DPR);
+    const isStory = a.layout === 'story';
+    const { ctx, page, total } = await openLedger(browser, a, { width: isStory ? STORY_VIEWPORT : CARD_VIEWPORT, height: 1400 }, CARD_DPR);
     if (!total) { console.error(`ledger_shot: no sales match (${slug}). Nothing written.`); process.exitCode = 1; return; }
     const n = Math.min(total, a.max);
     const rows = await rowsOf(page, n, a.wallets);
@@ -361,7 +423,10 @@ async function main() {
 
     fs.mkdirSync(out, { recursive: true });
     const heading = await page.$('h1');
-    const headingPng = heading ? await heading.screenshot() : null;
+    // At the story card width the heading would wrap; let its box take the text's own width.
+    if (heading && isStory) await heading.evaluate(h => { h.style.width = 'max-content'; h.style.whiteSpace = 'nowrap'; });
+    const headingPng = heading && a.heading !== 'never' ? await heading.screenshot() : null;
+    const storyCards = [];
     const cards = await page.$$('#sales-grid .sale-card');
     if (cards.length < n) throw new Error(`page shows ${cards.length} cards, expected ${n}`);
 
@@ -379,6 +444,7 @@ async function main() {
         const broken = await cardIntact(browser, cardPng);
         if (broken.length) { failures.push(`#${row.cent}: card not intact (${broken.join(', ')})`); continue; }
         const day = (row.date || 'undated').slice(0, 10).replace(/-/g, '');
+        if (isStory) { storyCards.push({ row, png: cardPng }); continue; }
         for (const H of heights(a)) {
           const useHeading = a.heading === 'always' || (a.heading === 'tall' && H === 1920);
           const png = await compose(browser, H, cardPng, useHeading ? headingPng : null);
@@ -391,7 +457,28 @@ async function main() {
     }
     await ctx.close();
 
-    if (a.layout !== 'card') {
+    const frames = [];
+    if (isStory && storyCards.length) {
+      const sizes = [];
+      for (const c of storyCards) sizes.push(await pngSize(browser, c.png));
+      const headSize = headingPng ? await pngSize(browser, headingPng) : null;
+      const maxH = Math.max(...sizes.map(z => z.h));
+      const k = storyScale(sizes[0].w, maxH, headSize, a.perFrame);
+      const top = storyTop(maxH, headSize, k, a.perFrame);
+      const chunks = storyChunks(storyCards.length, a.perFrame);
+      for (const [f, [i0, i1]] of chunks.entries()) {
+        const part = storyCards.slice(i0, i1);
+        const png = await composeStory(browser, part.map(c => c.png), sizes.slice(i0, i1), headingPng, headSize, k, a.perFrame === 1 ? 1 : 2, top);
+        const name = `ledger_story_${String(f + 1).padStart(2, '0')}_of_${String(chunks.length).padStart(2, '0')}_1080x1920.png`;
+        const fails = verdict(await measure(browser, png), STORY.H, 'card');
+        if (fails.length) { failures.push(`${name}: ${fails.join('; ')}`); continue; }
+        fs.writeFileSync(path.join(out, name), png); written.push(name);
+        frames.push({ file: name, cents: part.map(c => c.row.cent) });
+      }
+      console.log(`story: ${storyCards.length} card(s) in ${chunks.length} frame(s) (${chunks.map(([x, y]) => y - x).join(', ')}), card text at ${(k * CARD_DPR).toFixed(2)}x CSS size`);
+    }
+
+    if (a.layout !== 'card' && !isStory) {
       // A 1350 page frame cuts the first card mid-coin (seen 2026-12-07), so with --size both the
       // page layout makes the 1920 frame only; --size 1350 still forces it.
       for (const H of (a.size === 'both' ? [1920] : heights(a))) {
@@ -419,10 +506,10 @@ async function main() {
 
     const manifest = {
       source: LEDGER, captured: new Date().toISOString(), request: process.argv.slice(2).join(' '),
-      matching: total, captured_count: n, options: { size: a.size, layout: a.layout, heading: a.heading,
+      matching: total, captured_count: n, options: { size: isStory ? '1920' : a.size, layout: a.layout, heading: a.heading, ...(isStory ? { per_frame: a.perFrame } : {}),
         wallets: a.wallets, links: a.links, hires: !a.lowres, timezone: 'UTC' },
       checks: [...(a.wallets ? [] : ['wallet scan']), 'card intact', 'size', 'not blank', 'not clipped (card)', 'first card whole (page)'],
-      files: written, failures, sales: rows,
+      files: written, failures, sales: rows, ...(isStory ? { story_frames: frames } : {}),
     };
     fs.writeFileSync(path.join(out, 'manifest.json'), JSON.stringify(manifest, null, 2));
     console.log(`wrote ${written.length} image(s) to ${out}`);
@@ -472,6 +559,19 @@ async function selfTest(browser, a, page, failures) {
   const real = await compose(browser, 1350, raw, null);
   const v = verdict(await measure(browser, real), 1350, 'card');
   expect(`all frame checks green on a real card (${v.join('; ') || 'no failures'})`, v.length === 0);
+
+  // story frame: four copies of this card at the computed scale must pass; at 1.6x they overflow
+  // the frame and the clip check must go red
+  {
+    const sz = await pngSize(browser, raw);
+    const k = storyScale(sz.w, sz.h, null, 4);
+    const ok4 = verdict(await measure(browser, await composeStory(browser, [raw, raw, raw, raw], [sz, sz, sz, sz], null, null, k, 2)), STORY.H, 'card');
+    expect(`story frame green at the computed scale (${ok4.join('; ') || 'no failures'})`, ok4.length === 0);
+    const big = verdict(await measure(browser, await composeStory(browser, [raw, raw, raw, raw], [sz, sz, sz, sz], null, null, k * 1.6, 2)), STORY.H, 'card');
+    expect(`story frame red when the cards overflow (${big.join('; ')})`, big.some(f => f.startsWith('clipped')));
+    const ch = storyChunks(17, 4).map(([x, y]) => y - x).join(',');
+    expect(`story chunks spread 17 as 4,4,3,3,3 (got ${ch})`, ch === '4,4,3,3,3');
+  }
 
   // page shot: a framing that cuts the card's bottom off must go red, the fitted framing green
   const { ctx: pc, page: pp } = await openLedger(browser, a, { width: 540, height: 1920 / PAGE_DPR }, PAGE_DPR);
