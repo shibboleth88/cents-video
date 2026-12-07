@@ -12,8 +12,8 @@
  * Options
  *   --size 1350|1920|both     output frames, 1080 px wide (default both)
  *   --layout card|page|both   card  = one sale card per image, centred on the ledger's white
- *                             page = the ledger page itself, filtered, scrolled to the controls
- *                             (1080x1920 only unless --size 1350 is given)
+ *                             page = the ledger page itself, filtered, scrolled so the whole
+ *                             first card fits (1080x1920 only unless --size 1350 is given)
  *                             (default card)
  *   --sort date-desc|date-asc|price-desc|price-asc|usd-desc|cent-asc   (default: the tab's own sort)
  *   --max N                   most sales to capture (default 20, Instagram's carousel limit)
@@ -28,9 +28,9 @@
  *
  * What is and is not changed on the page. The ledger is loaded live and filtered with its own
  * code: a single Cent is typed into its "CENT #" box; a date range or several Cents wrap the
- * page's own filterRows() so the tab, sort and dedupe logic stay the site's. Three things are
- * altered for an image: the fixed footer menu is hidden; wallets and links are hidden unless
- * asked for; and the card picture is swapped for the hi-res copy of the same image
+ * page's own filterRows() so the tab, sort and dedupe logic stay the site's. What is altered
+ * for an image: the page scrolls as a document rather than inside <body> (nothing visible);
+ * the fixed footer menu is hidden; wallets and links are hidden unless asked for; the card picture is swapped for the hi-res copy of the same image
  * (/pics/frontswebp/<n>.webp, 1050 px, measured 2026-12-07 on #1234: mean abs difference 1.7/255
  * against the 350 px lowres after downscaling, against 12.3 for a 10 px shifted control, so the
  * same framing). Dates render in UTC (timezoneId), so the short date and the "... UTC" line agree.
