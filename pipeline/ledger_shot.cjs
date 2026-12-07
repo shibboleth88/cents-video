@@ -2,6 +2,7 @@
 /*
  * Post-ready captures of the cents.vision Sales Ledger (https://cents.vision/sales.html).
  *
+ *   node pipeline/ledger_shot.cjs --latest 5                      the five most recent sales (Recent Sales tab)
  *   node pipeline/ledger_shot.cjs --cent 1234                     every sale of one Cent
  *   node pipeline/ledger_shot.cjs --cent 1234,5678                several Cents
  *   node pipeline/ledger_shot.cjs --from 2026-11-01 --to 2026-11-30   sales in a date range (UTC, inclusive)
@@ -37,7 +38,8 @@
  * Checks run on every image written (all must pass or the run exits non-zero):
  *   wallet scan   no visible [data-wallet] element and no address-shaped text in the card
  *                 (skipped with --wallets)
- *   card intact   the raw card capture shows its border on all four sides (nothing cut off)
+ *   card intact   the raw card capture shows its border on all four sides (nothing cut off);
+ *                 for the page shot, the first card's border on all four sides inside the frame
  *   size          exactly 1080 x 1350 or 1080 x 1920
  *   not blank     at least 2% of pixels differ from white
  *   not clipped   (card layout) no non-white pixel within 8 px of the frame edge
@@ -62,11 +64,12 @@ const ADDRESS_RE = /\b(?:bc1[02-9ac-hj-np-z]{8,}|[13][1-9A-HJ-NP-Za-km-z]{25,34}
 
 function parseArgs(argv) {
   const a = { size: 'both', layout: 'card', max: 20, heading: 'tall', wallets: false, links: false,
-              lowres: false, selfTest: false, view: 'recent', sort: null, cents: [], from: null, to: null, out: null };
+              lowres: false, selfTest: false, view: 'recent', sort: null, cents: [], from: null, to: null, out: null, latest: null };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
     const v = () => { const x = argv[++i]; if (x === undefined) die(`${k} needs a value`); return x; };
     if (k === '--cent' || k === '--cents') a.cents.push(...v().split(',').map(s => s.trim().replace(/^#/, '')).filter(Boolean));
+    else if (k === '--latest') { a.latest = Number(v()); a.max = a.latest; }
     else if (k === '--from') a.from = v();
     else if (k === '--to') a.to = v();
     else if (k === '--view') a.view = v();
@@ -91,13 +94,18 @@ function parseArgs(argv) {
   if (!['card', 'page', 'both'].includes(a.layout)) die('--layout is card, page or both');
   if (!['tall', 'always', 'never'].includes(a.heading)) die('--heading is tall, always or never');
   if (!(a.max >= 1)) die('--max must be at least 1');
-  if (!a.cents.length && !a.from && !a.to && a.view !== 'top') die('give --cent, --from/--to, or --view top');
+  if (a.latest !== null) {
+    if (!(Number.isInteger(a.latest) && a.latest >= 1)) die('--latest needs a whole number');
+    if (a.view !== 'recent' || (a.sort && a.sort !== 'date-desc')) die('--latest is the Recent Sales tab, newest first');
+  }
+  if (!a.cents.length && !a.from && !a.to && a.view !== 'top' && a.latest === null) die('give --latest N, --cent, --from/--to, or --view top');
   return a;
 }
 function die(msg) { console.error(`ledger_shot: ${msg}`); process.exit(2); }
 
 function slugFor(a) {
   const parts = [];
+  if (a.latest !== null) parts.push(`latest-${a.latest}`);
   if (a.view === 'top') parts.push('top');
   if (a.cents.length) parts.push('cent-' + a.cents.join('-'));
   if (a.from || a.to) parts.push(`${a.from || 'start'}_${a.to || 'now'}`);
@@ -113,9 +121,15 @@ async function openLedger(browser, a, viewport, dpr) {
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: dpr, timezoneId: 'UTC', locale: 'en-US' });
   await ctx.route('**/*wallets-names*', r => r.abort());   // as in every earlier cents.vision capture
   const page = await ctx.newPage();
+  // The ledger fetches ~5 MB of JSON; once (2026-12-07) its rows never arrived on a second load in
+  // the same run. One reload, then give up loudly: an empty ledger must not read as "no sales".
+  const loaded = () => page.waitForFunction(() => typeof state !== 'undefined' && Array.isArray(state.rows) && state.rows.length > 0,
+    null, { timeout: 90000 });
   await page.goto(LEDGER, { waitUntil: 'networkidle', timeout: 120000 });
-  await page.waitForFunction(() => typeof state !== 'undefined' && Array.isArray(state.rows) && state.rows.length > 0,
-    null, { timeout: 120000 });
+  try { await loaded(); } catch (e) {
+    console.error('ledger_shot: sales data did not load, reloading once');
+    await page.reload({ waitUntil: 'networkidle', timeout: 120000 }); await loaded();
+  }
   const total = await page.evaluate(({ view, sort, cents, from, to }) => {
     if (view === 'top') document.querySelector('.tabs button[data-view="top"]').click();
     if (sort && sort !== 'date-asc') {
@@ -206,6 +220,35 @@ async function shootCard(page, card) {
   return page.screenshot({ fullPage: true, clip: { x, y, width: Math.ceil(r.x + r.w) + 1 - x, height: Math.ceil(r.y + r.h) + 1 - y } });
 }
 
+// The page shot: the filtered ledger at phone width, scrolled so the WHOLE first card is in the
+// frame. The scroll anchor is the highest page element that still lets the card fit: the tabs,
+// the sort/filter row, the CENT # box, the summary line, or the card itself. The first version
+// always anchored on the tabs, which cut the card's trait boxes off at the bottom of the 1920
+// frame (user, 2026-12-07). Returns the frame and the card's box in device px for cardIntact.
+const PAGE_DPR = 2;
+async function framePage(page, anchor = 'fit') {
+  return page.evaluate(anchor => {
+    const card = document.querySelector('#sales-grid .sale-card');
+    if (!card) return { error: 'no card on the page' };
+    const vh = window.innerHeight, pad = 12, bottomPad = 16;
+    const docTop = el => el.getBoundingClientRect().top + window.scrollY;
+    const cardBottom = docTop(card) + card.getBoundingClientRect().height;
+    const anchors = ['.sales-controls', '.control-row', '#cent-filter', '#sales-summary', '#sales-grid .sale-card']
+      .map(sel => document.querySelector(sel)).filter(Boolean).map(el => docTop(el) - pad);
+    let y;
+    // 'cut' is the red variant for --self-test: the card's bottom 40 px below the frame, on any card.
+    // (The old tabs-anchored framing cut only cards with traits: #3554 sat at 277-986 in a 960
+    // frame, bottom border 20%, red; the trait-less latest sale at 277-954 fit, so it can't serve.)
+    if (anchor === 'cut') y = cardBottom - vh - 40;        // card bottom lands at vh + 40
+    else y = anchors.find(t => cardBottom - t + bottomPad <= vh);
+    if (y === undefined) return { error: `first card is ${Math.round(card.getBoundingClientRect().height)} CSS px, taller than the ${vh} px frame` };
+    window.scrollTo(0, y);
+    const r = card.getBoundingClientRect();
+    return { region: { x: r.left, y: r.top, w: r.width, h: r.height }, vh, inside: r.top >= 0 && r.bottom <= vh };
+  }, anchor);
+}
+const toDevice = (r, dpr) => ({ x: (r.x - 1) * dpr, y: (r.y - 1) * dpr, w: (r.w + 2) * dpr, h: (r.h + 2) * dpr });
+
 // ---------- composing and checking frames ----------
 
 let composer = null;
@@ -259,16 +302,25 @@ async function measure(browser, png) {
 }
 
 // "Card intact": the raw card capture must show its 1 px border on all four sides, i.e. some
-// row (col) within the outer 3 CSS px (the capture adds 1 px of white plus rounding) is >= 90%
-// non-white. A card cut by a scroll container or
+// row (col) within the outer 3 CSS px (the capture adds 1 px of white plus rounding) is >= 97%
+// non-white. Not 90%: measured on #3554 (2026-12-07), the card's border spans 99.5% of its box
+// and the line above Date/Source 93.1%, so at 90% a frame cutting the card exactly at that line
+// would read as intact. (I first blamed that line for a self-test control that stayed green; the
+// real cause was that the card fitted the frame. The 97% stands on the measurement alone.) A card cut by a scroll container or
 // the viewport loses one of them. cropBottom builds the red variant for --self-test.
-async function cardIntact(browser, png, cropBottom = 0) {
+// region (device px) checks a card inside a larger frame; it is clamped to the image, so a card
+// running off the frame is judged on what the frame actually holds.
+async function cardIntact(browser, png, cropBottom = 0, region = null) {
   const p = await composerPage(browser, 1920);
-  return p.evaluate(async ({ src, cropBottom, band }) => {
+  return p.evaluate(async ({ src, cropBottom, band, region }) => {
     const img = new Image(); img.src = src; await img.decode();
-    const w = img.naturalWidth, h = img.naturalHeight - cropBottom;
+    const R = region || { x: 0, y: 0, w: img.naturalWidth, h: img.naturalHeight };
+    const x0 = Math.max(0, Math.round(R.x)), y0 = Math.max(0, Math.round(R.y));
+    const x1 = Math.min(img.naturalWidth, Math.round(R.x + R.w)), y1 = Math.min(img.naturalHeight, Math.round(R.y + R.h));
+    const w = x1 - x0, h = y1 - y0 - cropBottom;
+    if (w < 2 * band || h < 2 * band) return ['card not in the frame'];
     const c = document.createElement('canvas'); c.width = w; c.height = h;
-    const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+    const g = c.getContext('2d'); g.drawImage(img, x0, y0, w, h, 0, 0, w, h);
     const d = g.getImageData(0, 0, w, h).data;
     const ink = (x, y) => { const o = (y * w + x) * 4; return d[o] < 245 || d[o + 1] < 245 || d[o + 2] < 245; };
     const row = y => { let n = 0; for (let x = 0; x < w; x++) n += ink(x, y); return n / w; };
@@ -277,8 +329,8 @@ async function cardIntact(browser, png, cropBottom = 0) {
     const r = i => [...Array(band).keys()].map(k => i(k));
     const sides = { top: best(row, r(k => k)), bottom: best(row, r(k => h - 1 - k)),
                     left: best(col, r(k => k)), right: best(col, r(k => w - 1 - k)) };
-    return Object.entries(sides).filter(([, v]) => v < 0.9).map(([s, v]) => `${s} border ${(v * 100).toFixed(0)}%`);
-  }, { src: dataUrl(png), cropBottom, band: 3 * CARD_DPR });
+    return Object.entries(sides).filter(([, v]) => v < 0.97).map(([s, v]) => `${s} border ${(v * 100).toFixed(0)}%`);
+  }, { src: dataUrl(png), cropBottom, band: 3 * CARD_DPR, region });
 }
 
 function verdict(m, H, layout) {
@@ -343,10 +395,11 @@ async function main() {
       // A 1350 page frame cuts the first card mid-coin (seen 2026-12-07), so with --size both the
       // page layout makes the 1920 frame only; --size 1350 still forces it.
       for (const H of (a.size === 'both' ? [1920] : heights(a))) {
-        const { ctx: c2, page: p2 } = await openLedger(browser, a, { width: 540, height: H / 2 }, 2);
+        const { ctx: c2, page: p2 } = await openLedger(browser, a, { width: 540, height: H / PAGE_DPR }, PAGE_DPR);
         const first = await p2.$$('#sales-grid .sale-card');
         for (const card of first.slice(0, 2)) { if (!a.lowres) { const cent = await card.evaluate(e => e.querySelector('img').alt.replace(/\D/g, '')); await useHires(card, cent); } await waitImage(card); }
-        await p2.evaluate(() => { const t = document.querySelector('.sales-controls'); window.scrollTo(0, t.getBoundingClientRect().top + window.scrollY - 12); });
+        const framed = await framePage(p2);
+        if (framed.error) { failures.push(`ledger_page_1080x${H}.png: ${framed.error}`); await c2.close(); continue; }
         await p2.waitForTimeout(400);
         if (!a.wallets) {
           const scan = await walletScan(await p2.$('body'));
@@ -355,6 +408,9 @@ async function main() {
         const png = await p2.screenshot({ type: 'png' });
         const name = `ledger_page_1080x${H}.png`;
         const fails = verdict(await measure(browser, png), H, 'page');
+        const whole = await cardIntact(browser, png, 0, toDevice(framed.region, PAGE_DPR));
+        if (!framed.inside) whole.push(`card box ${Math.round(framed.region.y)}-${Math.round(framed.region.y + framed.region.h)} vs frame 0-${framed.vh}`);
+        if (whole.length) fails.push(`first card not whole in the frame (${whole.join(', ')})`);
         if (fails.length) failures.push(`${name}: ${fails.join('; ')}`);
         else { fs.writeFileSync(path.join(out, name), png); written.push(name); }
         await c2.close();
@@ -365,7 +421,7 @@ async function main() {
       source: LEDGER, captured: new Date().toISOString(), request: process.argv.slice(2).join(' '),
       matching: total, captured_count: n, options: { size: a.size, layout: a.layout, heading: a.heading,
         wallets: a.wallets, links: a.links, hires: !a.lowres, timezone: 'UTC' },
-      checks: a.wallets ? ['card intact', 'size', 'not blank', 'not clipped (card)'] : ['wallet scan', 'card intact', 'size', 'not blank', 'not clipped (card)'],
+      checks: [...(a.wallets ? [] : ['wallet scan']), 'card intact', 'size', 'not blank', 'not clipped (card)', 'first card whole (page)'],
       files: written, failures, sales: rows,
     };
     fs.writeFileSync(path.join(out, 'manifest.json'), JSON.stringify(manifest, null, 2));
@@ -416,6 +472,21 @@ async function selfTest(browser, a, page, failures) {
   const real = await compose(browser, 1350, raw, null);
   const v = verdict(await measure(browser, real), 1350, 'card');
   expect(`all frame checks green on a real card (${v.join('; ') || 'no failures'})`, v.length === 0);
+
+  // page shot: a framing that cuts the card's bottom off must go red, the fitted framing green
+  const { ctx: pc, page: pp } = await openLedger(browser, a, { width: 540, height: 1920 / PAGE_DPR }, PAGE_DPR);
+  const pcard = await pp.$('#sales-grid .sale-card');
+  await useHires(pcard, await pcard.evaluate(el => el.querySelector('img').alt.replace(/\D/g, ''))); await waitImage(pcard);
+  for (const [mode, wantRed] of [['cut', true], ['fit', false]]) {
+    const f = await framePage(pp, mode);
+    if (f.error) { expect(`page framing '${mode}': ${f.error}`, wantRed); continue; }
+    await pp.waitForTimeout(300);
+    const res = await cardIntact(browser, await pp.screenshot({ type: 'png' }), 0, toDevice(f.region, PAGE_DPR));
+    const box = `card ${Math.round(f.region.y)}-${Math.round(f.region.y + f.region.h)} in 0-${f.vh}`;
+    expect(`page pixel check ${wantRed ? 'red with the card cut off at the bottom' : 'green on the fitted framing'} (${res.join(', ') || 'four borders'}; ${box})`, wantRed ? res.length > 0 : res.length === 0);
+    expect(`page geometry check ${wantRed ? 'red with the card cut off at the bottom' : 'green on the fitted framing'} (${box})`, wantRed ? !f.inside : f.inside);
+  }
+  await pc.close();
   console.log(results.join('\n'));
 }
 
