@@ -150,6 +150,18 @@ them was reasonable.
   over the whole project after any edit to `src/style/`, not a render of one
   film.
 
+- **A capture that looks complete is not a complete capture.** A headless
+  element screenshot of a cents.vision Sales Ledger card came back the right
+  size, sharp and plausible, but without the card's bottom 1-2 px, border
+  included (2026-12-07, #3554). The page scrolls inside `<body>`, and the shot
+  was clipped there. It passed every frame check (size, not blank, not clipped),
+  because each of those looks at the frame, not the object. Seen at a glance
+  only once the composed 1080x1920 frame was viewed. *Separating observation:*
+  the object's own boundary, all four sides, present in the capture.
+  `ledger_shot.cjs` now checks that the card's border is intact on every image,
+  red on the old capture (bottom border 0%) and on a 12 px cut. It captures
+  with a full-page clip instead.
+
 ## Refuted — killed by a measurement, do not re-investigate
 
 - *"The left-band safe-area failure is a mispositioned element."* **Refuted** by
