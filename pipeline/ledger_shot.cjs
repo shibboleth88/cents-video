@@ -1,0 +1,422 @@
+#!/usr/bin/env node
+/*
+ * Post-ready captures of the cents.vision Sales Ledger (https://cents.vision/sales.html).
+ *
+ *   node pipeline/ledger_shot.cjs --cent 1234                     every sale of one Cent
+ *   node pipeline/ledger_shot.cjs --cent 1234,5678                several Cents
+ *   node pipeline/ledger_shot.cjs --from 2026-11-01 --to 2026-11-30   sales in a date range (UTC, inclusive)
+ *   node pipeline/ledger_shot.cjs --view top --max 10             the ten highest sales (All-Time Highs tab)
+ *   node pipeline/ledger_shot.cjs --self-test --cent 1234         controls: every check must go red once
+ *
+ * Options
+ *   --size 1350|1920|both     output frames, 1080 px wide (default both)
+ *   --layout card|page|both   card  = one sale card per image, centred on the ledger's white
+ *                             page = the ledger page itself, filtered, scrolled to the controls
+ *                             (1080x1920 only unless --size 1350 is given)
+ *                             (default card)
+ *   --sort date-desc|date-asc|price-desc|price-asc|usd-desc|cent-asc   (default: the tab's own sort)
+ *   --max N                   most sales to capture (default 20, Instagram's carousel limit)
+ *   --heading tall|always|never   the page's own "CENTS Sales Ledger" heading above the card
+ *                             (default tall: 1080x1920 only)
+ *   --wallets                 keep buyer/seller wallets (default: hidden, and the output is scanned)
+ *   --links                   keep the Inscription/Transaction links (default: hidden, dead in an image)
+ *   --lowres                  keep the site's 350 px card image (default: swap in the same picture
+ *                             at 1050 px from /pics/frontswebp/, see note below)
+ *   --out DIR                 output folder (default /mnt/project-files/ledger-shots/<slug>/ when
+ *                             that mount exists, else ./ledger-shots/<slug>/)
+ *
+ * What is and is not changed on the page. The ledger is loaded live and filtered with its own
+ * code: a single Cent is typed into its "CENT #" box; a date range or several Cents wrap the
+ * page's own filterRows() so the tab, sort and dedupe logic stay the site's. Three things are
+ * altered for an image: the fixed footer menu is hidden; wallets and links are hidden unless
+ * asked for; and the card picture is swapped for the hi-res copy of the same image
+ * (/pics/frontswebp/<n>.webp, 1050 px, measured 2026-12-07 on #1234: mean abs difference 1.7/255
+ * against the 350 px lowres after downscaling, against 12.3 for a 10 px shifted control, so the
+ * same framing). Dates render in UTC (timezoneId), so the short date and the "... UTC" line agree.
+ *
+ * Checks run on every image written (all must pass or the run exits non-zero):
+ *   wallet scan   no visible [data-wallet] element and no address-shaped text in the card
+ *                 (skipped with --wallets)
+ *   card intact   the raw card capture shows its border on all four sides (nothing cut off)
+ *   size          exactly 1080 x 1350 or 1080 x 1920
+ *   not blank     at least 2% of pixels differ from white
+ *   not clipped   (card layout) no non-white pixel within 8 px of the frame edge
+ * --self-test builds the variant that should break each check and asserts it goes red.
+ *
+ * The ledger's data changes as sales arrive; manifest.json records the capture time and every
+ * captured sale (Cent, date, BTC, USD, source, txid) so a post caption can be checked against it.
+ */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+
+const LEDGER = 'https://cents.vision/sales.html';
+const HIRES = n => `https://cents.vision/pics/frontswebp/${n}.webp`;
+const CARD_VIEWPORT = 430;      // CSS px: the ledger's one-column phone layout
+const CARD_DPR = 3;             // card captured at 3x, then scaled down into the frame
+const MARGIN = 60;              // px of white around the card in the frame
+const EDGE = 8;                 // "not clipped": no ink this close to the frame edge
+const MIN_INK = 0.02;           // "not blank": share of non-white pixels
+const ADDRESS_RE = /\b(?:bc1[02-9ac-hj-np-z]{8,}|[13][1-9A-HJ-NP-Za-km-z]{25,34}|(?:bc1|[13])[0-9A-Za-z]{2,6}(?:\.\.\.|…)[0-9A-Za-z]{4,8})\b/;
+
+function parseArgs(argv) {
+  const a = { size: 'both', layout: 'card', max: 20, heading: 'tall', wallets: false, links: false,
+              lowres: false, selfTest: false, view: 'recent', sort: null, cents: [], from: null, to: null, out: null };
+  for (let i = 0; i < argv.length; i++) {
+    const k = argv[i];
+    const v = () => { const x = argv[++i]; if (x === undefined) die(`${k} needs a value`); return x; };
+    if (k === '--cent' || k === '--cents') a.cents.push(...v().split(',').map(s => s.trim().replace(/^#/, '')).filter(Boolean));
+    else if (k === '--from') a.from = v();
+    else if (k === '--to') a.to = v();
+    else if (k === '--view') a.view = v();
+    else if (k === '--sort') a.sort = v();
+    else if (k === '--size') a.size = v();
+    else if (k === '--layout') a.layout = v();
+    else if (k === '--max') a.max = Number(v());
+    else if (k === '--heading') a.heading = v();
+    else if (k === '--out') a.out = v();
+    else if (k === '--wallets') a.wallets = true;
+    else if (k === '--links') a.links = true;
+    else if (k === '--lowres') a.lowres = true;
+    else if (k === '--self-test') a.selfTest = true;
+    else if (k === '-h' || k === '--help') { console.log(fs.readFileSync(__filename, 'utf8').split('*/')[0]); process.exit(0); }
+    else die(`unknown option ${k}`);
+  }
+  for (const c of a.cents) if (!/^\d+$/.test(c) || +c < 1 || +c > 10000) die(`not a Cent number: ${c}`);
+  for (const d of [a.from, a.to]) if (d && !/^\d{4}-\d{2}-\d{2}$/.test(d)) die(`dates are YYYY-MM-DD: ${d}`);
+  if (!['recent', 'top'].includes(a.view)) die('--view is recent or top');
+  if (a.sort && !['date-desc', 'date-asc', 'price-desc', 'price-asc', 'usd-desc', 'cent-asc'].includes(a.sort)) die(`unknown --sort ${a.sort}`);
+  if (!['1350', '1920', 'both'].includes(a.size)) die('--size is 1350, 1920 or both');
+  if (!['card', 'page', 'both'].includes(a.layout)) die('--layout is card, page or both');
+  if (!['tall', 'always', 'never'].includes(a.heading)) die('--heading is tall, always or never');
+  if (!(a.max >= 1)) die('--max must be at least 1');
+  if (!a.cents.length && !a.from && !a.to && a.view !== 'top') die('give --cent, --from/--to, or --view top');
+  return a;
+}
+function die(msg) { console.error(`ledger_shot: ${msg}`); process.exit(2); }
+
+function slugFor(a) {
+  const parts = [];
+  if (a.view === 'top') parts.push('top');
+  if (a.cents.length) parts.push('cent-' + a.cents.join('-'));
+  if (a.from || a.to) parts.push(`${a.from || 'start'}_${a.to || 'now'}`);
+  if (a.sort) parts.push(a.sort);
+  return parts.join('_');
+}
+
+const heights = a => (a.size === 'both' ? [1350, 1920] : [Number(a.size)]);
+
+// ---------- the ledger page ----------
+
+async function openLedger(browser, a, viewport, dpr) {
+  const ctx = await browser.newContext({ viewport, deviceScaleFactor: dpr, timezoneId: 'UTC', locale: 'en-US' });
+  await ctx.route('**/*wallets-names*', r => r.abort());   // as in every earlier cents.vision capture
+  const page = await ctx.newPage();
+  await page.goto(LEDGER, { waitUntil: 'networkidle', timeout: 120000 });
+  await page.waitForFunction(() => typeof state !== 'undefined' && Array.isArray(state.rows) && state.rows.length > 0,
+    null, { timeout: 120000 });
+  const total = await page.evaluate(({ view, sort, cents, from, to }) => {
+    if (view === 'top') document.querySelector('.tabs button[data-view="top"]').click();
+    if (sort && sort !== 'date-asc') {
+      const s = document.getElementById('sort-select'); s.value = sort; s.dispatchEvent(new Event('change'));
+    }
+    const fromMs = from ? Date.parse(from + 'T00:00:00Z') : -Infinity;
+    const toMs = to ? Date.parse(to + 'T00:00:00Z') + 86400000 : Infinity;   // inclusive end day
+    const many = cents.length > 1;
+    const site = window.filterRows;
+    window.filterRows = rows => {
+      let out = site(rows);
+      if (many) out = out.filter(r => cents.includes(String(r.cent)));
+      if (from || to) out = out.filter(r => r.dateMs && r.dateMs >= fromMs && r.dateMs < toMs);
+      return out;
+    };
+    const siteSort = window.sortRows;
+    if (sort === 'date-asc') window.sortRows = rows => siteSort(rows).slice().sort((x, y) => x.dateMs - y.dateMs);
+    state.visible = 100000;
+    if (cents.length === 1) {
+      const box = document.getElementById('cent-filter');
+      box.value = cents[0]; box.dispatchEvent(new Event('input'));   // the site's own handler
+      state.visible = 100000;
+    }
+    render();
+    return state.rendered.length;
+  }, a);
+  await page.addStyleTag({ content: [
+    // The ledger scrolls inside <body> (html/body height 100%, overflow auto). Element
+    // screenshots of a card below the fold then lose its bottom edge (seen 2026-12-07:
+    // #3554's bottom border missing). Let the document scroll instead; nothing visible changes.
+    'html, body { height: auto !important; overflow: visible !important; }',
+    'footer, #footer-placeholder { display: none !important; }',
+    a.wallets ? '' : '.sale-facts span:has(.wallet-link), .wallet-link, [data-wallet] { display: none !important; }',
+    a.links ? '' : '.sale-links { display: none !important; }',
+  ].join('\n') });
+  return { ctx, page, total };
+}
+
+async function rowsOf(page, max, wallets) {
+  return page.evaluate(({ max, wallets }) => state.rendered.slice(0, max).map(r => ({
+    cent: r.cent, date: r.date, sats: r.sats, btc: r.btc, usd: r.usd || null,
+    sources: r.sources, saleType: r.saleType || null, rank: r.rank, txid: r.txid || null,
+    inscriptionId: r.inscriptionId, uniqueId: r.uniqueId || null,
+    ...(wallets ? { buyer: r.buyerAddress || null, seller: r.sellerAddress || null } : {}),
+  })), { max, wallets });
+}
+
+// Visible wallet elements and address-shaped text inside one element.
+async function walletScan(handle) {
+  return handle.evaluate((el, reSrc) => {
+    const re = new RegExp(reSrc, 'g');
+    const vis = n => n.checkVisibility ? n.checkVisibility() : !!(n.offsetWidth || n.offsetHeight);
+    const elements = [...el.querySelectorAll('[data-wallet], .wallet-link')].filter(vis).length;
+    const text = (el.innerText || '').match(re) || [];
+    return { elements, text, hits: elements + text.length };
+  }, ADDRESS_RE.source);
+}
+
+async function useHires(card, cent) {
+  await card.evaluate(async (el, src) => {
+    const img = el.querySelector('img'); if (!img) return;
+    img.loading = 'eager'; img.src = src;
+    await img.decode().catch(() => {});
+  }, HIRES(cent));
+}
+
+async function waitImage(card) {
+  await card.evaluate(el => new Promise(res => {
+    const img = el.querySelector('img');
+    if (!img) return res();
+    img.loading = 'eager';
+    if (img.complete && img.naturalWidth) return res();
+    img.addEventListener('load', res, { once: true }); img.addEventListener('error', res, { once: true });
+    setTimeout(res, 15000);
+  }));
+  const ok = await card.evaluate(el => { const i = el.querySelector('img'); return !i || (i.complete && i.naturalWidth > 0); });
+  if (!ok) throw new Error('card image did not load');
+}
+
+// Capture one card from the document, not via elementHandle.screenshot(): on this page the
+// element shot came back with the card's bottom 1-2 CSS px missing (2026-12-07, #3554, also after
+// un-nesting the body scroller), while a full-page clip of the same box keeps it. The clip is
+// widened to whole CSS px plus 1 px of the page's own white on each side.
+async function shootCard(page, card) {
+  await card.scrollIntoViewIfNeeded();
+  const r = await card.evaluate(el => { const b = el.getBoundingClientRect(); return { x: b.left + scrollX, y: b.top + scrollY, w: b.width, h: b.height }; });
+  const x = Math.floor(r.x) - 1, y = Math.floor(r.y) - 1;
+  return page.screenshot({ fullPage: true, clip: { x, y, width: Math.ceil(r.x + r.w) + 1 - x, height: Math.ceil(r.y + r.h) + 1 - y } });
+}
+
+// ---------- composing and checking frames ----------
+
+let composer = null;
+async function composerPage(browser, H) {
+  if (!composer) composer = await (await browser.newContext({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 })).newPage();
+  await composer.setViewportSize({ width: 1080, height: H });
+  return composer;
+}
+
+const dataUrl = buf => 'data:image/png;base64,' + buf.toString('base64');
+
+async function compose(browser, H, cardPng, headingPng) {
+  const p = await composerPage(browser, H);
+  const maxW = 1080 - 2 * MARGIN, maxH = H - 2 * MARGIN;
+  await p.setContent(`<!doctype html><html><body style="margin:0;background:#fff;width:1080px;height:${H}px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;overflow:hidden">
+    ${headingPng ? `<img id="h" src="${dataUrl(headingPng)}" style="display:block">` : ''}
+    <img id="c" src="${dataUrl(cardPng)}" style="display:block"></body></html>`);
+  await p.evaluate(async ({ maxW, maxH }) => {
+    const imgs = [...document.images]; await Promise.all(imgs.map(i => i.decode()));
+    const h = document.getElementById('h'), c = document.getElementById('c');
+    const gap = h ? 28 : 0;
+    // card and heading share one scale (they were captured at the same DPR), chosen so the
+    // pair fits inside the margins; never enlarged past the captured pixels
+    const w = Math.max(c.naturalWidth, h ? h.naturalWidth : 0);
+    const tall = c.naturalHeight + (h ? h.naturalHeight : 0);
+    const k = Math.min(maxW / w, (maxH - gap) / tall, 1);
+    for (const i of imgs) { i.style.width = (i.naturalWidth * k) + 'px'; i.style.height = (i.naturalHeight * k) + 'px'; }
+  }, { maxW, maxH });
+  return p.screenshot({ type: 'png' });
+}
+
+// Decode a PNG in the browser and measure it: size, ink share, ink nearest the edge.
+async function measure(browser, png) {
+  const p = await composerPage(browser, 1920);
+  return p.evaluate(async src => {
+    const img = new Image(); img.src = src; await img.decode();
+    const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+    const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+    const d = g.getImageData(0, 0, c.width, c.height).data;
+    let ink = 0, minX = c.width, minY = c.height, maxX = -1, maxY = -1;
+    for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) {
+      const o = (y * c.width + x) * 4;
+      if (d[o] < 245 || d[o + 1] < 245 || d[o + 2] < 245) {
+        ink++; if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y;
+      }
+    }
+    const edge = maxX < 0 ? Infinity : Math.min(minX, minY, c.width - 1 - maxX, c.height - 1 - maxY);
+    return { w: c.width, h: c.height, ink: ink / (c.width * c.height), edge };
+  }, dataUrl(png));
+}
+
+// "Card intact": the raw card capture must show its 1 px border on all four sides, i.e. some
+// row (col) within the outer 3 CSS px (the capture adds 1 px of white plus rounding) is >= 90%
+// non-white. A card cut by a scroll container or
+// the viewport loses one of them. cropBottom builds the red variant for --self-test.
+async function cardIntact(browser, png, cropBottom = 0) {
+  const p = await composerPage(browser, 1920);
+  return p.evaluate(async ({ src, cropBottom, band }) => {
+    const img = new Image(); img.src = src; await img.decode();
+    const w = img.naturalWidth, h = img.naturalHeight - cropBottom;
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+    const d = g.getImageData(0, 0, w, h).data;
+    const ink = (x, y) => { const o = (y * w + x) * 4; return d[o] < 245 || d[o + 1] < 245 || d[o + 2] < 245; };
+    const row = y => { let n = 0; for (let x = 0; x < w; x++) n += ink(x, y); return n / w; };
+    const col = x => { let n = 0; for (let y = 0; y < h; y++) n += ink(x, y); return n / h; };
+    const best = (f, idx) => Math.max(...idx.map(f));
+    const r = i => [...Array(band).keys()].map(k => i(k));
+    const sides = { top: best(row, r(k => k)), bottom: best(row, r(k => h - 1 - k)),
+                    left: best(col, r(k => k)), right: best(col, r(k => w - 1 - k)) };
+    return Object.entries(sides).filter(([, v]) => v < 0.9).map(([s, v]) => `${s} border ${(v * 100).toFixed(0)}%`);
+  }, { src: dataUrl(png), cropBottom, band: 3 * CARD_DPR });
+}
+
+function verdict(m, H, layout) {
+  const fails = [];
+  if (m.w !== 1080 || m.h !== H) fails.push(`size ${m.w}x${m.h}, expected 1080x${H}`);
+  if (!(m.ink >= MIN_INK)) fails.push(`blank: ink ${(m.ink * 100).toFixed(2)}% < ${MIN_INK * 100}%`);
+  if (layout === 'card' && !(m.edge >= EDGE)) fails.push(`clipped: ink ${m.edge} px from the edge (< ${EDGE})`);
+  return fails;
+}
+
+// ---------- main ----------
+
+async function main() {
+  const a = parseArgs(process.argv.slice(2));
+  const slug = slugFor(a);
+  const out = a.out || (fs.existsSync('/mnt/project-files/') ? `/mnt/project-files/ledger-shots/${slug}` : path.join('ledger-shots', slug));
+  const browser = await chromium.launch();
+  const failures = [];
+  const written = [];
+  try {
+    const { ctx, page, total } = await openLedger(browser, a, { width: CARD_VIEWPORT, height: 1400 }, CARD_DPR);
+    if (!total) { console.error(`ledger_shot: no sales match (${slug}). Nothing written.`); process.exitCode = 1; return; }
+    const n = Math.min(total, a.max);
+    const rows = await rowsOf(page, n, a.wallets);
+    console.log(`${total} matching sale(s); capturing ${n}${total > n ? ` (raise --max for the other ${total - n})` : ''}.`);
+
+    if (a.selfTest) return await selfTest(browser, a, page, failures);
+
+    fs.mkdirSync(out, { recursive: true });
+    const heading = await page.$('h1');
+    const headingPng = heading ? await heading.screenshot() : null;
+    const cards = await page.$$('#sales-grid .sale-card');
+    if (cards.length < n) throw new Error(`page shows ${cards.length} cards, expected ${n}`);
+
+    if (a.layout !== 'page') {
+      for (let i = 0; i < n; i++) {
+        const row = rows[i], card = cards[i];
+        await card.scrollIntoViewIfNeeded();
+        if (!a.lowres) await useHires(card, row.cent);
+        await waitImage(card);
+        if (!a.wallets) {
+          const scan = await walletScan(card);
+          if (scan.hits) { failures.push(`#${row.cent}: wallet scan found ${scan.elements} element(s), text ${JSON.stringify(scan.text)}`); continue; }
+        }
+        const cardPng = await shootCard(page, card);
+        const broken = await cardIntact(browser, cardPng);
+        if (broken.length) { failures.push(`#${row.cent}: card not intact (${broken.join(', ')})`); continue; }
+        const day = (row.date || 'undated').slice(0, 10).replace(/-/g, '');
+        for (const H of heights(a)) {
+          const useHeading = a.heading === 'always' || (a.heading === 'tall' && H === 1920);
+          const png = await compose(browser, H, cardPng, useHeading ? headingPng : null);
+          const fails = verdict(await measure(browser, png), H, 'card');
+          const name = `ledger_${String(i + 1).padStart(2, '0')}_cent-${row.cent}_${day}_1080x${H}.png`;
+          if (fails.length) { failures.push(`${name}: ${fails.join('; ')}`); continue; }
+          fs.writeFileSync(path.join(out, name), png); written.push(name);
+        }
+      }
+    }
+    await ctx.close();
+
+    if (a.layout !== 'card') {
+      // A 1350 page frame cuts the first card mid-coin (seen 2026-12-07), so with --size both the
+      // page layout makes the 1920 frame only; --size 1350 still forces it.
+      for (const H of (a.size === 'both' ? [1920] : heights(a))) {
+        const { ctx: c2, page: p2 } = await openLedger(browser, a, { width: 540, height: H / 2 }, 2);
+        const first = await p2.$$('#sales-grid .sale-card');
+        for (const card of first.slice(0, 2)) { if (!a.lowres) { const cent = await card.evaluate(e => e.querySelector('img').alt.replace(/\D/g, '')); await useHires(card, cent); } await waitImage(card); }
+        await p2.evaluate(() => { const t = document.querySelector('.sales-controls'); window.scrollTo(0, t.getBoundingClientRect().top + window.scrollY - 12); });
+        await p2.waitForTimeout(400);
+        if (!a.wallets) {
+          const scan = await walletScan(await p2.$('body'));
+          if (scan.hits) { failures.push(`page ${H}: wallet scan found ${scan.elements} element(s), text ${JSON.stringify(scan.text)}`); await c2.close(); continue; }
+        }
+        const png = await p2.screenshot({ type: 'png' });
+        const name = `ledger_page_1080x${H}.png`;
+        const fails = verdict(await measure(browser, png), H, 'page');
+        if (fails.length) failures.push(`${name}: ${fails.join('; ')}`);
+        else { fs.writeFileSync(path.join(out, name), png); written.push(name); }
+        await c2.close();
+      }
+    }
+
+    const manifest = {
+      source: LEDGER, captured: new Date().toISOString(), request: process.argv.slice(2).join(' '),
+      matching: total, captured_count: n, options: { size: a.size, layout: a.layout, heading: a.heading,
+        wallets: a.wallets, links: a.links, hires: !a.lowres, timezone: 'UTC' },
+      checks: a.wallets ? ['card intact', 'size', 'not blank', 'not clipped (card)'] : ['wallet scan', 'card intact', 'size', 'not blank', 'not clipped (card)'],
+      files: written, failures, sales: rows,
+    };
+    fs.writeFileSync(path.join(out, 'manifest.json'), JSON.stringify(manifest, null, 2));
+    console.log(`wrote ${written.length} image(s) to ${out}`);
+    for (const r of rows) console.log(`  #${r.cent}  ${r.date ? r.date.slice(0, 10) : 'undated'}  ${r.btc} BTC  ${r.usd ? '$' + Math.round(r.usd) : ''}  ${r.sources.join('/')}`);
+  } finally {
+    if (failures.length) { console.error('FAILED checks:\n  ' + failures.join('\n  ')); process.exitCode = 1; }
+    await browser.close();
+  }
+}
+
+// Every check must go red on the variant built to break it, and green on the real thing.
+async function selfTest(browser, a, page, failures) {
+  const card = await page.$('#sales-grid .sale-card');
+  const results = [];
+  const expect = (name, cond) => { results.push(`${cond ? 'ok  ' : 'FAIL'} ${name}`); if (!cond) failures.push(name); };
+
+  // wallet scan: hidden -> 0; un-hide the wallet facts -> must find them (if this sale has any)
+  const hidden = await walletScan(card);
+  expect('wallet scan green on the default card', hidden.hits === 0);
+  const hasWallet = await card.evaluate(el => !!el.querySelector('[data-wallet]'));
+  await page.addStyleTag({ content: '.sale-facts span:has(.wallet-link), .wallet-link, [data-wallet] { display: revert !important; }' });
+  const shown = await walletScan(card);
+  if (hasWallet) expect(`wallet scan red with wallets shown (found ${shown.elements} element(s), text ${JSON.stringify(shown.text)})`, shown.hits > 0);
+  else results.push('skip wallet scan red: this sale lists no wallet; pick another Cent');
+  // address regex on its own, both forms
+  expect('address regex red on a full address', ADDRESS_RE.test('bc1pxy7dla5tfswqmnjc0rr8cppdxvz4vsn7q6axs82w89vxvkrs7slqexsf2t'));
+  expect('address regex red on the ledger short form', ADDRESS_RE.test('bc1pxy...exsf2t'));
+  expect('address regex green on a price line', !ADDRESS_RE.test('0.16816046 BTC $12,051 Dec 7, 2026, 19:16:20 UTC 1969d 137'));
+
+  // frame checks on synthetic frames
+  const synth = async (H, html) => { const p = await composerPage(browser, H); await p.setContent(`<body style="margin:0;background:#fff">${html}</body>`); return p.screenshot({ type: 'png' }); };
+  const blank = await synth(1350, '');
+  expect('blank check red on a white frame', verdict(await measure(browser, blank), 1350, 'card').some(f => f.startsWith('blank')));
+  const edge = await synth(1350, '<div style="width:1080px;height:1350px;background:#333"></div>');
+  expect('clip check red on ink touching the edge', verdict(await measure(browser, edge), 1350, 'card').some(f => f.startsWith('clipped')));
+  expect('size check red on a 1350 frame judged as 1920', verdict(await measure(browser, edge), 1920, 'card').some(f => f.startsWith('size')));
+
+  // and green on a real composed card
+  await page.addStyleTag({ content: '.sale-facts span:has(.wallet-link), .wallet-link, [data-wallet] { display: none !important; }' });
+  const cent = await card.evaluate(el => el.querySelector('img').alt.replace(/\D/g, ''));
+  await useHires(card, cent); await waitImage(card);
+  const raw = await shootCard(page, card);
+  const intact = await cardIntact(browser, raw);
+  expect(`card-intact check green on the real card (${intact.join(', ') || 'four borders'})`, intact.length === 0);
+  const cut = await cardIntact(browser, raw, 4 * CARD_DPR);
+  expect(`card-intact check red with the bottom ${4 * CARD_DPR} px cut (${cut.join(', ')})`, cut.some(s => s.startsWith('bottom')));
+  const real = await compose(browser, 1350, raw, null);
+  const v = verdict(await measure(browser, real), 1350, 'card');
+  expect(`all frame checks green on a real card (${v.join('; ') || 'no failures'})`, v.length === 0);
+  console.log(results.join('\n'));
+}
+
+main().catch(e => { console.error(e.stack || e); process.exit(1); });

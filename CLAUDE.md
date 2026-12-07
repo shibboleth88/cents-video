@@ -85,6 +85,8 @@ python3 pipeline/fidelity.py                 # the gates
 python3 pipeline/fidelity.py --self-test     # the controls — must all go red
 python3 harness/build_corpus.py              # rebuild the review corpus
 python3 harness/score.py <run>               # score stored reviewer verdicts
+node pipeline/ledger_shot.cjs --cent 1234    # cents.vision Sales Ledger post images (see its header)
+node pipeline/ledger_shot.cjs --self-test --cent 3554   # its controls
 ```
 
 ## Material and where it lives
