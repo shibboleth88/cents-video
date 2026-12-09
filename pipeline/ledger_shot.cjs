@@ -15,11 +15,20 @@
  *                             page = the ledger page itself, filtered, scrolled so the whole
  *                             first card fits (1080x1920 only unless --size 1350 is given)
  *                             (default card)
- *   --layout story            Instagram story frames: several cards per 1080x1920 frame, 2 columns,
- *                             the page's own heading on top, cards captured at a 300 px phone width
- *                             so their text stays readable when four share a frame
- *   --per-frame N             cards per story frame, 1-4 (default 4); sales are spread evenly, so
- *                             17 sales make frames of 4, 4, 3, 3, 3 rather than 4, 4, 4, 4, 1
+ *   --layout story            Instagram story frames, ranked by price (user 2026-12-09: "mostly small
+ *                             ones, but higher ones larger at all the same larger size"). The page's
+ *                             own heading on top; the day's highest sales as large cards, 2 to a row;
+ *                             the rest small, 3 to a row, highest first. One size per tier for the
+ *                             whole run. A frame holds the large row plus two small rows (8 sales), or
+ *                             three small rows (9); sales are spread so frames hold similar counts.
+ *                             Cards are captured at a 250 px phone width, the narrowest at which the
+ *                             ledger's card still sets cleanly (at 220 px the Cent number runs into
+ *                             the price, measured 2026-12-09), so text is as large as the card allows.
+ *   --large N                 how many of the highest sales are large (default 2; 0 = all small).
+ *                             A sale tied with the Nth highest price is large too: equal prices are
+ *                             never shown at different sizes.
+ *   --per-frame N             the earlier even story layout instead: N cards per frame, 1-4, all one
+ *                             size, 2 columns, captured at 300 px; 17 sales make 4, 4, 3, 3, 3
  *   --sort date-desc|date-asc|price-desc|price-asc|usd-desc|cent-asc   (default: the tab's own sort)
  *   --max N                   most sales to capture (default 20, Instagram's carousel limit)
  *   --heading tall|always|never   the page's own "CENTS Sales Ledger" heading above the card
@@ -48,6 +57,9 @@
  *   size          exactly 1080 x 1350 or 1080 x 1920
  *   not blank     at least 2% of pixels differ from white
  *   not clipped   (card layout) no non-white pixel within 8 px of the frame edge
+ *   ranked story  every captured sale in exactly one frame; every large sale priced above every
+ *                 small one; every card's box inside the frame (a card pushed wholly off the
+ *                 bottom leaves no ink at the edge, so the edge check alone cannot see it)
  * --self-test builds the variant that should break each check and asserts it goes red.
  *
  * The ledger's data changes as sales arrive; manifest.json records the capture time and every
@@ -62,6 +74,7 @@ const LEDGER = 'https://cents.vision/sales.html';
 const HIRES = n => `https://cents.vision/pics/frontswebp/${n}.webp`;
 const CARD_VIEWPORT = 430;      // CSS px: the ledger's one-column phone layout
 const STORY_VIEWPORT = 300;     // CSS px for story cards: narrower card, same text size, so text is larger relative to the card
+const RANKED_VIEWPORT = 250;    // CSS px for ranked story cards: the narrowest clean card (220 px overlaps name and price)
 const CARD_DPR = 3;             // card captured at 3x, then scaled down into the frame
 const MARGIN = 60;              // px of white around the card in the frame
 const EDGE = 8;                 // "not clipped": no ink this close to the frame edge
@@ -70,7 +83,7 @@ const ADDRESS_RE = /\b(?:bc1[02-9ac-hj-np-z]{8,}|[13][1-9A-HJ-NP-Za-km-z]{25,34}
 
 function parseArgs(argv) {
   const a = { size: 'both', layout: 'card', max: 20, heading: 'tall', wallets: false, links: false,
-              lowres: false, selfTest: false, view: 'recent', sort: null, cents: [], from: null, to: null, out: null, latest: null, perFrame: 4 };
+              lowres: false, selfTest: false, view: 'recent', sort: null, cents: [], from: null, to: null, out: null, latest: null, perFrame: 4, perFrameGiven: false, large: 2 };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
     const v = () => { const x = argv[++i]; if (x === undefined) die(`${k} needs a value`); return x; };
@@ -84,7 +97,8 @@ function parseArgs(argv) {
     else if (k === '--layout') a.layout = v();
     else if (k === '--max') a.max = Number(v());
     else if (k === '--heading') a.heading = v();
-    else if (k === '--per-frame') a.perFrame = Number(v());
+    else if (k === '--per-frame') { a.perFrame = Number(v()); a.perFrameGiven = true; }
+    else if (k === '--large') a.large = Number(v());
     else if (k === '--out') a.out = v();
     else if (k === '--wallets') a.wallets = true;
     else if (k === '--links') a.links = true;
@@ -100,6 +114,8 @@ function parseArgs(argv) {
   if (!['1350', '1920', 'both'].includes(a.size)) die('--size is 1350, 1920 or both');
   if (!['card', 'page', 'both', 'story'].includes(a.layout)) die('--layout is card, page, both or story');
   if (!(Number.isInteger(a.perFrame) && a.perFrame >= 1 && a.perFrame <= 4)) die('--per-frame is 1 to 4');
+  if (!(Number.isInteger(a.large) && a.large >= 0)) die('--large needs a whole number, 0 or more');
+  if (a.perFrameGiven && process.argv.includes('--large')) die('--large is for the ranked story layout; --per-frame is the even one');
   if (!['tall', 'always', 'never'].includes(a.heading)) die('--heading is tall, always or never');
   if (!(a.max >= 1)) die('--max must be at least 1');
   if (a.latest !== null) {
@@ -118,7 +134,7 @@ function slugFor(a) {
   if (a.cents.length) parts.push('cent-' + a.cents.join('-'));
   if (a.from || a.to) parts.push(`${a.from || 'start'}_${a.to || 'now'}`);
   if (a.sort) parts.push(a.sort);
-  if (a.layout === 'story') parts.push('story');
+  if (a.layout === 'story') parts.push(a.perFrameGiven ? 'story' : 'story-ranked');
   return parts.join('_');
 }
 
@@ -402,6 +418,103 @@ async function composeStory(browser, cardPngs, sizes, headingPng, headSize, k, c
   return p.screenshot({ type: 'png' });
 }
 
+// ---------- ranked story frames ----------
+
+// Highest price first (sats), ties by the earlier sale. The nLarge highest prices are the large
+// tier; a sale tied with the last of them joins it, so equal prices never get different sizes.
+const satsOf = r => (Number.isFinite(r.sats) ? r.sats : Math.round(parseFloat(r.btc) * 1e8));
+function rankStory(cards, nLarge) {
+  const sorted = cards.slice().sort((x, y) => (satsOf(y.row) - satsOf(x.row)) || (Date.parse(x.row.date) - Date.parse(y.row.date)));
+  let cut = Math.min(nLarge, sorted.length);
+  while (cut > 0 && cut < sorted.length && satsOf(sorted[cut].row) === satsOf(sorted[cut - 1].row)) cut++;
+  return { large: sorted.slice(0, cut), small: sorted.slice(cut) };
+}
+
+// Checks on a finished plan, before anything is drawn: every captured sale is in exactly one
+// frame, and every large sale is priced strictly above every small one.
+function rankedInvariants(cards, frames) {
+  const fails = [];
+  const want = cards.map(c => c.row.uniqueId || `${c.row.cent}@${c.row.date}`).sort();
+  const got = frames.flatMap(f => [...f.large, ...f.small]).map(c => c.row.uniqueId || `${c.row.cent}@${c.row.date}`).sort();
+  if (want.join('|') !== got.join('|')) fails.push(`frames hold ${got.length} sale(s), captured ${want.length}, or not the same ones`);
+  const L = frames.flatMap(f => f.large).map(c => satsOf(c.row)), S = frames.flatMap(f => f.small).map(c => satsOf(c.row));
+  if (L.length && S.length && !(Math.min(...L) > Math.max(...S))) fails.push(`a small sale (${Math.max(...S)} sats) is not below every large one (lowest ${Math.min(...L)} sats)`);
+  return fails;
+}
+
+// What one frame holds, by rows: one large row and two small rows, or three small rows, or two
+// large rows (a large row counts 1.5, a small row 1, a frame 3.5).
+const RANKED_FITS = (lRows, sRows) => 1.5 * lRows + sRows <= 3.5;
+
+// How many large and small sales each frame holds. Large rows go on the first frame(s), as many
+// as fit; small cards then fill the room left, each going to the frame with the fewest sales so
+// far (the earlier frame on a tie), so 9 sales make 5 + 4 rather than 8 + 1.
+function rankedPlan(nL, nS, fits = RANKED_FITS) {
+  const frames = [];
+  let maxL = 1; while (fits(maxL + 1, 0)) maxL++;
+  for (let placed = 0; placed < nL;) {
+    const rows = Math.min(maxL, Math.ceil((nL - placed) / 2)), k = Math.min(nL - placed, rows * 2);
+    frames.push({ large: k, lRows: rows, cap: 0, small: 0 }); placed += k;
+  }
+  const smallRows = l => { let s = 0; while (fits(l, s + 1)) s++; return s; };
+  for (const f of frames) f.cap = 3 * smallRows(f.lRows);
+  const onlySmall = 3 * smallRows(0);
+  while (frames.reduce((t, f) => t + f.cap, 0) < nS) frames.push({ large: 0, lRows: 0, cap: onlySmall, small: 0 });
+  for (let i = 0; i < nS; i++) {
+    let best = null;
+    for (const f of frames) if (f.small < f.cap && (!best || f.large + f.small < best.large + best.small)) best = f;
+    best.small++;
+  }
+  return frames.map(f => ({ large: f.large, small: f.small }));
+}
+
+// Card widths for the run, one per tier. A row of two large cards is exactly as wide as a row of
+// three small ones (wL = (3 wS + G) / 2), so the rows line up. wS is the widest small card for
+// which three fit across and every planned frame fits the height, measured from the cards
+// actually in each row (a row is as tall as its tallest card; cards differ: a trait row, or
+// "On-chain sale" wrapping, adds height). headAspect = heading height / card width at capture
+// scale, so the heading's text is drawn at the small cards' scale.
+const rowAspects = (cards, per) => { const r = []; for (let i = 0; i < cards.length; i += per) r.push(Math.max(...cards.slice(i, i + per).map(c => c.size.h / c.size.w))); return r; };
+const sum = xs => xs.reduce((t, x) => t + x, 0);
+function frameLinear(f, headAspect) {   // content height = alpha * wS + beta
+  const L = rowAspects(f.large, 2), S = rowAspects(f.small, 3), n = L.length + S.length;
+  return { alpha: headAspect + 1.5 * sum(L) + sum(S),
+           beta: (headAspect ? STORY.GH : 0) + (STORY.G / 2) * sum(L) + Math.max(0, n - 1) * STORY.G };
+}
+function rankedWidth(planned, headAspect) {
+  let w = (1080 - 2 * STORY.M - 2 * STORY.G) / 3;
+  for (const f of planned) { const { alpha, beta } = frameLinear(f, headAspect); w = Math.min(w, (STORY.H - 2 * STORY.M - beta) / alpha); }
+  const wS = 2 * Math.floor(w / 2);   // even, so wL is whole
+  return { wS, wL: (3 * wS + STORY.G) / 2 };
+}
+const frameHeight = (f, headAspect, g) => { const { alpha, beta } = frameLinear(f, headAspect); return alpha * g.wS + beta; };
+
+// Draw one frame. Returns the PNG and every card's box in the frame, so a card pushed off the
+// bottom (which the edge check cannot see if it lands wholly outside) is caught.
+async function composeRanked(browser, large, small, g, headingPng, headSize, cardW, top) {
+  const p = await composerPage(browser, STORY.H);
+  const gridW = 3 * g.wS + 2 * STORY.G;
+  const img = (c, w) => `<img data-cent="${c.row.cent}" src="${dataUrl(c.png)}" style="display:block;width:${w}px;height:${c.size.h * w / c.size.w}px">`;
+  const rows = [];
+  for (let i = 0; i < large.length; i += 2) rows.push(large.slice(i, i + 2).map(c => img(c, g.wL)));
+  for (let i = 0; i < small.length; i += 3) rows.push(small.slice(i, i + 3).map(c => img(c, g.wS)));
+  const hs = g.wS / cardW;
+  await p.setContent(`<!doctype html><html><body style="margin:0;background:#fff;width:1080px;height:${STORY.H}px;
+    display:flex;flex-direction:column;align-items:center;padding-top:${top}px;box-sizing:border-box;overflow:hidden">
+    ${headingPng ? `<div style="width:${gridW}px;margin-bottom:${STORY.GH}px"><img src="${dataUrl(headingPng)}" style="display:block;width:${headSize.w * hs}px;height:${headSize.h * hs}px"></div>` : ''}
+    <div style="display:flex;flex-direction:column;gap:${STORY.G}px;width:${gridW}px">
+      ${rows.map(r => `<div style="display:flex;gap:${STORY.G}px;justify-content:center;align-items:flex-start">${r.join('')}</div>`).join('')}
+    </div></body></html>`);
+  await p.evaluate(() => Promise.all([...document.images].map(i => i.decode())));
+  const boxes = await p.evaluate(() => [...document.querySelectorAll('img[data-cent]')].map(i => {
+    const r = i.getBoundingClientRect(); return { cent: i.dataset.cent, top: r.top, bottom: r.bottom, left: r.left, right: r.right };
+  }));
+  const outside = boxes.filter(b => b.top < 0 || b.left < 0 || b.right > 1080 || b.bottom > STORY.H)
+    .map(b => `#${b.cent} at ${Math.round(b.top)}-${Math.round(b.bottom)}`);
+  if (boxes.length !== large.length + small.length) outside.push(`${boxes.length} cards drawn, ${large.length + small.length} planned`);
+  return { png: await p.screenshot({ type: 'png' }), outside };
+}
+
 // ---------- main ----------
 
 async function main() {
@@ -412,8 +525,9 @@ async function main() {
   const failures = [];
   const written = [];
   try {
-    const isStory = a.layout === 'story';
-    const { ctx, page, total } = await openLedger(browser, a, { width: isStory ? STORY_VIEWPORT : CARD_VIEWPORT, height: 1400 }, CARD_DPR);
+    const isStory = a.layout === 'story', ranked = isStory && !a.perFrameGiven;
+    const width = ranked ? RANKED_VIEWPORT : isStory ? STORY_VIEWPORT : CARD_VIEWPORT;
+    const { ctx, page, total } = await openLedger(browser, a, { width, height: 1400 }, CARD_DPR);
     if (!total) { console.error(`ledger_shot: no sales match (${slug}). Nothing written.`); process.exitCode = 1; return; }
     const n = Math.min(total, a.max);
     const rows = await rowsOf(page, n, a.wallets);
@@ -458,7 +572,35 @@ async function main() {
     await ctx.close();
 
     const frames = [];
-    if (isStory && storyCards.length) {
+    if (ranked && storyCards.length) {
+      for (const c of storyCards) c.size = await pngSize(browser, c.png);
+      const headSize = headingPng ? await pngSize(browser, headingPng) : null;
+      const cardW = Math.max(...storyCards.map(c => c.size.w));
+      const headAspect = headSize ? headSize.h / cardW : 0;
+      const { large, small } = rankStory(storyCards, a.large);
+      const plan = rankedPlan(large.length, small.length);
+      let iL = 0, iS = 0;
+      const planned = plan.map(f => ({ large: large.slice(iL, iL += f.large), small: small.slice(iS, iS += f.small) }));
+      const bad = rankedInvariants(storyCards, planned);
+      if (bad.length) failures.push(...bad.map(b => `story plan: ${b}`));
+      else {
+        const g = rankedWidth(planned, headAspect);
+        const tallest = Math.max(...planned.map(f => frameHeight(f, headAspect, g)));
+        const top = Math.max(STORY.M, Math.floor((STORY.H - tallest) / 2));
+        for (const [f, part] of planned.entries()) {
+          const { png, outside } = await composeRanked(browser, part.large, part.small, g, headingPng, headSize, cardW, top);
+          const name = `ledger_story_${String(f + 1).padStart(2, '0')}_of_${String(planned.length).padStart(2, '0')}_1080x1920.png`;
+          const fails = verdict(await measure(browser, png), STORY.H, 'card');
+          if (outside.length) fails.push(`card outside the frame: ${outside.join(', ')}`);
+          if (fails.length) { failures.push(`${name}: ${fails.join('; ')}`); continue; }
+          fs.writeFileSync(path.join(out, name), png); written.push(name);
+          frames.push({ file: name, large: part.large.map(c => c.row.cent), small: part.small.map(c => c.row.cent) });
+        }
+        const css = w => (w / (cardW / CARD_DPR)).toFixed(2);
+        console.log(`story (ranked): ${large.length} large + ${small.length} small in ${planned.length} frame(s) (${plan.map(f => `${f.large}L+${f.small}S`).join(', ')}); `
+          + `small cards ${g.wS} px wide (text ${css(g.wS)}x CSS size), large ${g.wL} px (${css(g.wL)}x)`);
+      }
+    } else if (isStory && storyCards.length) {
       const sizes = [];
       for (const c of storyCards) sizes.push(await pngSize(browser, c.png));
       const headSize = headingPng ? await pngSize(browser, headingPng) : null;
@@ -506,13 +648,18 @@ async function main() {
 
     const manifest = {
       source: LEDGER, captured: new Date().toISOString(), request: process.argv.slice(2).join(' '),
-      matching: total, captured_count: n, options: { size: isStory ? '1920' : a.size, layout: a.layout, heading: a.heading, ...(isStory ? { per_frame: a.perFrame } : {}),
+      matching: total, captured_count: n, options: { size: isStory ? '1920' : a.size, layout: a.layout, heading: a.heading,
+        ...(ranked ? { story: 'ranked', large: a.large, tier_rule: 'the N highest prices are large (ties with the Nth join them); highest first' } : {}),
+        ...(isStory && !ranked ? { story: 'even', per_frame: a.perFrame } : {}),
         wallets: a.wallets, links: a.links, hires: !a.lowres, timezone: 'UTC' },
-      checks: [...(a.wallets ? [] : ['wallet scan']), 'card intact', 'size', 'not blank', 'not clipped (card)', 'first card whole (page)'],
+      checks: [...(a.wallets ? [] : ['wallet scan']), 'card intact', 'size', 'not blank', 'not clipped (card)', 'first card whole (page)',
+        ...(ranked ? ['every sale in exactly one frame', 'large tier priced above small', 'every card inside its frame'] : [])],
       files: written, failures, sales: rows, ...(isStory ? { story_frames: frames } : {}),
     };
     fs.writeFileSync(path.join(out, 'manifest.json'), JSON.stringify(manifest, null, 2));
     console.log(`wrote ${written.length} image(s) to ${out}`);
+    const stale = fs.readdirSync(out).filter(f => /^ledger_.*\.png$/.test(f) && !written.includes(f));
+    if (stale.length) console.log(`note: ${stale.length} older image(s) in this folder are not from this run: ${stale.join(', ')}`);
     for (const r of rows) console.log(`  #${r.cent}  ${r.date ? r.date.slice(0, 10) : 'undated'}  ${r.btc} BTC  ${r.usd ? '$' + Math.round(r.usd) : ''}  ${r.sources.join('/')}`);
   } finally {
     if (failures.length) { console.error('FAILED checks:\n  ' + failures.join('\n  ')); process.exitCode = 1; }
@@ -571,6 +718,38 @@ async function selfTest(browser, a, page, failures) {
     expect(`story frame red when the cards overflow (${big.join('; ')})`, big.some(f => f.startsWith('clipped')));
     const ch = storyChunks(17, 4).map(([x, y]) => y - x).join(',');
     expect(`story chunks spread 17 as 4,4,3,3,3 (got ${ch})`, ch === '4,4,3,3,3');
+  }
+
+  // ranked story layout: tiers, coverage, plan and drawing, each with its red variant
+  {
+    const sz = await pngSize(browser, raw);
+    const fake = (cent, sats, date) => ({ row: { cent, sats, btc: String(sats / 1e8), date, uniqueId: String(cent) }, png: raw, size: sz });
+    const c4 = [fake(1, 5e5, '2026-12-01'), fake(2, 4e5, '2026-12-02'), fake(3, 4e5, '2026-12-03'), fake(4, 3e5, '2026-12-04')];
+    const t = rankStory(c4, 2);
+    expect(`ranked tiers: a tie at the cut-off joins the large tier (large: #${t.large.map(c => c.row.cent).join(', #')})`, t.large.length === 3);
+    expect('tier check green on the tie-aware split', rankedInvariants(c4, [{ large: t.large, small: t.small }]).length === 0);
+    expect('tier check red on a split that shows equal prices at two sizes', rankedInvariants(c4, [{ large: c4.slice(0, 2), small: c4.slice(2) }]).some(f => f.includes('not below')));
+    expect('coverage check red with a sale missing from the frames', rankedInvariants(c4, [{ large: t.large, small: [] }]).some(f => f.startsWith('frames hold')));
+    const counts = (nL, nS) => rankedPlan(nL, nS).map(f => f.large + f.small).join(',');
+    expect(`plan: 2 large + 15 small as 8,9 (got ${counts(2, 15)})`, counts(2, 15) === '8,9');
+    expect(`plan: 2 large + 7 small as 5,4, not 8,1 (got ${counts(2, 7)})`, counts(2, 7) === '5,4');
+    expect(`plan: 2 large + 5 small as one frame of 7 (got ${counts(2, 5)})`, counts(2, 5) === '7');
+    const eight = [...Array(8)].map((_, i) => fake(10 + i, 9e5 - i, '2026-12-01'));
+    const g = rankedWidth([{ large: eight.slice(0, 2), small: eight.slice(2) }], 0);
+    const ok = await composeRanked(browser, eight.slice(0, 2), eight.slice(2), g, null, null, sz.w, STORY.M);
+    const okv = [...verdict(await measure(browser, ok.png), STORY.H, 'card'), ...ok.outside];
+    expect(`ranked frame (2 large + 6 small) green at the computed size (${okv.join('; ') || 'no failures'})`, okv.length === 0);
+    const bad = await composeRanked(browser, eight.slice(0, 2), eight.slice(2), { wS: g.wS * 1.25, wL: g.wL * 1.25 }, null, null, sz.w, STORY.M);
+    expect(`ranked frame red when the cards are 25% too large (${bad.outside.join('; ')})`, bad.outside.length > 0);
+    // the height formula itself: with a tall heading the frame is height-bound, so the computed
+    // size must fit and 5% more must not (the margins leave 48 px; 5% of the content is ~90)
+    const tall = [{ large: eight.slice(0, 2), small: eight.slice(2) }], hA = sz.h / sz.w;
+    const gt = rankedWidth(tall, hA);
+    const fitT = await composeRanked(browser, tall[0].large, tall[0].small, gt, raw, sz, sz.w, STORY.M);
+    const fitV = [...verdict(await measure(browser, fitT.png), STORY.H, 'card'), ...fitT.outside];
+    expect(`height-bound ranked frame green at the computed size, ${gt.wS} px (${fitV.join('; ') || 'no failures'})`, gt.wS < 312 && fitV.length === 0);
+    const overT = await composeRanked(browser, tall[0].large, tall[0].small, { wS: gt.wS * 1.05, wL: gt.wL * 1.05 }, raw, sz, sz.w, STORY.M);
+    expect(`height-bound ranked frame red at 5% larger (${overT.outside.join('; ')})`, overT.outside.length > 0);
   }
 
   // page shot: a framing that cuts the card's bottom off must go red, the fitted framing green
