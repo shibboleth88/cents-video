@@ -290,6 +290,23 @@ them was reasonable.
   delivery checks. *Separating observation:* end the wrapper with `exit $rc`
   of the job itself, and check the output file exists before checking it.
 
+- **The keys of an index are not the entities built from it.** A consumer can
+  make an entity that has no key of its own, and a loop over the index's keys
+  will never meet it. `pipeline/wall_focus.py` built the Walls by looping over
+  `wallet_index_cents.json` and folding each group's secondaries into its
+  primary. collectors.html does the same fold but starts from the groups too,
+  so a primary that holds no Cents itself still gets a card from its
+  secondaries. On the 2026-12-15 snapshot one group's primary was empty, and
+  the tool counted 2,084 Walls against the site's 2,085. The tool's floor
+  (Walls must equal `set-counts.php` `totalCollectors`) went red and refused,
+  so nothing was measured on the short list. Fixed by iterating the group
+  primaries as well (perilous episode, `films/wall-perilous/data/perilous.py`
+  builds the same way and keeps the naive loop as a control).
+  *Separating observation:* count the entities against the consumer's own
+  total, not against the index's length. Here the site publishes that total,
+  and the floor already compared with it; that is why this was a refusal and
+  not a wrong ranking.
+
 ## Refuted — killed by a measurement, do not re-investigate
 
 - *"The left-band safe-area failure is a mispositioned element."* **Refuted** by
