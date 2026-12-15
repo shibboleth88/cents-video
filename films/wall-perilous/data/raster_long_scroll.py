@@ -9,11 +9,16 @@ OFFER descending), viewport 1291x785 css, screenshot scale 0.84 (1084x659 px):
 List prices and offers were hidden in the page with a style rule on
 .yBdLkq_bestListing and .yBdLkq_bidPrice before any shot (no masking boxes).
 
-Geometry in shot px (0.8395 px per css): nav 0-47, tabs bar 119-153 in s00;
-once scrolled the tabs bar sticks under the nav at 47-81. Scrollbar from x 1071.
+Geometry is given in css and scaled by px-per-css = shot width / viewport width:
+nav 0-56, tabs bar 142-182 in s00 (sticks under the nav once scrolled past),
+scrollbar from the content width on. First run: 1291x785 viewport, content 1276.
+
+Runs:
+  perilous, 2026-12-15:        defaults (--speed 525 canvas px/s = 529 output px/s)
+  perilousvault.eth, same day: --viewport 1512x829 --content-w 1497 --speed 529.4 --seconds 20
 
 Usage:
-  python3 raster_long_scroll.py <shots_dir> <out.mp4> [--speed 525] [--fps 30]
+  python3 raster_long_scroll.py <shots_dir> <out.mp4> [--speed 525] [--seconds T]
 """
 import argparse
 import subprocess
@@ -22,21 +27,30 @@ from pathlib import Path
 
 from PIL import Image
 
-W = 1071                 # crop the scrollbar
-SHOT_H = 659             # one shot = 785 css
-NAV = (0, 47)
-TABS = (119, 153)        # in s00; sticks at NAV[1] once scrolled past
-CURSOR = (530, 320, 562, 360)  # pointer over the gutter in s00, patched from top_clean
+CURSOR = (530, 320, 562, 360)  # first run only: pointer in s00, patched from top_clean
 OUT_W, OUT_H = 1080, 1920
+W = SHOT_H = 0
+NAV = TABS = (0, 0)
 
 
-def stitch(d: Path) -> Image.Image:
+def geometry(shot_size, viewport, content_w):
+    global W, SHOT_H, NAV, TABS
+    ppc = shot_size[0] / viewport[0]
+    if abs(shot_size[1] / viewport[1] - ppc) > 0.003:
+        sys.exit(f"shot {shot_size} does not match viewport {viewport}")
+    W, SHOT_H = round(content_w * ppc), shot_size[1]
+    NAV = (0, round(56 * ppc))
+    TABS = (round(142 * ppc), round(182 * ppc))
+
+
+def stitch(d: Path, viewport, content_w) -> Image.Image:
     shots = sorted(d.glob("s[0-9][0-9].jpg"))
     if len(shots) < 2:
         sys.exit("no shots")
     ims = [Image.open(p).convert("RGB") for p in shots]
+    geometry(ims[0].size, viewport, content_w)
     for p, im in zip(shots, ims):
-        if im.size != (1084, SHOT_H):
+        if im.size != ims[0].size:
             sys.exit(f"{p.name} is {im.size}")
     clean = d / "top_clean.jpg"
     if clean.exists():
@@ -48,9 +62,14 @@ def stitch(d: Path) -> Image.Image:
 
 
 def render(c: Image.Image, out: Path, speed: float, fps: int, hold: float = 1.0,
-           ramp: float = 0.5) -> int:
+           ramp: float = 0.5, seconds: float = 0.0) -> int:
     a = W / OUT_W
     s_max = c.size[1] - OUT_H * a
+    if seconds:
+        want = speed * (seconds - 2 * hold - ramp)
+        if want > s_max:
+            sys.exit(f"canvas too short: need {want:.0f} px of scroll, have {s_max:.0f}")
+        s_max = want
     # constant speed (canvas px/s) with a short ramp in and out
     cruise = (s_max - speed * ramp) / speed      # seconds at full speed
     t_scroll = cruise + 2 * ramp
@@ -95,12 +114,16 @@ def main():
     ap.add_argument("out", type=Path)
     ap.add_argument("--speed", type=float, default=525.0, help="canvas px per second")
     ap.add_argument("--fps", type=int, default=30)
+    ap.add_argument("--seconds", type=float, default=0.0, help="total length; 0 = whole canvas")
+    ap.add_argument("--viewport", default="1291x785", help="css viewport of the shots")
+    ap.add_argument("--content-w", type=float, default=1276, help="css width left of the scrollbar")
     ap.add_argument("--canvas", type=Path)
     args = ap.parse_args()
-    c = stitch(args.shots_dir)
+    vp = tuple(int(v) for v in args.viewport.split("x"))
+    c = stitch(args.shots_dir, vp, args.content_w)
     if args.canvas:
         c.save(args.canvas)
-    sys.exit(render(c, args.out, args.speed, args.fps))
+    sys.exit(render(c, args.out, args.speed, args.fps, seconds=args.seconds))
 
 
 if __name__ == "__main__":
