@@ -4,7 +4,9 @@
     python3 films/wall-perilous/data/perilous.py --snapshot /mnt/project-files/collectors/snapshots/2026-12-15
     python3 films/wall-perilous/data/perilous.py --snapshot ... --control      # each control must go red
 
-Refuses (exit 1) when a sentence of script v0.3 is no longer supported. Walls are built the way
+Refuses (exit 1) when a sentence of script v0.5 (voiceover.txt) is no longer supported. v0.3's
+"forty-two" and "the only one" sentences were cut at the user's request (2026-12-15), so their
+checks are gone too; the four controls still go red on what remains. Walls are built the way
 collectors.html builds them (applyWalletGroups: a primary absorbs its secondaries, even when the
 primary itself holds nothing). The artist wallet is never counted as a collector. No wallet
 address is printed or written.
@@ -20,7 +22,7 @@ def load(snap: Path):
     j = lambda n: json.load(open(raw / n))
     return dict(meta=j("merged-new2.json"), wi=j("wallet_index_cents.json"), groups=j("wallet-groups.json"),
                 mk=j("mint_keeper.json"), dh=j("diamond_hands.json"), sc=j("set-counts.php"),
-                rp=json.load(open(snap / "replay.json")))
+                rp=json.load(open(snap / "replay.json")), html=open(raw / "collectors.html").read())
 
 
 def walls_of(d):
@@ -62,6 +64,15 @@ def measure(d):
         "c6124_year": meta["6124"]["year"],
         "c2429": (meta["2429"]["year"], meta["2429"]["mint_mark"], [k for k, v in meta["2429"].items() if k not in SKIP and v]),
         "badges": claimed[P]["rendered"],
+        "speckles": sum(1 for c in meta.values() if "Speckles" in (c.get("contaminated") or [])),
+        "contamination_types": sorted({t for c in meta.values() for t in (c.get("contaminated") or [])}),
+        "no_trait": sum(1 for c in meta.values() if not any(v for k, v in c.items() if k not in SKIP)),
+        "population": len(meta),
+        # The grade comparison shown on screen.
+        "c5147_obsidian": [gr for gr in ("notable", "significant", "full") if meta["5147"].get(f"{gr}_obsidian")],
+        "c7823_obsidian": [gr for gr in ("notable", "significant", "full") if meta["7823"].get(f"{gr}_obsidian")],
+        "pocket_rule": "if (count >= 5) return 'Nickel Club';\n      return 'Pocket Collection';" in d["html"],
+        "dh_rule": "Held 1+ year with little to no selling" in d["html"],
     }
 
 
@@ -75,8 +86,14 @@ def check(m):
     want(m["signature"] == 8305, "'Its signature Cent, number 8305'")
     want(set(m["minted_kept"]) == set(m["cents"]), "'minted all three ... still holds them'")
     want("Mint Keeper x 3" in m["badges"]["meta_badges"], "'All three carry the Mint Keeper badge' (card text)")
-    want(m["collector_claims"] == 42, f"'forty-two Walls claimed by collectors': {m['collector_claims']}")
-    want(m["only_all_minted_claimed"] == ["perilous"], f"'the only one ... entirely of Cents it minted': {m['only_all_minted_claimed']}")
+    b = m["badges"]
+    want(len(b["trait_tags"]) == 4, f"'three Cents, carrying four traits between them': {b['trait_tags']}")
+    want("Pocket Collection" in b["meta_badges"] and m["pocket_rule"], "'make the Wall a Pocket Collection, for one to four Cents'")
+    want(m["dh_rule"], "'held its position for at least a year, with little to no selling' (the page's Diamond Hands text)")
+    want(m["speckles"] == 95, f"'Ninety-five Cents carry Speckles': {m['speckles']}")
+    want(len(m["contamination_types"]) == 12 and "Speckles" in m["contamination_types"], f"'one of the twelve types of contamination': {m['contamination_types']}")
+    want(m["population"] == 10000 and 5000 < m["no_trait"] < 5500, f"'none of the nineteen traits, like just over half of all Cents': {m['no_trait']} of {m['population']}")
+    want(m["c5147_obsidian"] == ["significant"] and m["c7823_obsidian"] == ["full"], f"on screen: #5147 significant, #7823 full obsidian: {m['c5147_obsidian']} {m['c7823_obsidian']}")
     want(m["diamond_hands"] and "Diamond Hands" in m["badges"]["meta_badges"], "'the Wall carries Diamond Hands'")
     c = m["c8305"]
     want(c.get("year") == 1959 and c.get("notable_obsidian") and c.get("notable_verdigris") and "Speckles" in (c.get("contaminated") or []),
@@ -98,7 +115,7 @@ def main():
         print(json.dumps({k: v for k, v in m.items() if k != "badges"}, indent=1, default=str))
         print(f"(also: {m['all_minted_any_wall']} of all {m['total_walls']} Walls hold only Cents they minted)")
         if errs: sys.exit("REFUSING:\n  " + "\n  ".join(errs))
-        print("all script v0.3 figures hold on", a.snapshot.name); return
+        print("all script v0.5 figures hold on", a.snapshot.name); return
     if errs: sys.exit("controls need a passing snapshot first:\n  " + "\n  ".join(errs))
     # Controls: each perturbation must make check() refuse.
     def red(name, mutate):
@@ -113,7 +130,10 @@ def main():
     def fp(dd): dd["meta"]["9999"]["fingerprints"] = not dd["meta"]["9999"].get("fingerprints")
     def lost_group(dd):   # the wall_focus bug: drop a primary that holds nothing itself
         p = next(p for p in dd["groups"] if p not in dd["wi"]); dd["wi"][p] = []
-    ok = all([red("one Cent sold", sold), red("a rival claimed Wall all minted", rival), red("one Fingerprints Cent more", fp)])
+    def spk(dd): dd["meta"]["7313"]["contaminated"] = [t for t in dd["meta"]["7313"]["contaminated"] if t != "Speckles"]
+    def trait2429(dd): dd["meta"]["2429"]["fingerprints"] = True
+    ok = all([red("one Cent sold", sold), red("one Fingerprints Cent more", fp), red("one Speckles Cent less", spk),
+              red("#2429 given a trait", trait2429)])
     # The floor control: rebuilding Walls without empty primaries must change the count.
     dd = copy.deepcopy(d); absorbed = {s for v in dd["groups"].values() for s in v}
     naive = {w for w in dd["wi"] if w not in absorbed}

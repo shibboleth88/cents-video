@@ -306,6 +306,19 @@ them was reasonable.
   total, not against the index's length. Here the site publishes that total,
   and the floor already compared with it; that is why this was a refusal and
   not a wrong ranking.
+- **What a page shows is not what its text says.** A form field's value is
+  drawn on screen but is not in `innerText` or in any text node, so a leak check
+  that reads the page's text passes over it. The claim dialog on collectors.html
+  pre-fills "Message to sign" with the Wall's full wallet address and "Name or
+  handle" with the claimed name. The capture hid the wallet *labels* and checked
+  the dialog's visible text nodes: green. The screenshot showed a full address
+  and the user's own name (the first card was theirs). Caught by looking at the
+  picture before use, not by the check. Fixed by emptying every field and
+  extending the check to `input`/`textarea` values; the recapture was viewed.
+  (perilous episode, 2026-12-15.)
+  *Separating observation:* read back what a screenshot *renders* (field
+  values, `::before` content, images of text), or look at it; a text-node scan
+  only covers text nodes.
 
 ## Refuted — killed by a measurement, do not re-investigate
 
