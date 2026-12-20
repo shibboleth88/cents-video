@@ -1,0 +1,1061 @@
+{
+ "essay": {
+  "title": "Collector Wall",
+  "subtitle": "perilous",
+  "author": "shibboleth",
+  "source": "https://cents.vision/collectors.html",
+  "version": "v1 (2026-12-15), the traits of its three Cents, script v0.5"
+ },
+ "_what": "Collector Wall: perilous. Data as of 2026-12-15 (cents.vision snapshot). No wallet address appears.",
+ "shots": [
+  {
+   "shot_id": "p00_open",
+   "start": {
+    "at_start": true
+   },
+   "end": {
+    "at_phrase": "Its signature Cent, number"
+   },
+   "purpose": "Showcase opener: the card from frame 0, #8305 turning in its slot (3DCENTS, alpha); the three mosaic Cents light, then the four trait tags as they are counted.",
+   "visual_kind": "code",
+   "component": "WallOpener",
+   "props": {
+    "variant": "showcase",
+    "wall": "perilous",
+    "show": "all",
+    "until_phrase": "Its signature Cent, number",
+    "moves": [],
+    "progress": {
+     "total_frames": 3600
+    },
+    "clip": {
+     "src": "3dcents/8305-360-30fps-alpha.webm",
+     "width": 1080,
+     "height": 1920,
+     "frames": 150,
+     "coin": {
+      "cx": 539.5,
+      "cy": 959.5,
+      "d": 776
+     },
+     "credit": "3D render: 3DCENTS by sinvalli",
+     "credit_at_end": true,
+     "alpha": true
+    },
+    "sweep": [
+     {
+      "rows": [
+       "mosaic"
+      ],
+      "stagger": 6,
+      "hold": 16
+     },
+     {
+      "rows": [
+       "tags"
+      ],
+      "stagger": 7,
+      "hold": 24,
+      "from": 98
+     }
+    ]
+   }
+  },
+  {
+   "shot_id": "p01_sig",
+   "start": {
+    "at_phrase": "Its signature Cent, number"
+   },
+   "end": {
+    "at_phrase": "Notable means clearly"
+   },
+   "purpose": "#8305 turning (continuing the opener's turn), settling to its obverse as the obsidian patina is named; then in to LIBERTY, where it is darkest.",
+   "visual_kind": "code",
+   "component": "WallStandout",
+   "props": {
+    "title": "perilous",
+    "n": 8305,
+    "readout": "1959",
+    "caption": "Notable Obsidian",
+    "src": "hires/8305.webp",
+    "subtitle": "Signature: CENT #8305",
+    "clip": {
+     "src": "3dcents/8305-360-30fps.mp4",
+     "width": 1080,
+     "height": 1920,
+     "frames": 150,
+     "coin": {
+      "cx": 539.5,
+      "cy": 959.5,
+      "d": 776
+     },
+     "credit": "3D render: 3DCENTS by sinvalli",
+     "credit_at_end": true,
+     "sync": true,
+     "still": {
+      "src": "hires/8305.webp",
+      "at_phrase": "It carries a notable obsidian",
+      "r": 0.41
+     }
+    },
+    "zooms": [
+     {
+      "at_phrase": "often deepest along the lettering",
+      "box": [
+       0.09,
+       0.36,
+       0.37,
+       0.64
+      ],
+      "mark": true
+     }
+    ]
+   }
+  },
+  {
+   "shot_id": "p02_notable",
+   "start": {
+    "at_phrase": "Notable means clearly"
+   },
+   "end": {
+    "at_phrase": "significant a major presence"
+   },
+   "purpose": "Grades, cut back and forth (user, 2026-11-26): #8305, notable obsidian, whole.",
+   "visual_kind": "code",
+   "component": "WallStandout",
+   "props": {
+    "title": "Grades",
+    "n": 8305,
+    "readout": "Notable",
+    "caption": "Obsidian",
+    "src": "hires/8305.webp",
+    "zooms": [
+     {
+      "at_phrase": "Notable means clearly",
+      "box": null
+     }
+    ]
+   }
+  },
+  {
+   "shot_id": "p03_significant",
+   "start": {
+    "at_phrase": "significant a major presence"
+   },
+   "end": {
+    "at_phrase": "full the dominant surface"
+   },
+   "purpose": "#5147 (1956), significant obsidian (perilous.py checks the grade).",
+   "visual_kind": "code",
+   "component": "WallStandout",
+   "props": {
+    "title": "Grades",
+    "n": 5147,
+    "readout": "Significant",
+    "caption": "Obsidian",
+    "src": "hires/5147.webp",
+    "zooms": [
+     {
+      "at_phrase": "significant a major presence",
+      "box": null
+     }
+    ]
+   }
+  },
+  {
+   "shot_id": "p04_full",
+   "start": {
+    "at_phrase": "full the dominant surface"
+   },
+   "end": {
+    "at_phrase": "It also carries a notable verdigris"
+   },
+   "purpose": "#7823 (1982-D), full obsidian (perilous.py checks the grade).",
+   "visual_kind": "code",
+   "component": "WallStandout",
+   "props": {
+    "title": "Grades",
+    "n": 7823,
+    "readout": "Full",
+    "caption": "Obsidian",
+    "src": "hires/7823.webp",
+    "zooms": [
+     {
+      "at_phrase": "full the dominant surface",
+      "box": null
+     }
+    ]
+   }
+  },
+  {
+   "shot_id": "p05_verdigris",
+   "start": {
+    "at_phrase": "It also carries a notable verdigris"
+   },
+   "end": {
+    "at_phrase": "And Speckles, small particles"
+   },
+   "purpose": "Back to #8305: toward the head, then onto the green spot on it.",
+   "visual_kind": "code",
+   "component": "WallStandout",
+   "props": {
+    "title": "perilous",
+    "n": 8305,
+    "readout": "1959",
+    "caption": "Notable Verdigris",
+    "src": "hires/8305.webp",
+    "zooms": [
+     {
+      "at_phrase": "the green of copper's oxidation",
+      "box": [
+       0.2,
+       0.1,
+       0.75,
+       0.6
+      ]
+     },
+     {
+      "at_phrase": "here on Lincoln's head",
+      "box": [
+       0.33,
+       0.24,
+       0.5,
+       0.41
+      ],
+      "mark": true
+     }
+    ]
+   }
+  },
+  {
+   "shot_id": "p06_speckles",
+   "start": {
+    "at_phrase": "And Speckles, small particles"
+   },
+   "end": {
+    "at_phrase": "one of the twelve types"
+   },
+   "purpose": "#8305: the particles in the lower right field.",
+   "visual_kind": "code",
+   "component": "WallStandout",
+   "props": {
+    "title": "perilous",
+    "n": 8305,
+    "readout": "1959",
+    "caption": "Speckles",
+    "src": "hires/8305.webp",
+    "zooms": [
+     {
+      "at_phrase": "small particles scattered across",
+      "box": [
+       0.58,
+       0.6,
+       0.84,
+       0.86
+      ],
+      "mark": true
+     }
+    ]
+   }
+  },
+  {
+   "shot_id": "p07_contaminated",
+   "start": {
+    "at_phrase": "one of the twelve types"
+   },
+   "end": {
+    "at_phrase": "Ninety-five Cents carry Speckles"
+   },
+   "purpose": "Traits Atlas, Contaminated (cents.vision, captured live): the summary says it - visible foreign material that adhered after minting.",
+   "visual_kind": "code",
+   "component": "WallShot",
+   "props": {
+    "src": "vision/atlas_contaminated_top.png",
+    "width": 1080,
+    "height": 1920,
+    "moves": [
+     {
+      "box": [
+       0,
+       120,
+       1080,
+       900
+      ]
+     },
+     {
+      "at_phrase": "foreign matter that adhered",
+      "box": [
+       0,
+       480,
+       1080,
+       900
+      ],
+      "focus": [
+       30,
+       590,
+       1050,
+       885
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "shot_id": "p08_filter",
+   "start": {
+    "at_phrase": "Ninety-five Cents carry Speckles"
+   },
+   "end": {
+    "at_phrase": "Its three Cents, from"
+   },
+   "purpose": "All 95 Speckles Cents, filtered to the 14 that also carry obsidian and verdigris (any grade); #8305 ringed.",
+   "visual_kind": "code",
+   "component": "CentFilter",
+   "props": {
+    "title": "Speckles",
+    "pool": [
+     128,
+     138,
+     233,
+     237,
+     478,
+     744,
+     752,
+     810,
+     1045,
+     1083,
+     1107,
+     1118,
+     1161,
+     1311,
+     1331,
+     1527,
+     1570,
+     1636,
+     1999,
+     2163,
+     2257,
+     2387,
+     2457,
+     2538,
+     2550,
+     2678,
+     2712,
+     2856,
+     2900,
+     2909,
+     3011,
+     3122,
+     3171,
+     3312,
+     3581,
+     3690,
+     3865,
+     3988,
+     4394,
+     4431,
+     4521,
+     4704,
+     4799,
+     5089,
+     5118,
+     5200,
+     5441,
+     5519,
+     5948,
+     6018,
+     6069,
+     6150,
+     6210,
+     6328,
+     6392,
+     6502,
+     6666,
+     6683,
+     6823,
+     6915,
+     6993,
+     7010,
+     7085,
+     7091,
+     7168,
+     7313,
+     7609,
+     7927,
+     7965,
+     8017,
+     8063,
+     8160,
+     8231,
+     8277,
+     8305,
+     8340,
+     8360,
+     8498,
+     8881,
+     9080,
+     9083,
+     9084,
+     9302,
+     9389,
+     9463,
+     9514,
+     9643,
+     9689,
+     9702,
+     9707,
+     9730,
+     9796,
+     9816,
+     9876,
+     9982
+    ],
+    "steps": [
+     {
+      "at_phrase": "Ninety-five Cents carry Speckles",
+      "readout": "95",
+      "caption": "Cents carry Speckles"
+     },
+     {
+      "at_phrase": "Only fourteen also carry",
+      "keep": [
+       1570,
+       2457,
+       2900,
+       3988,
+       4431,
+       5089,
+       5519,
+       6018,
+       6328,
+       6915,
+       8017,
+       8305,
+       9707,
+       9876
+      ],
+      "regroup": true,
+      "readout": "14",
+      "caption": "with obsidian and verdigris"
+     }
+    ],
+    "mark": {
+     "n": 8305,
+     "at_phrase": "also carry obsidian and verdigris"
+    }
+   }
+  },
+  {
+   "shot_id": "p09_pocket",
+   "start": {
+    "at_phrase": "Its three Cents, from"
+   },
+   "end": {
+    "at_phrase": "Number sixty-one twenty-four"
+   },
+   "purpose": "The card: Years 1959-1978, then Pocket Collection (collectors.html: under 5 Cents).",
+   "visual_kind": "code",
+   "component": "WallBoard",
+   "props": {
+    "wall": "perilous",
+    "show": "card",
+    "moves": [
+     {
+      "at_phrase": "from nineteen fifty-nine to",
+      "target": {
+       "badge": "Years 1959"
+      },
+      "mark": true
+     },
+     {
+      "at_phrase": "make the Wall a Pocket",
+      "target": {
+       "badge": "Pocket Collection"
+      },
+      "mark": true
+     }
+    ]
+   }
+  },
+  {
+   "shot_id": "p10_6124",
+   "start": {
+    "at_phrase": "Number sixty-one twenty-four"
+   },
+   "end": {
+    "at_phrase": "The Traits Atlas sets"
+   },
+   "purpose": "#6124: in to the print in the right field, then closer on its ridges.",
+   "visual_kind": "code",
+   "component": "WallStandout",
+   "props": {
+    "title": "perilous",
+    "n": 6124,
+    "readout": "1978",
+    "caption": "Fingerprints",
+    "src": "hires/6124.webp",
+    "zooms": [
+     {
+      "at_phrase": "carries Fingerprints, a touch",
+      "box": [
+       0.58,
+       0.26,
+       0.84,
+       0.52
+      ],
+      "mark": true
+     },
+     {
+      "at_phrase": "or gathered residue along",
+      "box": [
+       0.62,
+       0.3,
+       0.8,
+       0.48
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "shot_id": "p11_atlas_fp",
+   "start": {
+    "at_phrase": "The Traits Atlas sets"
+   },
+   "end": {
+    "at_phrase": "Two hundred and twenty-four"
+   },
+   "purpose": "Traits Atlas, Fingerprint (cents.vision, captured live): the sentence quoted, lit as it is read.",
+   "visual_kind": "code",
+   "component": "WallShot",
+   "props": {
+    "src": "vision/atlas_fingerprint_top.png",
+    "width": 1080,
+    "height": 1920,
+    "moves": [
+     {
+      "box": [
+       0,
+       120,
+       1080,
+       900
+      ]
+     },
+     {
+      "at_phrase": "if one hesitates to see",
+      "box": [
+       0,
+       560,
+       1080,
+       900
+      ],
+      "focus": [
+       30,
+       740,
+       1050,
+       840
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "shot_id": "p12_fp_all",
+   "start": {
+    "at_phrase": "Two hundred and twenty-four"
+   },
+   "end": {
+    "at_phrase": "In the words of Finn"
+   },
+   "purpose": "All 224 Fingerprints Cents; #6124 marked.",
+   "visual_kind": "code",
+   "component": "CentField",
+   "props": {
+    "title": "Fingerprints",
+    "ns": [
+     16,
+     93,
+     134,
+     142,
+     221,
+     222,
+     260,
+     264,
+     291,
+     370,
+     415,
+     455,
+     458,
+     505,
+     508,
+     576,
+     606,
+     639,
+     660,
+     662,
+     689,
+     772,
+     791,
+     919,
+     952,
+     959,
+     1007,
+     1052,
+     1056,
+     1087,
+     1093,
+     1102,
+     1170,
+     1216,
+     1249,
+     1270,
+     1328,
+     1379,
+     1387,
+     1389,
+     1394,
+     1485,
+     1514,
+     1550,
+     1719,
+     1783,
+     1784,
+     1804,
+     1840,
+     1852,
+     1863,
+     1884,
+     1910,
+     1929,
+     1953,
+     1957,
+     1973,
+     2045,
+     2303,
+     2348,
+     2416,
+     2434,
+     2435,
+     2459,
+     2548,
+     2549,
+     2710,
+     2839,
+     2865,
+     2894,
+     2974,
+     2996,
+     3035,
+     3172,
+     3192,
+     3243,
+     3244,
+     3284,
+     3297,
+     3410,
+     3478,
+     3496,
+     3584,
+     3702,
+     3722,
+     3731,
+     3744,
+     3815,
+     3834,
+     3936,
+     3953,
+     3971,
+     4009,
+     4053,
+     4132,
+     4159,
+     4160,
+     4168,
+     4184,
+     4231,
+     4356,
+     4448,
+     4598,
+     4641,
+     4653,
+     4765,
+     4786,
+     4819,
+     4918,
+     4978,
+     4979,
+     5000,
+     5018,
+     5057,
+     5069,
+     5129,
+     5132,
+     5170,
+     5211,
+     5329,
+     5341,
+     5423,
+     5438,
+     5444,
+     5558,
+     5697,
+     5705,
+     5857,
+     5930,
+     5985,
+     6004,
+     6122,
+     6124,
+     6186,
+     6201,
+     6243,
+     6249,
+     6338,
+     6356,
+     6392,
+     6486,
+     6488,
+     6557,
+     6568,
+     6578,
+     6652,
+     6665,
+     6672,
+     6675,
+     6706,
+     6728,
+     6732,
+     6859,
+     6862,
+     6863,
+     6962,
+     6965,
+     7038,
+     7043,
+     7059,
+     7070,
+     7095,
+     7105,
+     7138,
+     7218,
+     7282,
+     7295,
+     7297,
+     7322,
+     7386,
+     7392,
+     7396,
+     7443,
+     7465,
+     7473,
+     7488,
+     7539,
+     7635,
+     7689,
+     7692,
+     7710,
+     7728,
+     7770,
+     7773,
+     7827,
+     7875,
+     7887,
+     7932,
+     7952,
+     8060,
+     8073,
+     8130,
+     8200,
+     8216,
+     8235,
+     8248,
+     8318,
+     8325,
+     8358,
+     8400,
+     8414,
+     8478,
+     8506,
+     8522,
+     8538,
+     8568,
+     8577,
+     8602,
+     8604,
+     8637,
+     8898,
+     9046,
+     9065,
+     9067,
+     9207,
+     9296,
+     9304,
+     9343,
+     9534,
+     9810,
+     9896,
+     9907,
+     9925,
+     9951
+    ],
+    "mark": 6124,
+    "readout": "224",
+    "caption": "Cents carry Fingerprints",
+    "texture": true
+   }
+  },
+  {
+   "shot_id": "p13_quote",
+   "start": {
+    "at_phrase": "In the words of Finn"
+   },
+   "end": {
+    "at_phrase": "Number twenty-four twenty-nine"
+   },
+   "purpose": "Brunton (Digital Cash, Princeton UP 2019, p. 187; F111, FOUND by check_quotes.py) over the Wall's three Cents. A general line about coins; nothing about Chang's intent.",
+   "visual_kind": "code",
+   "component": "QuoteOver",
+   "props": {
+    "title": "perilous",
+    "src": "media/perilous_three.jpg",
+    "img_w": 1560,
+    "img_h": 540,
+    "quote": "“Even in their damage, coins carry histories of sovereignty, territory, and value.”",
+    "attribution": "Finn Brunton, Digital Cash, 2019",
+    "quote_at": "Even in their damage"
+   }
+  },
+  {
+   "shot_id": "p14_2429",
+   "start": {
+    "at_phrase": "Number twenty-four twenty-nine"
+   },
+   "end": {
+    "at_phrase": "As of December twenty"
+   },
+   "purpose": "#2429: the D under the date, then the whole Cent (5,306 of 10,000 carry none of the 19; perilous.py).",
+   "visual_kind": "code",
+   "component": "WallStandout",
+   "props": {
+    "title": "perilous",
+    "n": 2429,
+    "readout": "1964-D",
+    "caption": "None of the 19 traits",
+    "src": "hires/2429.webp",
+    "zooms": [
+     {
+      "at_phrase": "carries a D mint mark",
+      "box": [
+       0.62,
+       0.6,
+       0.8,
+       0.78
+      ],
+      "mark": true
+     },
+     {
+      "at_phrase": "and none of the nineteen",
+      "box": null
+     }
+    ]
+   }
+  },
+  {
+   "shot_id": "p15_mint_keeper",
+   "start": {
+    "at_phrase": "As of December twenty"
+   },
+   "end": {
+    "at_phrase": "and the Wall carries Diamond"
+   },
+   "purpose": "Mint Keeper x 3 badge, lit.",
+   "visual_kind": "code",
+   "component": "WallBoard",
+   "props": {
+    "wall": "perilous",
+    "show": "card",
+    "moves": [
+     {
+      "at_phrase": "all three carry the Mint",
+      "target": {
+       "badge": "Mint Keeper"
+      },
+      "mark": true
+     }
+    ]
+   }
+  },
+  {
+   "shot_id": "p16_diamond",
+   "start": {
+    "at_phrase": "and the Wall carries Diamond"
+   },
+   "end": {
+    "at_phrase": "Find all of the Collector"
+   },
+   "purpose": "Diamond Hands badge, lit; then the whole card.",
+   "visual_kind": "code",
+   "component": "WallBoard",
+   "props": {
+    "wall": "perilous",
+    "show": "card",
+    "moves": [
+     {
+      "at_phrase": "carries Diamond Hands",
+      "target": {
+       "badge": "Diamond"
+      },
+      "mark": true
+     },
+     {
+      "at_phrase": "with little to no selling",
+      "target": {
+       "card": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "shot_id": "p17_collectors",
+   "start": {
+    "at_phrase": "Find all of the Collector"
+   },
+   "end": {
+    "at_phrase": "A holder can claim"
+   },
+   "purpose": "cents.vision Collectors page (snapshot replay): the header, then the page title.",
+   "visual_kind": "code",
+   "component": "WallShot",
+   "props": {
+    "src": "vision/collectors_head.png",
+    "width": 2160,
+    "height": 700,
+    "moves": [
+     {
+      "box": [
+       0,
+       0,
+       2160,
+       700
+      ]
+     },
+     {
+      "at_phrase": "under Collectors",
+      "box": [
+       20,
+       50,
+       470,
+       160
+      ],
+      "mark": true
+     }
+    ]
+   }
+  },
+  {
+   "shot_id": "p18_claim",
+   "start": {
+    "at_phrase": "A holder can claim"
+   },
+   "end": {
+    "at_phrase": "or by putting in"
+   },
+   "purpose": "The page's claim form (opened from a card's Claim wall button, every field emptied): its note that signing moves no funds, lit.",
+   "visual_kind": "code",
+   "component": "WallShot",
+   "props": {
+    "src": "vision/claim_dialog.png",
+    "width": 1128,
+    "height": 952,
+    "moves": [
+     {
+      "box": [
+       0,
+       0,
+       1128,
+       952
+      ]
+     },
+     {
+      "at_phrase": "which moves no funds",
+      "box": [
+       0,
+       0,
+       1128,
+       952
+      ],
+      "focus": [
+       30,
+       165,
+       1100,
+       290
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "shot_id": "p19_discord",
+   "start": {
+    "at_phrase": "or by putting in"
+   },
+   "end": {
+    "after_phrase": "linked on cents dot gallery",
+    "plus": 1.0
+   },
+   "purpose": "cents.gallery footer, Socials: the Discord link (copper prices cropped out).",
+   "visual_kind": "code",
+   "component": "WallShot",
+   "props": {
+    "src": "vision/gallery_footer_socials.png",
+    "width": 1400,
+    "height": 440,
+    "moves": [
+     {
+      "box": [
+       700,
+       40,
+       1400,
+       330
+      ]
+     },
+     {
+      "at_phrase": "Numismatists Discord, linked",
+      "box": [
+       740,
+       120,
+       920,
+       188
+      ],
+      "mark": true
+     }
+    ]
+   }
+  },
+  {
+   "shot_id": "p20_credits",
+   "start": {
+    "after_phrase": "linked on cents dot gallery",
+    "plus": 1.0
+   },
+   "end": {
+    "at_end": true
+   },
+   "purpose": "End credits.",
+   "visual_kind": "code",
+   "component": "Credits",
+   "props": {
+    "lines": [
+     "Images: Rutherford Chang via cents.vision (site by Dr. Martin Lehnen)",
+     "3D render: 3DCENTS by sinvalli",
+     "Trait definitions and grades: Traits Atlas, CENTS Trait Council",
+     "Quote: Finn Brunton, Digital Cash (Princeton University Press, 2019)",
+     "Wall data: cents.vision, 15 Dec 2026",
+     "Screens: cents.vision (Collectors, Traits Atlas), cents.gallery"
+    ],
+    "url": "cents.gallery"
+   }
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "_source": "snapshots/2026-12-15/replay.json + raw/merged-new2.json via pipeline/wall_board.py; as of 2026-12-15",
+ "as_of": "2026-12-15",
+ "name": "perilous",
+ "signature": 8305,
+ "count": 3,
+ "mosaic": [
+  8305,
+  6124,
+  2429
+ ],
+ "cents": [
+  2429,
+  6124,
+  8305
+ ],
+ "years": {
+  "2429": 1964,
+  "6124": 1978,
+  "8305": 1959
+ },
+ "badges": {
+  "tags": [
+   "Contaminated Speckles x 1",
+   "Fingerprints x 1",
+   "Notable Obsidian x 1",
+   "Notable Verdigris x 1"
+  ],
+  "sets": [],
+  "fulls": [],
+  "meta": [
+   "Diamond Hands",
+   "Mint Keeper x 3",
+   "Pocket Collection",
+   "Years 1959-1978",
+   "Patina count 2"
+  ]
+ },
+ "groups": {
+  "wheat": [],
+  "y1971": [],
+  "y1969": [],
+  "one_of_one_year": [],
+  "one_of_one_mint": [],
+  "trait_combo": [],
+  "mint_keeper": [
+   2429,
+   6124,
+   8305
+  ],
+  "full_mint": [
+   2429
+  ],
+  "full_verdigris": [],
+  "full_obsidian": [],
+  "full_red": [],
+  "full_desert": [],
+  "full_gold": [],
+  "full_any": [],
+  "contamination": {
+   "Speckles": [
+    8305
+   ]
+  },
+  "contamination_one_each": [
+   8305
+  ]
+ }
+}

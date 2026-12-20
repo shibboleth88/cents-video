@@ -286,8 +286,11 @@ export const CentCompare: React.FC<Anchored & {
  */
 export const CentField: React.FC<Anchored & {
   title: string; ns: number[]; mark: number; readout: string; caption: string;
+  /** The field shows how many, not each Cent's trait (224 Fingerprints Cents at ~40px, perilous Wall,
+   *  2026-12-15): declare it texture so the 60px trait floor does not apply. Optional; other films unchanged. */
+  texture?: boolean;
 }> = (props) => {
-  const { title, ns, mark, readout, caption } = props;
+  const { title, ns, mark, readout, caption, texture } = props;
   const frame = useCurrentFrame();
   const fade = useShotFade();
   if (readout !== ns.length.toLocaleString("en-US"))
@@ -309,7 +312,7 @@ export const CentField: React.FC<Anchored & {
           const col = i % lay.cols, row = Math.floor(i / lay.cols);
           return (
             <div key={n} style={{ position: "absolute", left: left + col * step, top: top + row * step, opacity: t * (n === mark ? 1 : 1 - 0.35 * ringT) }}>
-              <CentImage n={n} size={lay.size} />
+              <CentImage n={n} size={lay.size} texture={texture} />
               {n === mark ? <div style={{ position: "absolute", inset: -6, border: `4px solid ${COLOR.accent}`, borderRadius: 8, opacity: ringT }} /> : null}
             </div>
           );

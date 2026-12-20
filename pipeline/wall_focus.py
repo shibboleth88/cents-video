@@ -63,9 +63,12 @@ def load(snap: Path):
     # Walls: a group's primary absorbs its siblings, as collectors.html does.
     absorbed = {s for sib in groups.values() for s in sib}
     walls = {}
-    for w, cents in wi.items():
+    # A primary may hold nothing itself; the page still makes its card from the
+    # secondaries (applyWalletGroups), so iterate primaries too (2026-12-15: a
+    # group whose primary is empty made the floor go red, 2084 vs 2085).
+    for w in list(wi) + [p for p in groups if p not in wi]:
         if w in absorbed: continue
-        ids = list(cents) + [n for s in groups.get(w, []) for n in wi.get(s, [])]
+        ids = list(wi.get(w, [])) + [n for s in groups.get(w, []) for n in wi.get(s, [])]
         if ids: walls[w] = ids
     names = {r["wallet"]: r["name"] for r in rp["claimed"]}
     sets = {r["wallet"]: r["sets"] for r in rp["claimed"]}
